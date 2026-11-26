@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mantej Singh — Founder / Builder / Creator</title>
+<title>MantejTech — Agency &amp; Portfolio | Mantej Singh</title>
 <meta name="description" content="Mantej Singh — BCA student and startup founder at LPU. Turns any website URL into native iOS & Android apps. Building it live as CEO & CTO.">
 <!-- Open Graph & Social Share Meta Tags -->
 <meta property="og:type" content="website">
@@ -20,6 +20,7 @@
 <meta name="twitter:image" content="https://mantej.vercel.app/brand-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="preload" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" as="fetch" crossorigin>
@@ -150,9 +151,17 @@
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.25s ease;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.3s ease;
   }
-  .recruiter-floating-badge:hover {
+  .recruiter-floating-badge.badge-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .recruiter-floating-badge.badge-visible:hover {
     transform: translateY(-3px) scale(1.04);
     box-shadow: 0 12px 32px rgba(37, 99, 235, 0.6);
   }
@@ -461,16 +470,102 @@
     
     --font-display: 'Plus Jakarta Sans', sans-serif;
     --font-body: 'Inter', sans-serif;
+
+    /* MantejTech Agency Hero Palette & Typography */
+    --bg: #e6e9ea;
+    --ink: #121518;
+    --steel: #7d868b;
+    --line: #c9ced0;
+    --graphite: #16191c;
+    --paper: #eef0f0;
+    --molten: #ff5a1f;
+    --serif: "Bodoni Moda", Didot, "Times New Roman", serif;
+    --sans: "Archivo", system-ui, sans-serif;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scroll-padding-top:24px;}
   body{
     background:var(--bg-base);
     color:var(--text-primary);
     font-family:var(--font-body);
-    overflow-x:hidden;
+    overflow-x:clip;
     cursor:default;
+  }
+
+  /* ---------- MantejTech Agency Hero (Top X-Ray Prototype) ---------- */
+  #track {
+    color-scheme: light;
+    position: relative;
+    height: 230vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    z-index: 2;
+  }
+  #track *, #track *::before, #track *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  #track a { color: inherit; text-decoration: none; }
+  #track :focus-visible { outline: 2px solid var(--molten); outline-offset: 3px; border-radius: 4px; }
+
+  #stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    padding: 0;
+    border-top: none;
+    background: var(--bg);
+    z-index: 2;
+  }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  #track .fallback { position: absolute; inset: auto 0 0 0; margin: auto; height: 92%; display: none; object-fit: contain; object-position: bottom; }
+  .no-gl #track .fallback { display: block; }
+
+  #track .top { position: absolute; inset: 0 0 auto 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: clamp(16px,2.4vw,32px) max(4vw,18px); z-index: 2; pointer-events: none; }
+  #track .top > * { pointer-events: auto; }
+  #track .word { display: inline-block; text-decoration: none; line-height: .86; }
+  #track .word b { display: block; font: 600 clamp(30px,3.1vw,46px)/.86 var(--serif); letter-spacing: -.01em; }
+  #track .word i { display: block; font: normal 800 clamp(21px,2.15vw,32px)/1 var(--sans); font-stretch: 125%; letter-spacing: .02em; margin-top: 2px; }
+  #track .mark { width: 40px; height: 40px; margin-top: 4px; }
+  #track .start { justify-self: end; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 8px; background: var(--molten); color: var(--ink); text-decoration: none; font: 700 15px/1 var(--sans); font-stretch: 112%; transition: transform .2s; }
+  #track .start:hover { transform: translateY(-1px); }
+  #track .start svg { width: 16px; height: 16px; }
+
+  #track .copy { position: absolute; left: max(4vw,18px); bottom: clamp(28px,7vh,72px); max-width: min(38vw,540px); z-index: 2; }
+  #track h1 { margin: 0; font: 400 clamp(40px,4vw,60px)/1.02 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+  #track h1 span { display: block; transition: opacity .5s; }
+  #track .lede { margin: 18px 0 0; max-width: 38ch; font-size: 16px; color: #3a4146; }
+  #track .see { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; min-height: 44px; font: 600 15px/1 var(--sans); font-stretch: 112%; text-decoration: none; border-bottom: 1px solid var(--ink); }
+  #track .slot { position: relative; height: 24px; margin-bottom: 22px; }
+  #track .under { position: absolute; inset: 0 auto auto 0; margin: 0; font: 600 14px/24px var(--sans); font-stretch: 112%; color: var(--ink); opacity: 0; transition: opacity .6s; white-space: nowrap; }
+  #track .hint { position: absolute; inset: 0 auto auto 0; margin: 0; display: flex; align-items: center; gap: 10px; font: 600 14px/24px var(--sans); font-stretch: 112%; color: #3a4146; transition: opacity .4s; white-space: nowrap; }
+  #track .hint svg { width: 22px; height: 22px; flex: none; }
+  .touch #track .hint-mouse, #track .hint-touch { display: none; }
+  .touch #track .hint-touch { display: inline; }
+
+  @media (min-width:761px) and (max-width:1099px) {
+    #track .copy { max-width: 40vw; }
+    #track h1 { font-size: clamp(34px,4.2vw,46px); }
+    #track .lede { font-size: 15px; }
+  }
+  @media (max-width:760px) {
+    #track .top { grid-template-columns: 1fr auto; }
+    #track .mark { display: none; }
+    #track .start { height: 44px; padding: 0 14px; font-size: 14px; }
+    #track .copy { top: auto; bottom: 22px; max-width: none; right: 18px; }
+    #track h1 { font-size: clamp(34px,9vw,44px); }
+    #track .lede { font-size: 15px; margin-top: 12px; }
+    #track .see { display: none; }
+    #track .slot { margin-bottom: 12px; }
+    #track .hint, #track .under { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #track h1 span, #track .under, #track .start { transition: none !important; }
   }
 
   /* Fine-grain editorial texture overlay tuned for dark navy surfaces */
@@ -555,6 +650,7 @@
     z-index: 999;
     pointer-events: none;
     transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
   }
 
   .cursor-reticle {
@@ -569,7 +665,12 @@
     z-index: 998;
     pointer-events: none;
     transform: translate(-50%, -50%);
-    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.2s ease;
+  }
+
+  body.in-hero-stage .cursor-dot,
+  body.in-hero-stage .cursor-reticle {
+    opacity: 0;
   }
 
   .cursor-reticle.tight {
@@ -584,14 +685,22 @@
   /* ---------- Navigation Bar ---------- */
   nav{
     position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;justify-content:space-between;align-items:center;
+    display:flex;justify-content:space-between;align-items:center;gap:28px;
     padding: calc(16px + env(safe-area-inset-top, 0px)) max(clamp(20px,4vw,56px), env(safe-area-inset-right, 0px)) 16px max(clamp(20px,4vw,56px), env(safe-area-inset-left, 0px));
     font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.04em;
     color:#94A3B8;
     backdrop-filter:blur(14px);
     background:rgba(10, 10, 15, 0.85);
     border-bottom:1px solid rgba(255, 255, 255, 0.08);
-    transition:background .4s ease, border-color .4s ease, color .4s ease;
+    transform:translateY(-115%);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1), opacity .3s ease, background .4s ease, border-color .4s ease, color .4s ease;
+  }
+  nav.nav-visible{
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
   }
   nav .tag{
     color:#F8FAFC;
@@ -599,6 +708,8 @@
     display:flex;
     align-items:center;
     gap:8px;
+    white-space:nowrap;
+    flex-shrink:0;
   }
   nav .tag::before {
     content:'';
@@ -3138,7 +3249,7 @@
   }
 </style>
 </head>
-<body>
+<body class="in-hero-stage">
 <script>
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
@@ -3157,11 +3268,7 @@
     <div class="boot-line boot-cursor">> LOADING HERO SPACE FRAMEWORK...</div>
   </div>
 </div>
-<script>
-  if (!sessionStorage.getItem('bootloaderPlayed')) {
-    document.getElementById('bootOverlay').style.display = 'flex';
-  }
-</script>
+<!-- Boot overlay bypassed so MantejTech Agency Hero displays immediately on first paint -->
 
 <!-- Liquid Glass Refraction SVG Filter -->
 <svg style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
@@ -3199,6 +3306,10 @@
     </div>
     <div class="cmd-list" id="cmdList">
       <div class="cmd-group-title">NAVIGATION &amp; SECTIONS</div>
+      <div class="cmd-item" data-action="goto" data-target="#top">
+        <div class="cmd-item-left">👁️ <span>MantejTech Agency Hero (Top)</span></div>
+        <span class="cmd-shortcut">Top</span>
+      </div>
       <div class="cmd-item" data-action="goto" data-target="#hero">
         <div class="cmd-item-left">⚡ <span>Hero Space &amp; Overview</span></div>
         <span class="cmd-shortcut">Jump</span>
@@ -3241,8 +3352,234 @@
   </div>
 </div>
 
+<!-- ================= MANTEJTECH AGENCY HERO (TOP) ================= -->
+<div class="track" id="track">
+  <div id="top" style="position:absolute;top:0;left:0;width:1px;height:1px;" aria-hidden="true"></div>
+  <section class="stage" id="stage" aria-label="MantejTech">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img class="fallback" src="img/tej3-human.webp" alt="Mantej Singh, founder of MantejTech">
+
+    <header class="top">
+      <a class="word" href="#top" aria-label="MantejTech home"><b>MANTEJ</b><i>TECH</i></a>
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M2 20 Q20 4 38 20 Q20 36 2 20Z" fill="none" stroke="#121518" stroke-width="2"/>
+        <circle cx="20" cy="20" r="7.5" fill="#121518"/><circle cx="20" cy="20" r="3.2" fill="#ff5a1f"/>
+      </svg>
+      <a class="start" href="#connect">Start a project
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    </header>
+
+    <div class="copy">
+      <div class="slot">
+        <p class="hint" id="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#121518" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#ff5a1f"/></svg>
+          <span class="hint-mouse">Move across the face to see the machine</span>
+          <span class="hint-touch">Drag across the face to see the machine</span>
+        </p>
+        <p class="under" id="under">Underneath every site we ship: hand-written code.</p>
+      </div>
+      <h1><span id="l1">Human vision.</span><span id="l2">Machine precision.</span></h1>
+      <p class="lede">MantejTech designs and hand-codes websites, online stores and AI automations, so your business looks established from the first click.</p>
+      <a class="see" href="#hero">See the work</a>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const canvas = document.getElementById('gl');
+const stage = document.getElementById('stage');
+const track = document.getElementById('track');
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none)').matches;
+if (touch) root.classList.add('touch');
+
+const gl = canvas && canvas.getContext('webgl', {antialias: false, premultipliedAlpha: false});
+const deriv = gl && gl.getExtension('OES_standard_derivatives');
+if (!gl || !deriv) { root.classList.add('no-gl'); }
+else start();
+
+function start(){
+  const VERT = 'attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const NOISE = `
+    float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float vn(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+      return mix(mix(h21(i),h21(i+vec2(1,0)),u.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),u.x),u.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*vn(p);p=p*2.03+17.1;a*=.5;}return v;}`;
+
+  // trail: the light the cursor leaves on the face, fading over time
+  const TRAIL = `precision highp float;varying vec2 vUv;
+    uniform sampler2D uPrev;uniform vec3 uPts[8];uniform float uCount,uRad,uDec;uniform vec2 uAsp;
+    void main(){
+      float m=texture2D(uPrev,vUv).r-uDec;
+      for(int i=0;i<8;i++){ if(float(i)>=uCount) break;
+        float d=length((vUv-uPts[i].xy)*uAsp);
+        m=max(m,uPts[i].z*smoothstep(uRad,uRad*.25,d)); }
+      gl_FragColor=vec4(clamp(m,0.,1.),0.,0.,1.);}`;
+
+  const MAIN = `#extension GL_OES_standard_derivatives : enable
+    precision highp float;varying vec2 vUv;
+    uniform sampler2D uTrail,uHuman,uMachine;uniform vec2 uRes;uniform vec4 uRect;uniform vec4 uEyes;
+    uniform float uTime,uScan,uReady,uZoom,uPad;uniform vec2 uFade;uniform vec4 uCopy;
+    ${NOISE}
+    const vec3 BG=vec3(.902,.914,.918),INK=vec3(.071,.082,.094),MOLTEN=vec3(1.,.353,.122);
+    float lines(float v,float k){float g=v*k;float w=fwidth(g);return 1.-smoothstep(0.,1.4*w,abs(fract(g-.5)-.5));}
+    void main(){
+      vec2 px=vec2(vUv.x,1.-vUv.y)*uRes;
+      float m=texture2D(uTrail,vUv).r;
+      float t=uTime;
+      float field=fbm(px/uRes.y*1.6+vec2(0.,t*.012));
+      float blob=smoothstep(.30,.46,m+(fbm(px/uRes.y*3.+t*.05)-.5)*.35);
+      vec3 col=mix(BG,BG*.935,blob*.85);
+      col=mix(col,INK,lines(field,11.)*(.07+.16*blob));
+      vec2 puv=(px-uRect.xy)/uRect.z;
+      float inP=step(0.,puv.x)*step(puv.x,1.)*step(0.,puv.y)*step(puv.y,1.);
+      vec2 ec=(uEyes.xy+uEyes.zw)*.5;
+      float Z=1.+.30*uZoom;
+      vec2 muv=ec+(puv-ec)/Z;
+      float inM=step(0.,muv.x)*step(muv.x,1.)*step(0.,muv.y)*step(muv.y,1.);
+      vec4 hum=texture2D(uHuman,puv)*inP;vec4 mac=texture2D(uMachine,muv)*inM;
+      float low=smoothstep(.55,.72,puv.y);
+      float fade=mix(1.,smoothstep(0.,.26,puv.x)*smoothstep(1.,.90,puv.x),low)*(1.-smoothstep(uFade.x,uFade.y,puv.y))*uReady;
+      vec2 bq=max(max(uCopy.xy-px,px-uCopy.zw),0.);fade*=smoothstep(0.,uPad,length(bq));
+      hum.a*=fade;mac.a*=fade;
+      float nz=fbm(puv*6.+vec2(t*.18,-t*.11));
+      float qv=m+(nz-.5)*.5;
+      float r=smoothstep(.47,.53,qv);
+      float d=length(puv-ec)+(nz-.5)*.05;float R=uScan*1.3;
+      float rs=1.-smoothstep(R-.03,R,d);r=max(r,rs*step(.001,uScan));
+      vec2 e=vec2(2.5/1290.,0.);
+      float ga=abs(texture2D(uMachine,muv+e.xy).a-texture2D(uMachine,muv-e.xy).a)+abs(texture2D(uMachine,muv+e.yx).a-texture2D(uMachine,muv-e.yx).a);
+      float outside=1.-smoothstep(.2,.6,hum.a);
+      float ghost=smoothstep(.15,.7,ga)*outside*inP*uReady*(1.-uZoom);
+      vec3 base=mix(col,mac.rgb,mac.a*outside*.10);
+      base=mix(base,mix(INK,MOLTEN,m),ghost*(.22+.5*m));
+      base=mix(base,hum.rgb,hum.a);
+      vec3 rev=mix(col,mac.rgb,mac.a);
+      col=mix(base,rev,r);
+      float onRobot=smoothstep(.05,.4,mac.a);
+      float edge=(1.-smoothstep(0.,1.8*fwidth(qv),abs(qv-.5)))*(1.-rs);
+      float ring=(1.-smoothstep(0.,1.8*fwidth(d),abs(d-R)))*step(.001,uScan)*(1.-uZoom);
+      col+=MOLTEN*(edge+ring)*onRobot*.9;
+      float pulse=.75+.25*sin(t*2.6);
+      for(int i=0;i<2;i++){vec2 q2=ec+((i==0?uEyes.xy:uEyes.zw)-ec)*Z;float g=exp(-dot(puv-q2,puv-q2)/(.0005*Z*Z));col+=MOLTEN*g*r*pulse*.8*mac.a;}
+      col+=(h21(px+fract(t))-.5)*.018;
+      gl_FragColor=vec4(col,1.);}`;
+
+  function sh(type, src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));return s;}
+  function prog(fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
+    gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);const nm=a.name.replace('[0]','');u[nm]=gl.getUniformLocation(p,a.name);}return {p,u};}
+  let trailP, mainP;
+  try { trailP=prog(TRAIL); mainP=prog(MAIN); } catch(e){ console.error(e); root.classList.add('no-gl'); return; }
+
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+
+  function tex(w,h,data){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    if(data instanceof HTMLImageElement) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,data);
+    else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t;}
+  function fbo(w,h){const t=tex(w,h);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return {t,f,w,h};}
+
+  const blank=tex(1,1);
+  let human=blank, machine=blank, ready=0, readyT=0;
+  let loaded=0;
+  [['img/tej3-human.webp',t=>human=t],['img/tej3-machine.webp',t=>machine=t]].forEach(([src,set])=>{
+    const im=new Image();im.decoding='async';
+    im.onload=()=>{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);set(tex(0,0,im));if(++loaded===2)readyT=performance.now();};
+    im.onerror=()=>root.classList.add('no-gl');im.src=src;});
+
+  const EYES=[.4045,.3477,.5345,.3477];
+  let W=0,H=0,dpr=1,A,B,rect=[0,0,1,0],fadeY=[2,3],copyBox=[-9,-9,-9,-9];
+  const copyEl=document.querySelector('#track .copy');
+  function measureCopy(){if(!copyEl)return;const c=canvas.getBoundingClientRect(),r=copyEl.getBoundingClientRect();copyBox=[(r.left-c.left)*dpr,(r.top-c.top)*dpr,(r.right-c.left)*dpr,(r.bottom-c.top)*dpr];}
+  function layout(){
+    dpr=Math.min(window.devicePixelRatio||1,1.75);
+    W=stage.clientWidth;H=stage.clientHeight;
+    if(!W||!H)return;
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    const tw=Math.max(2,Math.round(canvas.width/3)),th=Math.max(2,Math.round(canvas.height/3));
+    A=fbo(tw,th);B=fbo(tw,th);
+    let size,x,y;fadeY=[2,3];
+    if(W<=760){ size=Math.min(W*1.6,H*.95); x=W/2-.47*size; y=76-.059*size; fadeY=[.64,.9]; }
+    else if(W<1100){ size=Math.min(H*1.078,W*.98); x=W*.64-.47*size; y=0; }
+    else { size=Math.min(H*1.078,W*.7); x=W-size*.93; y=0; }
+    rect=[x*dpr,y*dpr,size*dpr,0];
+    measureCopy();
+  }
+  layout();addEventListener('resize',layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureCopy);
+
+  const pts=[];let last=null,lastMove=performance.now(),user=false;
+  function push(x,y,strength){
+    if(last){const dx=x-last[0],dy=y-last[1],dist=Math.hypot(dx,dy),steps=Math.min(7,Math.ceil(dist/14));
+      for(let i=1;i<=steps;i++)pts.push([last[0]+dx*i/steps,last[1]+dy*i/steps,strength]);}
+    else pts.push([x,y,strength]);
+    last=[x,y];while(pts.length>8)pts.shift();
+  }
+  function onMove(e){const r=canvas.getBoundingClientRect();user=true;lastMove=performance.now();push(e.clientX-r.left,e.clientY-r.top,1);}
+  stage.addEventListener('pointermove',onMove,{passive:true});
+  stage.addEventListener('pointerleave',()=>{last=null;});
+
+  function auto(t){
+    const s=rect[2]/dpr, ox=rect[0]/dpr, oy=rect[1]/dpr;
+    const cx=ox+s*.47, cy=oy+s*.34;
+    return [cx+Math.sin(t*.00055)*s*.17+Math.sin(t*.0013)*s*.03, cy+Math.sin(t*.0009+1.2)*s*.15];
+  }
+
+  let trackVisible = true, hasDrawn = false;
+  if ('IntersectionObserver' in window && track) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ trackVisible = entry.isIntersecting; });
+    }, { rootMargin: '250px 0px' });
+    io.observe(track);
+  }
+
+  const l1=document.getElementById('l1'),under=document.getElementById('under'),hint=document.getElementById('hint');
+  let prev=performance.now(),decAcc=0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-prev)/1000);prev=now;
+    if(!trackVisible && hasDrawn) return;
+    if(!A || !B) return;
+    if(readyT) ready=Math.min(1,(now-readyT)/700);
+    if(!reduce && (now-lastMove>3200 || (touch && !user))){ const a=auto(now); push(a[0],a[1],.95); }
+
+    const r=track.getBoundingClientRect();const span=r.height-H;
+    const p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+    const scan=Math.min(1,Math.max(0,(p-.06)/.7));
+    l1.style.opacity=(1-Math.min(1,scan*1.4)*.75).toFixed(3);
+    under.style.opacity=scan>.55?1:0;hint.style.opacity=scan>.05?0:1;
+
+    gl.useProgram(trailP.p);gl.bindFramebuffer(gl.FRAMEBUFFER,B.f);gl.viewport(0,0,B.w,B.h);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A.t);gl.uniform1i(trailP.u.uPrev,0);
+    const arr=new Float32Array(24);pts.forEach((q,i)=>{arr[i*3]=q[0]/W;arr[i*3+1]=1-q[1]/H;arr[i*3+2]=q[2];});
+    gl.uniform3fv(trailP.u.uPts,arr);gl.uniform1f(trailP.u.uCount,pts.length);
+    gl.uniform1f(trailP.u.uRad,W<=760?.15:.125);
+    decAcc+=dt*(reduce?.15:.3);const st=Math.floor(decAcc*255);decAcc-=st/255;gl.uniform1f(trailP.u.uDec,st/255);gl.uniform2f(trailP.u.uAsp,W/H,1);
+    gl.drawArrays(gl.TRIANGLES,0,3);pts.length=0;
+    [A,B]=[B,A];
+
+    gl.useProgram(mainP.p);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+    [[A.t,'uTrail'],[human,'uHuman'],[machine,'uMachine']].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(mainP.u[n],i);});
+    gl.uniform2f(mainP.u.uRes,canvas.width,canvas.height);gl.uniform4fv(mainP.u.uRect,rect);gl.uniform4fv(mainP.u.uEyes,EYES);
+    gl.uniform1f(mainP.u.uTime,reduce?0:now/1000);gl.uniform1f(mainP.u.uScan,scan);gl.uniform1f(mainP.u.uZoom,0);gl.uniform2fv(mainP.u.uFade,fadeY);gl.uniform4fv(mainP.u.uCopy,copyBox);gl.uniform1f(mainP.u.uPad,70*dpr);gl.uniform1f(mainP.u.uReady,ready);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    hasDrawn = true;
+  }
+  requestAnimationFrame(frame);
+}
+}
+</script>
+
 <nav id="navbar">
-  <div class="tag">MANTEJ SINGH</div>
+  <a href="#top" class="tag" title="Back to MantejTech Hero">MANTEJ SINGH</a>
   <div class="links">
     <a href="#campus-hook" class="magnet">Campus Teaser</a>
     <a href="#hardware-lab" class="magnet">Ventures</a>
@@ -3263,6 +3600,7 @@
 </nav>
 
 <div class="nav-drawer" id="navDrawer">
+  <a href="#top" class="drawer-link">MantejTech Hero (Top)</a>
   <a href="#campus-hook" class="drawer-link">Campus Teaser</a>
   <a href="#hardware-lab" class="drawer-link">Ventures</a>
   <a href="#founder-journey" class="drawer-link">Story</a>
@@ -4717,22 +5055,45 @@ if(!isTouch){
   });
 }
 
-/* Navbar Theme Transition on Scroll */
+/* Navbar Theme Transition & Hero Chrome Visibility on Scroll */
 (function(){
   const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', ()=>{
-    if (window.scrollY > 300) {
-      nav.style.background = 'rgba(27, 36, 56, 0.92)';
-      nav.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-      nav.style.color = '#E7ECF5';
-      nav.querySelector('.tag').style.color = '#E7ECF5';
-    } else {
-      nav.style.background = 'rgba(10, 10, 15, 0.85)';
-      nav.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-      nav.style.color = '#94A3B8';
-      nav.querySelector('.tag').style.color = '#F8FAFC';
+  const drawer = document.getElementById('navDrawer');
+  const heroTrack = document.getElementById('track');
+  const tagEl = nav ? nav.querySelector('.tag') : null;
+
+  function updateChromeVisibility() {
+    const badge = document.getElementById('recruiterFloatingBadge');
+    const trackBottom = heroTrack ? heroTrack.getBoundingClientRect().bottom : 0;
+    const pastHeroTop = !heroTrack || trackBottom <= 80;
+    const pastBadgeThreshold = !heroTrack || trackBottom <= window.innerHeight * 0.45;
+    const threshold = heroTrack ? heroTrack.offsetHeight + 300 : 300;
+
+    if (nav) {
+      nav.classList.toggle('nav-visible', pastHeroTop);
+      if (!pastHeroTop && drawer) drawer.classList.remove('open');
+      if (pastHeroTop && window.scrollY > threshold) {
+        nav.style.background = 'rgba(27, 36, 56, 0.92)';
+        nav.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+        nav.style.color = '#E7ECF5';
+        if (tagEl) tagEl.style.color = '#E7ECF5';
+      } else {
+        nav.style.background = 'rgba(10, 10, 15, 0.85)';
+        nav.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+        nav.style.color = '#94A3B8';
+        if (tagEl) tagEl.style.color = '#F8FAFC';
+      }
     }
-  });
+    if (badge) {
+      badge.classList.toggle('badge-visible', pastBadgeThreshold);
+    }
+    document.body.classList.toggle('in-hero-stage', !pastHeroTop);
+  }
+
+  window.addEventListener('scroll', updateChromeVisibility, { passive: true });
+  window.addEventListener('resize', updateChromeVisibility, { passive: true });
+  document.addEventListener('DOMContentLoaded', updateChromeVisibility);
+  updateChromeVisibility();
 })();
 
 /* Hero Intro Animation & Scroll-linked Reveal */
@@ -4748,35 +5109,9 @@ function runHeroEntrance() {
 /* ---------- TERMINAL BOOT SEQUENCE INTRO RUNNER ---------- */
 (function(){
   const overlay = document.getElementById('bootOverlay');
-  if (!overlay) {
-    runHeroEntrance();
-    return;
-  }
-  
-  if (sessionStorage.getItem('bootloaderPlayed')) {
-    overlay.style.display = 'none';
-    runHeroEntrance();
-    return;
-  }
-  
-  const lines = overlay.querySelectorAll('.boot-line');
-  let delay = 150;
-  
-  lines.forEach((line, index) => {
-    setTimeout(() => {
-      line.classList.add('visible');
-    }, delay);
-    delay += 250;
-  });
-  
-  setTimeout(() => {
-    overlay.classList.add('fade-out');
-    sessionStorage.setItem('bootloaderPlayed', 'true');
-    setTimeout(() => {
-      overlay.style.display = 'none';
-    }, 500);
-    runHeroEntrance();
-  }, delay + 400);
+  if (overlay) overlay.style.display = 'none';
+  try { sessionStorage.setItem('bootloaderPlayed', 'true'); } catch(e) {}
+  runHeroEntrance();
 })();
 
 if (!reduceMotion) {
