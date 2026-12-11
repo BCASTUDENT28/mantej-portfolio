@@ -1,0 +1,121 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname);
+const PORT = Number(process.env.PORT) || 3000;
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+const BLOCKED_PREFIXES = ['/scripts/', '/node_modules/', '/.'];
+const BLOCKED_FILES = new Set(['/server.mjs', '/package.json', '/bun.lock', '/metadata.json']);
+
+function safeResolvePath(rawUrlPath) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(rawUrlPath.split('?')[0]);
+  } catch {
+    return null;
+  }
+  const normalized = decoded === '/' ? '/index.html' : decoded;
+  if (BLOCKED_FILES.has(normalized) || BLOCKED_PREFIXES.some((p) => normalized.startsWith(p))) {
+    return null;
+  }
+  const candidate = path.resolve(ROOT_DIR, '.' + normalized);
+  if (candidate !== ROOT_DIR && !candidate.startsWith(ROOT_DIR + path.sep)) {
+    return null;
+  }
+  return candidate;
+}
+
+const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  const filePath = safeResolvePath(req.url || '/');
+  if (!filePath) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
+
+  fs.stat(filePath, (err, stats) => {
+    if (err || !stats.isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const isMedia = ext === '.mp4' || ext === '.webm' || ext === '.webp' || ext === '.jpg' || ext === '.png';
+    const baseHeaders = {
+      'Content-Type': contentType,
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Cache-Control': isMedia ? 'public, max-age=86400' : 'no-cache',
+      'Accept-Ranges': 'bytes',
+    };
+
+    const range = req.headers.range;
+    if (range && (ext === '.mp4' || ext === '.webm')) {
+      const match = /^bytes=(\d+)-(\d*)$/.exec(range);
+      if (!match) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        res.end();
+        return;
+      }
+      const start = Number(match[1]);
+      const end = match[2] ? Math.min(Number(match[2]), stats.size - 1) : stats.size - 1;
+      if (start >= stats.size || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+        'Content-Length': end - start + 1,
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, { ...baseHeaders, 'Content-Length': stats.size });
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    fs.createReadStream(filePath).pipe(res);
+  });
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`MantejTech static server listening on http://0.0.0.0:${PORT}`);
+});

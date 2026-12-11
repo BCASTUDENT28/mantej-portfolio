@@ -4,27 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MantejTech — Agency &amp; Portfolio | Mantej Singh</title>
-<meta name="description" content="Mantej Singh — BCA student and startup founder at LPU. Turns any website URL into native iOS & Android apps. Building it live as CEO & CTO.">
+<meta name="description" content="Mantej Singh — BCA student and startup founder at LPU building ApplifyNow, HustleSmith Studio, and full-stack software &amp; hardware systems.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://mantej.vercel.app/">
 <!-- Open Graph & Social Share Meta Tags -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mantej.vercel.app">
-<meta property="og:title" content="Mantej Singh — Founder / Builder / Creator">
-<meta property="og:description" content="BCA student & startup founder at LPU. Building ApplifyNow & HustleSmith Studio live. Watch YouTube vlogs @mantejtechvlogs.">
+<meta property="og:site_name" content="MantejTech">
+<meta property="og:url" content="https://mantej.vercel.app/">
+<meta property="og:title" content="MantejTech — Agency &amp; Portfolio | Mantej Singh">
+<meta property="og:description" content="Mantej Singh — BCA student and startup founder at LPU building ApplifyNow, HustleSmith Studio, and full-stack software &amp; hardware systems.">
 <meta property="og:image" content="https://mantej.vercel.app/brand-logo.jpg">
+<meta property="og:image:alt" content="MantejTech Agency &amp; Portfolio by Mantej Singh">
 
 <!-- Twitter Card Meta Tags -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://mantej.vercel.app">
-<meta name="twitter:title" content="Mantej Singh — Founder / Builder / Creator">
-<meta name="twitter:description" content="BCA student & startup founder at LPU. Building ApplifyNow & HustleSmith Studio live. Watch YouTube vlogs @mantejtechvlogs.">
+<meta name="twitter:url" content="https://mantej.vercel.app/">
+<meta name="twitter:title" content="MantejTech — Agency &amp; Portfolio | Mantej Singh">
+<meta name="twitter:description" content="Mantej Singh — BCA student and startup founder at LPU building ApplifyNow, HustleSmith Studio, and full-stack software &amp; hardware systems.">
 <meta name="twitter:image" content="https://mantej.vercel.app/brand-logo.jpg">
+
+<!-- Schema.org Structured Data (Person, Organization, WebSite) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://mantej.vercel.app/#person",
+      "name": "Mantej Singh",
+      "url": "https://mantej.vercel.app/",
+      "image": "https://mantej.vercel.app/brand-logo.jpg",
+      "jobTitle": "Founder & Full-Stack Engineer",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Lovely Professional University"
+      },
+      "worksFor": {
+        "@id": "https://mantej.vercel.app/#organization"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@mantejtechvlogs",
+        "https://www.instagram.com/hustler_mantej/",
+        "https://www.linkedin.com/in/mantej-singh-307134379/",
+        "https://www.hustlesmith.studio"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mantej.vercel.app/#organization",
+      "name": "MantejTech",
+      "url": "https://mantej.vercel.app/",
+      "logo": "https://mantej.vercel.app/brand-logo.jpg",
+      "founder": {
+        "@id": "https://mantej.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mantej.vercel.app/#website",
+      "url": "https://mantej.vercel.app/",
+      "name": "MantejTech — Agency & Portfolio | Mantej Singh",
+      "description": "Mantej Singh — BCA student and startup founder at LPU building ApplifyNow, HustleSmith Studio, and full-stack software & hardware systems.",
+      "publisher": {
+        "@id": "https://mantej.vercel.app/#person"
+      }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="alternate icon" href="favicon.ico">
-<link rel="preload" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" as="fetch" crossorigin>
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.72/build/spline-viewer.js" async></script>
+<link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.72/build/spline-viewer.js" async crossorigin="anonymous"></script>
 <style>
   /* ---------- HARDWARE SPEC MODAL & RECRUITER PACK ---------- */
   .hw-spec-modal-backdrop, .recruiter-modal-backdrop {
@@ -103,14 +156,14 @@
   .code-tab-btn {
     background: transparent;
     border: none;
-    color: #64748b;
+    color: #94a3b8;
     font-family: var(--font-mono, monospace);
     font-size: 0.8rem;
     padding: 12px 16px;
     cursor: pointer;
     border-bottom: 2px solid transparent;
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
   .code-tab-btn.active {
     color: #38bdf8;
@@ -3242,33 +3295,76 @@
     background: rgba(15, 23, 42, 0.9);
     transform: translateY(-2px);
   }
-  @keyframes pulse {
-    0% { transform: scale(0.9); opacity: 0.6; }
-    50% { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(0.9); opacity: 0.6; }
+  /* Game Touch Scroll & Pointer Fix (consolidated into head) */
+  .game-container {
+    position: relative;
+    touch-action: none !important;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Accessibility & Polish: Skip Link, Focus Rings, Balanced Headings, Tabular Clock */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10000000;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: var(--font-display, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: top 0.18s ease;
+  }
+  .skip-link:focus {
+    top: 16px;
+    outline: none;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex="0"]:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  #navbar .links a,
+  #navbar .tag,
+  #navbar .cmd-trigger {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  footer #clock,
+  .tabular-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .cmd-item:focus-visible {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
 <body class="in-hero-stage">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <script>
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
   window.scrollTo(0, 0);
 </script>
-
-<!-- Boot Sequence Loader Overlay -->
-<div id="bootOverlay" class="boot-overlay" style="display: none;">
-  <div class="boot-terminal">
-    <div class="boot-line">> INITIALIZING MANTEJ_OS v4.8...</div>
-    <div class="boot-line">> PERFORMING CORE PROTOCOL INJECTIONS...</div>
-    <div class="boot-line">> [ OK ] SILICON INTERFACE MOUNTED</div>
-    <div class="boot-line">> [ OK ] HARDWARE TELEMETRY CALIBRATED</div>
-    <div class="boot-line">> [ OK ] 3D RENDER ENGINE ENGAGED</div>
-    <div class="boot-line boot-cursor">> LOADING HERO SPACE FRAMEWORK...</div>
-  </div>
-</div>
-<!-- Boot overlay bypassed so MantejTech Agency Hero displays immediately on first paint -->
 
 <!-- Liquid Glass Refraction SVG Filter -->
 <svg style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
@@ -3297,57 +3393,57 @@
 <div class="cursor-reticle" id="reticle"></div>
 
 <!-- Command Palette (Cmd + K / Ctrl + K) Modal -->
-<div id="cmdModalBackdrop" class="cmd-modal-backdrop">
+<div id="cmdModalBackdrop" class="cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation and search" aria-hidden="true">
   <div class="cmd-modal-box">
     <div class="cmd-input-wrap">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command or search sections..." autocomplete="off">
-      <span class="cmd-badge">ESC to close</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command or search sections..." aria-label="Search sections and links" autocomplete="off">
+      <span class="cmd-badge">ESC</span>
     </div>
-    <div class="cmd-list" id="cmdList">
-      <div class="cmd-group-title">NAVIGATION &amp; SECTIONS</div>
-      <div class="cmd-item" data-action="goto" data-target="#top">
-        <div class="cmd-item-left">👁️ <span>MantejTech Agency Hero (Top)</span></div>
+    <div class="cmd-list" id="cmdList" role="listbox" aria-label="Quick navigation commands">
+      <div class="cmd-group-title">Navigation &amp; Sections</div>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#top" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>MantejTech Agency Hero (Top)</span></div>
         <span class="cmd-shortcut">Top</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#hero">
-        <div class="cmd-item-left">⚡ <span>Hero Space &amp; Overview</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#hero" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Founder Profile &amp; Overview</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#hardware-lab">
-        <div class="cmd-item-left">🔬 <span>Hardware Lab &amp; Workstation Specs</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#hardware-lab" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Hardware Lab &amp; Platforms</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#engineering-projects">
-        <div class="cmd-item-left">🛠️ <span>Engineering Projects (Blink Stick &amp; Pill Reminder)</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#engineering-projects" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Engineering Projects (Blink Stick &amp; Pill Reminder)</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#founder-journey">
-        <div class="cmd-item-left">🚀 <span>Founder Journey (HustleSmith &amp; Applify)</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#founder-journey" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Founder Journey (HustleSmith &amp; Applify)</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#campus">
-        <div class="cmd-item-left">🎓 <span>Campus, Culture &amp; 1:1 Minecraft Build</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#campus" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Campus, Culture &amp; 1:1 Minecraft Build</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
-      <div class="cmd-item" data-action="goto" data-target="#connect">
-        <div class="cmd-item-left">🌐 <span>Connect &amp; Social Orbit Stage</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#connect" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Connect &amp; Social Orbit Stage</span></div>
         <span class="cmd-shortcut">Jump</span>
-      </div>
+      </button>
 
-      <div class="cmd-group-title">EXTERNAL CHANNELS &amp; CONVERSION</div>
-      <div class="cmd-item" data-action="url" data-target="https://www.youtube.com/@mantejtechvlogs">
-        <div class="cmd-item-left">📹 <span>Subscribe to MantejTech Vlogs on YouTube</span></div>
+      <div class="cmd-group-title">External Channels</div>
+      <button type="button" class="cmd-item" data-action="url" data-target="https://www.youtube.com/@mantejtechvlogs" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Subscribe to MantejTech Vlogs on YouTube</span></div>
         <span class="cmd-shortcut">YouTube ↗</span>
-      </div>
-      <div class="cmd-item" data-action="url" data-target="https://www.instagram.com/hustler_mantej/">
-        <div class="cmd-item-left">📸 <span>Follow @hustler_mantej on Instagram</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="url" data-target="https://www.instagram.com/hustler_mantej/" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Follow @hustler_mantej on Instagram</span></div>
         <span class="cmd-shortcut">Instagram ↗</span>
-      </div>
-      <div class="cmd-item" data-action="url" data-target="https://www.hustlesmith.studio">
-        <div class="cmd-item-left">🧵 <span>Shop HustleSmith Custom Denim Studio</span></div>
+      </button>
+      <button type="button" class="cmd-item" data-action="url" data-target="https://www.hustlesmith.studio" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Shop HustleSmith Custom Denim Studio</span></div>
         <span class="cmd-shortcut">Store ↗</span>
-      </div>
+      </button>
     </div>
   </div>
 </div>
@@ -3578,7 +3674,7 @@ function start(){
 }
 </script>
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary navigation">
   <a href="#top" class="tag" title="Back to MantejTech Hero">MANTEJ SINGH</a>
   <div class="links">
     <a href="#campus-hook" class="magnet">Campus Teaser</a>
@@ -3589,17 +3685,17 @@ function start(){
     <a href="#campus" class="magnet">Campus Mesh</a>
     <a href="#connect" class="magnet">Connect</a>
   </div>
-  <button class="cmd-trigger magnet" id="cmdTriggerBtn" title="Search Portfolio (Ctrl + K)" style="margin-left:auto; margin-right:10px;">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <button type="button" class="cmd-trigger magnet" id="cmdTriggerBtn" title="Search Portfolio (Ctrl + K)" aria-haspopup="dialog" aria-controls="cmdModalBackdrop" style="margin-left:auto; margin-right:10px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <span>Search</span>
     <span class="cmd-badge">⌘K</span>
   </button>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu">
+  <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navDrawer">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<div class="nav-drawer" id="navDrawer">
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
   <a href="#top" class="drawer-link">MantejTech Hero (Top)</a>
   <a href="#campus-hook" class="drawer-link">Campus Teaser</a>
   <a href="#hardware-lab" class="drawer-link">Ventures</a>
@@ -3610,6 +3706,7 @@ function start(){
   <a href="#connect" class="drawer-link">Connect</a>
 </div>
 
+<main id="main-content">
 <section id="hero">
   <!-- Subtle particle dust motes canvas -->
   <canvas id="dust-canvas" aria-hidden="true"></canvas>
@@ -3621,7 +3718,7 @@ function start(){
     <!-- Left Column: Human Intro Text & Social Links -->
     <div class="hero-content">
       <div class="eyebrow" id="eyebrow">FOUNDER &amp; FULL-STACK ENGINEER</div>
-      <h1 class="name" id="nameHeading">MANTEJ SINGH</h1>
+      <h2 class="name" id="nameHeading">MANTEJ SINGH</h2>
       <!-- SVG threshold matrix filter for metaball gooey text morphing -->
       <svg style="position:absolute;width:0;height:0;" aria-hidden="true" focusable="false">
         <defs>
@@ -3651,7 +3748,7 @@ function start(){
 
       <div class="hero-social-bar hero-cta-highlight" id="heroSocialBar">
         <!-- Prominent YouTube Subscriber CTA Card -->
-        <a href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener" class="hero-featured-cta yt-cta magnet" aria-label="Subscribe to Mantej Tech Vlogs on YouTube">
+        <a href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener noreferrer" class="hero-featured-cta yt-cta magnet" aria-label="Subscribe to Mantej Tech Vlogs on YouTube">
           <div class="cta-glow-bg yt-glow" aria-hidden="true"></div>
           <div class="cta-content">
             <div class="cta-icon-wrap yt-icon">
@@ -3666,7 +3763,7 @@ function start(){
         </a>
 
         <!-- Prominent Instagram Follower CTA Card -->
-        <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener" class="hero-featured-cta ig-cta magnet" aria-label="Follow Mantej Singh on Instagram">
+        <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer" class="hero-featured-cta ig-cta magnet" aria-label="Follow Mantej Singh on Instagram">
           <div class="cta-glow-bg ig-glow" aria-hidden="true"></div>
           <div class="cta-content">
             <div class="cta-icon-wrap ig-icon">
@@ -3682,10 +3779,10 @@ function start(){
 
         <!-- Secondary Links -->
         <div class="hero-secondary-links">
-          <a href="https://www.hustlesmith.studio" target="_blank" rel="noopener" class="h-social-btn hs magnet" title="Visit HustleSmith Startup Store">
+          <a href="https://www.hustlesmith.studio" target="_blank" rel="noopener noreferrer" class="h-social-btn hs magnet" title="Visit HustleSmith Startup Store">
             <img src="brand-logo.jpg" alt="HustleSmith Logo" style="width:22px; height:22px; border-radius:50%; object-fit:cover; flex-shrink:0;"> STARTUP STORE ↗
           </a>
-          <a href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener" class="h-social-btn li magnet">
+          <a href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener noreferrer" class="h-social-btn li magnet">
             <img src="assets/linkedin_icon.svg" alt="LinkedIn Logo" style="width:20px; height:20px; flex-shrink:0; display:block;"> LinkedIn ↗
           </a>
         </div>
@@ -3711,13 +3808,12 @@ function start(){
             <line x1="50" y1="2" x2="50" y2="15" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
             <circle cx="50" cy="3" r="3" fill="#38BDF8"/>
           </svg>
-          <!-- Cyber HUD Loading Readout -->
-          <div id="robotHudLoader" style="margin-top:14px; display:flex; align-items:center; gap:8px; background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.4); border-radius:9999px; padding:6px 16px; box-shadow:0 0 15px rgba(56,189,248,0.25);">
-            <span class="hud-spinner" style="width:8px; height:8px; background:#38bdf8; border-radius:50%; display:inline-block; animation:hudPulse 1.2s ease-in-out infinite;"></span>
-            <span style="font-family:var(--font-mono, monospace); font-size:0.75rem; color:#38bdf8; font-weight:700; letter-spacing:0.05em;">[ INITIALIZING 3D ROBOT... ]</span>
+          <!-- 3D Model Loading Readout -->
+          <div id="robotHudLoader" style="margin-top:14px; display:flex; align-items:center; gap:8px; background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:6px 14px;">
+            <span style="font-family:var(--font-mono, monospace); font-size:0.75rem; color:#94a3b8; font-weight:600; letter-spacing:0.04em;">Loading interactive 3D preview…</span>
           </div>
         </div>
-        <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" id="splineRobotViewer" style="width:100%; height:100%; display:block; opacity:0; transition:opacity 0.8s ease;"></spline-viewer>
+        <spline-viewer data-url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" id="splineRobotViewer" style="width:100%; height:100%; display:block; opacity:0; transition:opacity 0.8s ease;"></spline-viewer>
       </div>
     </div>
   </div>
@@ -3773,32 +3869,32 @@ function start(){
       
       <!-- YouthVibe Magnitude Event Reel -->
       <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(56,189,248,0.35); border-radius:20px; padding:18px; backdrop-filter:blur(12px); display:flex; flex-direction:column; box-shadow:0 8px 30px rgba(0,0,0,0.4);">
-        <span class="monospace-tag" style="color:#38bdf8; font-size:0.75rem;">🎉 YOUTHVIBE MAGNITUDE FEST</span>
+        <span class="monospace-tag" style="color:#38bdf8; font-size:0.75rem;">YouthVibe Magnitude Fest</span>
         <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#f8fafc; margin:6px 0 12px;">YouthVibe Mega Fest Reel</h3>
         <div class="campus-media-slot" style="aspect-ratio:9/16; width:100%; max-height:460px; border-radius:14px; overflow:hidden; background:#0f172a; border:1px solid rgba(56,189,248,0.2); margin:0 auto;">
-          <video autoplay muted loop playsinline poster="images/lpu_auditorium.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_auditorium.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
             <source src="assets/youthvibe_reel.mp4" type="video/mp4">
           </video>
         </div>
       </div>
 
-      <!-- African Friend & International Culture Reel -->
+      <!-- AI & Campus Creator Reel (replaces missing one_world / african_friend_reel) -->
       <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(245,158,11,0.35); border-radius:20px; padding:18px; backdrop-filter:blur(12px); display:flex; flex-direction:column; box-shadow:0 8px 30px rgba(0,0,0,0.4);">
-        <span class="monospace-tag" style="color:#f59e0b; font-size:0.75rem;">🌍 ONE WORLD DIVERSITY</span>
-        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#f8fafc; margin:6px 0 12px;">Global Campus &amp; International Vibes</h3>
+        <span class="monospace-tag" style="color:#f59e0b; font-size:0.75rem;">AI &amp; Creator Lab</span>
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#f8fafc; margin:6px 0 12px;">AI Build &amp; Campus Creator Reel</h3>
         <div class="campus-media-slot" style="aspect-ratio:9/16; width:100%; max-height:460px; border-radius:14px; overflow:hidden; background:#0f172a; border:1px solid rgba(245,158,11,0.2); margin:0 auto;">
-          <video autoplay muted loop playsinline poster="images/one_world.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
-            <source src="assets/african_friend_reel.mp4" type="video/mp4">
+          <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_main_gate.webp" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <source src="assets/ai_reel_replica.mp4" type="video/mp4">
           </video>
         </div>
       </div>
 
       <!-- Freshers Event Vlog Reel -->
       <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(52,211,153,0.35); border-radius:20px; padding:18px; backdrop-filter:blur(12px); display:flex; flex-direction:column; box-shadow:0 8px 30px rgba(0,0,0,0.4);">
-        <span class="monospace-tag" style="color:#34d399; font-size:0.75rem;">🔥 FRESHERS NIGHT VLOG</span>
+        <span class="monospace-tag" style="color:#34d399; font-size:0.75rem;">Freshers Night Vlog</span>
         <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#f8fafc; margin:6px 0 12px;">Spectra &amp; Cultural Night</h3>
         <div class="campus-media-slot" style="aspect-ratio:9/16; width:100%; max-height:460px; border-radius:14px; overflow:hidden; background:#0f172a; border:1px solid rgba(52,211,153,0.2); margin:0 auto;">
-          <video autoplay muted loop playsinline poster="images/lpu_auditorium.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_auditorium.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
             <source src="assets/freshers_event_vlog.mp4" type="video/mp4">
           </video>
         </div>
@@ -3815,7 +3911,7 @@ function start(){
   
   <div style="max-width:1100px; margin:0 auto;" data-reveal>
     <div style="text-align:center; margin-bottom:40px;">
-      <span class="monospace-tag">[ LAB_STATUS: ACTIVE ]</span>
+      <span class="monospace-tag">Hardware &amp; Platforms</span>
       <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Silicon, Firmware &amp; Telemetry</h3>
       <p style="color:#94a3b8; font-size:1rem; max-width:600px; margin:8px auto 0;">Physical prototyping stations built around low-latency controllers and embedded IoT frameworks.</p>
     </div>
@@ -3823,7 +3919,7 @@ function start(){
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
       <!-- Card 1: ESP32 & ESP32-S3 -->
       <div class="tech-border-box">
-        <span class="monospace-tag">[ PLATFORM_01 ]</span>
+        <span class="monospace-tag">01 · Microcontroller</span>
         <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:#f8fafc; margin:12px 0 8px;">ESP32 &amp; ESP32-S3</h4>
         <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">Dual-core Xtensa 32-bit controllers with built-in Wi-Fi &amp; Bluetooth, used for web socket streaming and real-time sensor processing.</p>
         <div class="spec-grid">
@@ -3836,7 +3932,7 @@ function start(){
 
       <!-- Card 2: Arduino Platforms -->
       <div class="tech-border-box">
-        <span class="monospace-tag">[ PLATFORM_02 ]</span>
+        <span class="monospace-tag">02 · Microcontroller</span>
         <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:#f8fafc; margin:12px 0 8px;">Arduino UNO &amp; Nano</h4>
         <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">Microchip AVR architectures used for sub-millisecond interrupt operations, low-level register controls, and analog signal sampling.</p>
         <div class="spec-grid">
@@ -3849,7 +3945,7 @@ function start(){
 
       <!-- Card 3: Raspberry Pi -->
       <div class="tech-border-box">
-        <span class="monospace-tag">[ PLATFORM_03 ]</span>
+        <span class="monospace-tag">03 · Edge Compute</span>
         <h4 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:#f8fafc; margin:12px 0 8px;">Raspberry Pi Series</h4>
         <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">Broadcom ARM Linux nodes acting as edge computing systems, serial command hosts, and automation databases.</p>
         <div class="spec-grid">
@@ -3869,7 +3965,7 @@ function start(){
   
   <div style="max-width:1100px; margin:0 auto;" data-reveal>
     <div style="text-align:center; margin-bottom:40px;">
-      <span class="monospace-tag">[ ENGINEERING_BLUEPRINTS ]</span>
+      <span class="monospace-tag">Engineering Blueprints</span>
       <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Schematic Notebook</h3>
       <p style="color:#94a3b8; font-size:1rem; max-width:600px; margin:8px auto 0;">Futuristic mechanical drawings and exploded wiring diagrams of custom circuit components.</p>
     </div>
@@ -3878,24 +3974,24 @@ function start(){
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
       <!-- Schematic 1: Exploded ESP32 Node -->
       <div class="tech-border-box" style="display:flex; flex-direction:column; gap:20px; align-items:center;">
-        <span class="monospace-tag">FIG 1.0 — ESP32 NODE HARDWARE</span>
-        <div class="project-schematic" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(56,189,248,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
-          <img src="images/hardware/esp32_iot_node.png" alt="ESP32 IoT Node Microcontroller Hardware" style="width:100%; height:220px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
+        <span class="monospace-tag">Fig 1.0 · ESP32 Node Hardware</span>
+        <div class="project-schematic" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="hwSpecModal" aria-label="View ESP32 Microcontroller specification" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(56,189,248,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+          <img src="images/hardware/esp32_iot_node.png" alt="ESP32 IoT Node Microcontroller Hardware" loading="lazy" decoding="async" style="width:100%; height:220px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
         </div>
         <div style="text-align:center;">
-          <h5 style="color:#f8fafc; font-family:var(--font-display); font-size:1rem; font-weight:700;">ESP32 Microcontroller Macro</h5>
+          <h4 style="color:#f8fafc; font-family:var(--font-display); font-size:1rem; font-weight:700;">ESP32 Microcontroller Macro</h4>
           <p style="color:#94a3b8; font-size:0.8rem; margin-top:4px;">Custom PCB layout with gold-plated trace routing and active status LEDs.</p>
         </div>
       </div>
 
       <!-- Schematic 2: Exploded Arduino Uno Bus -->
       <div class="tech-border-box" style="display:flex; flex-direction:column; gap:20px; align-items:center;">
-        <span class="monospace-tag">FIG 2.0 — I2C OLED DATA BUS</span>
-        <div class="project-schematic" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(52,211,153,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
-          <img src="images/hardware/i2c_oled_bus.png" alt="I2C OLED Display Data Bus Hardware Module" style="width:100%; height:220px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
+        <span class="monospace-tag">Fig 2.0 · I2C OLED Data Bus</span>
+        <div class="project-schematic" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="hwSpecModal" aria-label="View I2C OLED Data Bus specification" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(52,211,153,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+          <img src="images/hardware/i2c_oled_bus.png" alt="I2C OLED Display Data Bus Hardware Module" loading="lazy" decoding="async" style="width:100%; height:220px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
         </div>
         <div style="text-align:center;">
-          <h5 style="color:#f8fafc; font-family:var(--font-display); font-size:1rem; font-weight:700;">I2C Data Bus &amp; OLED Screen</h5>
+          <h4 style="color:#f8fafc; font-family:var(--font-display); font-size:1rem; font-weight:700;">I2C Data Bus &amp; OLED Screen</h4>
           <p style="color:#94a3b8; font-size:0.8rem; margin-top:4px;">128x64 monochrome OLED hardware module with real-time waveform telemetry.</p>
         </div>
       </div>
@@ -3912,10 +4008,10 @@ function start(){
     <!-- Project 1: Smart Blink Stick -->
     <div class="proj-container">
       <div style="order:1;">
-        <span class="monospace-tag">[ SYSTEM_PROJECT_01 ]</span>
+        <span class="monospace-tag">01 · Hardware System</span>
         <h3 style="font-family:var(--font-display); font-size:2.2rem; font-weight:900; color:#f8fafc; margin:10px 0 16px;">Smart Blink Stick</h3>
-        <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Problem:</strong> Desktop software notifications are noisy and interrupt coding workflow, while system telemetry (CPU load, build status) remains hidden inside terminals.</p>
-        <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Solution:</strong> A dedicated USB dongle that offloads telemetry to an ambient WS2812B LED array, syncing system notifications instantly over UART serial connection.</p>
+        <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Problem:</strong> Desktop software notifications are noisy and interrupt coding workflow, while system telemetry (CPU load, build status) remains hidden inside terminals.</p>
+        <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Solution:</strong> A dedicated USB dongle that offloads telemetry to an ambient WS2812B LED array, syncing system notifications instantly over UART serial connection.</p>
         <div class="spec-grid" style="margin-bottom:20px;">
           <div class="spec-item">Hardware: <strong>ESP32, NeoPixel</strong></div>
           <div class="spec-item">Software: <strong>Python Daemon</strong></div>
@@ -3924,8 +4020,8 @@ function start(){
         </div>
       </div>
       <div style="order:2;">
-        <div class="project-schematic" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(56,189,248,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
-          <img src="images/hardware/smart_blink_stick.png" alt="Smart Blink Stick USB Telemetry Hardware Prototype" style="width:100%; height:260px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
+        <div class="project-schematic" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="hwSpecModal" aria-label="View Smart Blink Stick hardware specification" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(56,189,248,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+          <img src="images/hardware/smart_blink_stick.png" alt="Smart Blink Stick USB Telemetry Hardware Prototype" loading="lazy" decoding="async" style="width:100%; height:260px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
         </div>
       </div>
     </div>
@@ -3933,10 +4029,10 @@ function start(){
     <!-- Project 2: Medicine Reminder System -->
     <div class="proj-container" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:50px;">
       <div style="order:2;">
-        <span class="monospace-tag">[ SYSTEM_PROJECT_02 ]</span>
+        <span class="monospace-tag">02 · Hardware System</span>
         <h3 style="font-family:var(--font-display); font-size:2.2rem; font-weight:900; color:#f8fafc; margin:10px 0 16px;">Auto Medicine Reminder</h3>
-        <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Problem:</strong> Elderly patients forget daily medication schedules, leading to missed doses and medication sync complications.</p>
-        <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Solution:</strong> An autonomous IoT pill reminder station. Integrates a SSD1306 display showing prescription alerts, powered by local RTC clock scheduling.</p>
+        <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Problem:</strong> Elderly patients forget daily medication schedules, leading to missed doses and medication sync complications.</p>
+        <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:12px;"><strong>Solution:</strong> An autonomous IoT pill reminder station. Integrates a SSD1306 display showing prescription alerts, powered by local RTC clock scheduling.</p>
         <div class="spec-grid" style="margin-bottom:20px;">
           <div class="spec-item">Hardware: <strong>ESP32, OLED, RTC</strong></div>
           <div class="spec-item">Software: <strong>C++ RTOS scheduling</strong></div>
@@ -3945,19 +4041,20 @@ function start(){
         </div>
       </div>
       <div style="order:1;">
-        <div class="project-schematic" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(52,211,153,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
-          <img src="images/hardware/auto_medicine_reminder.png" alt="Autonomous IoT Medicine Reminder Station Prototype" style="width:100%; height:260px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
+        <div class="project-schematic" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="hwSpecModal" aria-label="View Auto Medicine Reminder hardware specification" style="width:100%; padding:0; overflow:hidden; border:1px solid rgba(52,211,153,0.35); box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+          <img src="images/hardware/auto_medicine_reminder.png" alt="Autonomous IoT Medicine Reminder Station Prototype" loading="lazy" decoding="async" style="width:100%; height:260px; object-fit:cover; display:block; border-radius:14px; transition:transform 0.5s ease;">
         </div>
       </div>
+    </div>
     <!-- Interactive Firmware & Code Inspector Container -->
     <div class="code-inspector-container" style="margin-top:48px;">
       <div style="padding:16px 20px 0; display:flex; justify-content:space-between; align-items:center;">
-        <span class="monospace-tag" style="color:#38bdf8;">[ CODE_INSPECTOR: REAL PRODUCTION FIRMWARE ]</span>
-        <button id="copyCodeBtn" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:#94a3b8; font-family:var(--font-mono, monospace); font-size:0.75rem; padding:4px 12px; border-radius:6px; cursor:pointer;">Copy Snippet 📋</button>
+        <span class="monospace-tag" style="color:#38bdf8;">Code Inspector · Production Firmware</span>
+        <button type="button" id="copyCodeBtn" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; font-family:var(--font-mono, monospace); font-size:0.75rem; padding:4px 12px; border-radius:6px; cursor:pointer;">Copy Snippet</button>
       </div>
       <div class="code-tab-header">
-        <button class="code-tab-btn active" data-tab="tab1">esp32_rtos_scheduler.cpp</button>
-        <button class="code-tab-btn" data-tab="tab2">blink_stick_daemon.py</button>
+        <button type="button" class="code-tab-btn active" data-tab="tab1">esp32_rtos_scheduler.cpp</button>
+        <button type="button" class="code-tab-btn" data-tab="tab2">blink_stick_daemon.py</button>
         <button class="code-tab-btn" data-tab="tab3">applify_ai_agent.ts</button>
       </div>
       
@@ -4035,7 +4132,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
         </div>
       </div>
       <div class="story-card-visual" style="border-radius:16px; overflow:hidden; border:1px solid rgba(56,189,248,0.25); aspect-ratio:9/16; width:100%; max-width:320px; margin:0 auto; position:relative; background:#0f172a;">
-        <video autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+        <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_main_gate.webp" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
           <source src="assets/mantej_mountain_reel.mp4" type="video/mp4">
         </video>
         <span class="story-video-label" style="position:absolute; bottom:10px; left:10px; background:rgba(15,23,42,0.85); color:#f8fafc; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.3);">🏔️ MANTEJ — ON THE ROAD</span>
@@ -4088,7 +4185,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
         </div>
       </div>
       <div class="story-card-visual" style="border-radius:16px; overflow:hidden; border:1px solid rgba(245,158,11,0.25); aspect-ratio:9/16; width:100%; max-width:320px; margin:0 auto; position:relative; background:#0f172a;">
-        <video autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+        <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_robo_park.jpg" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
           <source src="assets/hustlesmith_promo.mp4" type="video/mp4">
         </video>
         <span class="story-video-label" style="position:absolute; bottom:10px; left:10px; background:rgba(15,23,42,0.85); color:#f8fafc; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; border:1px solid rgba(245,158,11,0.3);">💎 HUSTLESMITH PROMO</span>
@@ -4155,87 +4252,87 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
     <div class="skills-category-title">⚡ DEVELOPMENT LANGUAGES &amp; CORE STACK</div>
     <div class="skills-logos-grid">
       <div class="skill-logo-card magnet" title="JavaScript (JS)">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
         <span class="skill-name">JavaScript</span>
       </div>
       <div class="skill-logo-card magnet" title="TypeScript (TS)">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy">
         <span class="skill-name">TypeScript</span>
       </div>
       <div class="skill-logo-card magnet" title="React.js">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="React" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="React" loading="lazy">
         <span class="skill-name">React.js</span>
       </div>
       <div class="skill-logo-card magnet" title="Next.js">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" style="filter:invert(1);">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" style="filter:invert(1);">
         <span class="skill-name">Next.js</span>
       </div>
       <div class="skill-logo-card magnet" title="HTML5">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">
         <span class="skill-name">HTML5</span>
       </div>
       <div class="skill-logo-card magnet" title="CSS3">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">
         <span class="skill-name">CSS3</span>
       </div>
       <div class="skill-logo-card magnet" title="Tailwind CSS">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy">
         <span class="skill-name">Tailwind</span>
       </div>
       <div class="skill-logo-card magnet" title="Three.js 3D">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/threejs/threejs-original.svg" alt="Three.js" loading="lazy" style="filter:invert(1);">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/threejs/threejs-original.svg" alt="Three.js" loading="lazy" style="filter:invert(1);">
         <span class="skill-name">Three.js</span>
       </div>
       <div class="skill-logo-card magnet" title="Node.js">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy">
         <span class="skill-name">Node.js</span>
       </div>
       <div class="skill-logo-card magnet" title="Python">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" loading="lazy">
         <span class="skill-name">Python</span>
       </div>
       <div class="skill-logo-card magnet" title="C / C++">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
         <span class="skill-name">C / C++</span>
       </div>
       <div class="skill-logo-card magnet" title="PostgreSQL">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy">
         <span class="skill-name">PostgreSQL</span>
       </div>
       <div class="skill-logo-card magnet" title="MongoDB">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">
         <span class="skill-name">MongoDB</span>
       </div>
       <div class="skill-logo-card magnet" title="Docker">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="Docker" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="Docker" loading="lazy">
         <span class="skill-name">Docker</span>
       </div>
       <div class="skill-logo-card magnet" title="Git">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" loading="lazy">
         <span class="skill-name">Git</span>
       </div>
       <div class="skill-logo-card magnet" title="GitHub">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" loading="lazy" style="filter:invert(1);">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="GitHub" loading="lazy" style="filter:invert(1);">
         <span class="skill-name">GitHub</span>
       </div>
       <div class="skill-logo-card magnet" title="Arduino">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="Arduino" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="Arduino" loading="lazy">
         <span class="skill-name">Arduino</span>
       </div>
       <div class="skill-logo-card magnet" title="VS Code">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="VS Code" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="VS Code" loading="lazy">
         <span class="skill-name">VS Code</span>
       </div>
       <div class="skill-logo-card magnet" title="Figma">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="Figma" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="Figma" loading="lazy">
         <span class="skill-name">Figma</span>
       </div>
       <div class="skill-logo-card magnet" title="Vercel">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="Vercel" loading="lazy" style="filter:invert(1);">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="Vercel" loading="lazy" style="filter:invert(1);">
         <span class="skill-name">Vercel</span>
       </div>
       <div class="skill-logo-card magnet" title="Linux">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="Linux" loading="lazy">
+        <img referrerpolicy="no-referrer" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="Linux" loading="lazy">
         <span class="skill-name">Linux</span>
       </div>
     </div>
@@ -4339,7 +4436,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
         <p>Documenting LPU's flagship festivals and freshers celebrations — experiencing campus culture firsthand with thousands of students.</p>
 
         <div class="campus-media-slot" style="height:160px;">
-          <video autoplay muted loop playsinline poster="images/lpu_auditorium.jpg" style="width:100%;height:100%;object-fit:cover;">
+          <video muted loop playsinline preload="none" data-auto-video="true" poster="images/lpu_auditorium.jpg" style="width:100%;height:100%;object-fit:cover;">
             <source src="assets/freshers_event_vlog.mp4" type="video/mp4">
           </video>
           <div class="campus-media-caption">🎉 Freshers Event &amp; Mega Fest Reel</div>
@@ -4352,8 +4449,8 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
         <p>Showcasing 28 states, 8 UTs, and 33 countries through folk dance, Gidha, Bhangra, and fine arts exhibitions — inspiring HustleSmith Studio's geometric denim art.</p>
 
         <div class="campus-media-slot">
-          <img src="images/lpu_main_gate.webp" alt="LPU Main Gate Landmark">
-          <div class="campus-media-caption">🏛️ LPU Main Gate &amp; Cultural Landmark</div>
+          <img src="images/lpu_main_gate.webp" alt="LPU Main Gate Landmark" loading="lazy" decoding="async">
+          <div class="campus-media-caption">LPU Main Gate &amp; Cultural Landmark</div>
         </div>
       </div>
 
@@ -4363,8 +4460,8 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
         <p>Hosting classical sangeet sammelans alongside LPU's national-level student hip-hop squad, No Name Crew.</p>
 
         <div class="campus-media-slot">
-          <img src="images/lpu_robo_park.jpg" alt="LPU Academic Complex">
-          <div class="campus-media-caption">🏢 Academic Complex &amp; Creative Labs</div>
+          <img src="images/lpu_robo_park.jpg" alt="LPU Academic Complex" loading="lazy" decoding="async">
+          <div class="campus-media-caption">Academic Complex &amp; Creative Labs</div>
         </div>
       </div>
     </div>
@@ -4660,7 +4757,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
   
   <div style="max-width:1100px; margin:0 auto;" data-reveal>
     <div style="text-align:center; margin-bottom:32px;">
-      <span class="monospace-tag">[ STATUS: ACTIVE BUILD ]</span>
+      <span class="monospace-tag">Current Focus</span>
       <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Parallel Tracks</h3>
     </div>
 
@@ -4709,7 +4806,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
 
   <div style="max-width:1100px; margin:0 auto;" data-reveal>
     <div style="text-align:center; margin-bottom:32px;">
-      <span class="monospace-tag">[ SYSTEM_TELEMETRY: ONLINE ]</span>
+      <span class="monospace-tag">Engineering Metrics</span>
       <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Live Developer Activity &amp; Build Health</h3>
       <p style="color:#94a3b8; font-size:0.95rem; max-width:600px; margin:8px auto 0;">Real-time engineering metrics, code throughput, system uptime, and hardware bus protocol logs.</p>
     </div>
@@ -4748,7 +4845,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
 
   <div style="max-width:900px; margin:0 auto;" data-reveal>
     <div style="margin-bottom:36px;">
-      <span class="monospace-tag">[ CHRONOLOGICAL_LOGS ]</span>
+      <span class="monospace-tag">Build Logs</span>
       <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Dev Ledger &amp; Architecture Notes</h3>
       <p style="color:#94a3b8; font-size:0.95rem; margin-top:6px;">Milestone logs from building high-scale full-stack applications and low-level hardware devices.</p>
     </div>
@@ -4820,33 +4917,31 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
           <p>Founder of HustleSmith Studio</p>
         </div>
       </div>
-      <a class="mstack-card" data-platform="instagram" href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener">
+      <a class="mstack-card" data-platform="instagram" href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer">
         <div class="left"><div class="mstack-icon"><img src="assets/instagram_icon.svg" alt="Instagram Logo" style="width:24px; height:24px; display:block;"></div>
         <div><h4>Instagram</h4><p>Behind the build — @hustler_mantej</p></div></div>
         <span class="mstack-arrow">↗</span>
       </a>
-      <a class="mstack-card" data-platform="youtube" href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener">
+      <a class="mstack-card" data-platform="youtube" href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener noreferrer">
         <div class="left"><div class="mstack-icon"><img src="assets/youtube_icon.svg" alt="YouTube Logo" style="width:24px; height:24px; display:block;"></div>
         <div><h4>YouTube</h4><p>Startups, hardware, tech — weekly</p></div></div>
         <span class="mstack-arrow">↗</span>
       </a>
-      <a class="mstack-card" data-platform="linkedin" href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener">
+      <a class="mstack-card" data-platform="linkedin" href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener noreferrer">
         <div class="left"><div class="mstack-icon"><img src="assets/linkedin_icon.svg" alt="LinkedIn Logo" style="width:24px; height:24px; display:block;"></div>
         <div><h4>LinkedIn</h4><p>Follow the AI &amp; startup build in public</p></div></div>
         <span class="mstack-arrow">↗</span>
       </a>
-      <a class="mstack-card" data-platform="hustlesmith" href="https://www.hustlesmith.studio" target="_blank" rel="noopener">
-        <div class="left"><div class="mstack-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg></div>
+      <a class="mstack-card" data-platform="hustlesmith" href="https://www.hustlesmith.studio" target="_blank" rel="noopener noreferrer">
+        <div class="left"><div class="mstack-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg></div>
         <div><h4>HustleSmith Studio</h4><p>www.hustlesmith.studio ↗ Live Store</p></div></div>
         <span class="mstack-arrow">↗</span>
       </a>
-      </div>
     </div>
 
     <div class="orbit-copy">
       <h2>One ecosystem.<br>Three channels.</h2>
       <p>Instagram, YouTube, and LinkedIn — orbiting live. Click any channel to connect and follow the journey.</p>
-
     </div>
   </div>
 </section>
@@ -4856,43 +4951,41 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
   </div>
   <div class="qr-wrap" data-reveal style="max-width:800px;margin:0 auto;background:rgba(30,41,59,0.7);border:1px solid rgba(56,189,248,0.3);border-radius:24px;padding:36px;text-align:center;backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;">
     <div class="qr-frame" id="qrFrame" style="margin-bottom:24px;">
-      <div id="qrcode">
-        <img id="realQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Fmantej.vercel.app&color=0f172a&bgcolor=ffffff" alt="Mantej Singh Portfolio QR Code" width="200" height="200" style="display:block; border-radius:12px; background:#ffffff; padding:12px; box-shadow:0 0 30px rgba(56,189,248,0.4);">
-      </div>
+      <div id="qrcode" role="img" aria-label="Mantej Singh Portfolio QR Code" style="width:200px;height:200px;border-radius:12px;background:#ffffff;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(56,189,248,0.35);"></div>
       <div class="qr-beam"></div>
     </div>
     <div class="qr-copy" style="max-width:600px;">
-      <h2 style="font-size:1.5rem;font-family:var(--font-display);font-weight:800;color:#f8fafc;margin-bottom:12px;">Save QR Code to Gallery / Photos 📸</h2>
-      <p style="color:#94a3b8;font-size:1rem;line-height:1.6;margin-bottom:24px;">
-        Click the green button below to download and save this QR code directly into your phone's Gallery or Photos! Share it with your friends to subscribe on YouTube (<strong style="color:#38bdf8;">@mantejtechvlogs</strong>) and follow on Instagram (<strong style="color:#e879f9;">@hustler_mantej</strong>).
+      <h2 style="font-size:1.5rem;font-family:var(--font-display);font-weight:800;color:#f8fafc;margin-bottom:12px;">Save QR Code to Gallery / Photos</h2>
+      <p style="color:#cbd5e1;font-size:1rem;line-height:1.6;margin-bottom:24px;">
+        Download and save this QR code directly into your phone's Gallery or Photos. Share it with friends to subscribe on YouTube (<strong style="color:#38bdf8;">@mantejtechvlogs</strong>) and follow on Instagram (<strong style="color:#e879f9;">@hustler_mantej</strong>).
       </p>
       
-      <button class="magnet" id="saveQrBtn" onclick="saveQrCodeToGallery(event)" style="padding:14px 32px;font-family:var(--font-display);font-weight:700;border-radius:14px;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#ffffff;border:none;box-shadow:0 4px 25px rgba(16,185,129,0.5);cursor:pointer;font-size:1rem;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s ease;">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        SAVE QR TO GALLERY / PHOTOS 📥
+      <button type="button" class="magnet" id="saveQrBtn" style="padding:14px 32px;font-family:var(--font-display);font-weight:700;border-radius:14px;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#ffffff;border:none;box-shadow:0 4px 25px rgba(16,185,129,0.5);cursor:pointer;font-size:1rem;display:inline-flex;align-items:center;gap:10px;transition:transform 0.2s ease, box-shadow 0.2s ease;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Save QR to Gallery / Photos
       </button>
-      <div id="qrSaveToast" style="display:none;color:#34d399;font-size:0.95rem;font-weight:700;margin-top:14px;letter-spacing:0.05em;">✓ QR CODE SAVED TO GALLERY / DOWNLOADS!</div>
+      <div id="qrSaveToast" role="status" aria-live="polite" style="display:none;color:#34d399;font-size:0.95rem;font-weight:700;margin-top:14px;letter-spacing:0.05em;">✓ QR code saved to downloads</div>
       
       <!-- Session Scan Counter -->
       <div class="qr-counter-container" style="margin-top: 24px; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; justify-content: center;">
-        <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; animation: pulse 1.5s infinite;"></span>
-        <span id="qrCounterText">... freshers connected</span>
+        <span id="qrCounterText" class="tabular-num">Connecting…</span>
       </div>
     </div>
   </div>
 </section>
 </div><!-- /trace-wrap -->
+</main>
 
 <footer>
-  <div>© 2026 <span style="color: var(--trust-navy); font-weight: 700;">MANTEJ SINGH</span></div>
+  <div>© 2026 <span style="color: #f8fafc; font-weight: 700;">MANTEJ SINGH</span></div>
   <div>LPU · <span style="color: var(--cloud-accent); font-weight: 700;">PUNJAB, INDIA</span></div>
-  <div id="clock">00:00:00</div>
+  <div id="clock" class="tabular-num">00:00:00</div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4903,12 +4996,50 @@ const isTouch = window.matchMedia('(hover:none)').matches;
   const toggleBtn = document.getElementById('navToggle');
   const drawer = document.getElementById('navDrawer');
   if(!toggleBtn || !drawer) return;
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
   toggleBtn.addEventListener('click', ()=>{
-    drawer.classList.toggle('open');
+    setDrawer(!drawer.classList.contains('open'));
   });
   drawer.querySelectorAll('a').forEach(link=>{
-    link.addEventListener('click', ()=> drawer.classList.remove('open'));
+    link.addEventListener('click', ()=> setDrawer(false));
   });
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setDrawer(false);
+      toggleBtn.focus();
+    }
+  });
+})();
+
+/* Viewport-Gated Video Playback Manager (pauses off-screen & respects reduced-motion) */
+(function(){
+  const videos = document.querySelectorAll('video[data-auto-video="true"]');
+  if (!videos.length) return;
+  if (reduceMotion) {
+    videos.forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.setAttribute('controls', '');
+    });
+    return;
+  }
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (video.preload === 'none') video.preload = 'metadata';
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        if (!video.paused) video.pause();
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '120px 0px' });
+  videos.forEach((v) => io.observe(v));
 })();
 
 /* Particle Dust Motes in Hero Backdrop */
@@ -5015,10 +5146,32 @@ const isTouch = window.matchMedia('(hover:none)').matches;
   splineEl.addEventListener('load-complete', hideFallback);
   splineEl.addEventListener('load', hideFallback);
 
-  // Safety fallback reveal timer
-  setTimeout(hideFallback, 2800);
-  const logoPoll = setInterval(removeSplineLogo, 100);
-  setTimeout(() => clearInterval(logoPoll), 8000);
+  // Lazy-mount Spline 3D scene only when #hero approaches viewport so LCP hero paints first
+  let splineMounted = false;
+  function mountSplineScene() {
+    if (splineMounted) return;
+    splineMounted = true;
+    const targetUrl = splineEl.dataset.url;
+    if (targetUrl && !splineEl.getAttribute('url')) {
+      splineEl.setAttribute('url', targetUrl);
+    }
+    setTimeout(hideFallback, 3200);
+    const logoPoll = setInterval(removeSplineLogo, 150);
+    setTimeout(() => clearInterval(logoPoll), 8000);
+  }
+
+  const heroSection = document.getElementById('hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const splineIo = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        mountSplineScene();
+        splineIo.disconnect();
+      }
+    }, { rootMargin: '300px 0px' });
+    splineIo.observe(heroSection);
+  } else {
+    mountSplineScene();
+  }
 
   // Interactive mouse tilt motion engine
   if (robotStage && splineWrapper) {
@@ -5490,7 +5643,16 @@ const platformData = {
   }
   function scheduleHide(){ hidePanelTimer = setTimeout(()=> panel.classList.remove('show'), 140); }
 
-  function launch(url){ window.open(url, '_blank'); }
+  function launch(url){
+    if (typeof url !== 'string' || !/^https:\/\//i.test(url)) return;
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
 
   orbs.forEach(orb=>{
     orb.el.addEventListener('mouseenter', ()=>{ orb.frozen = true; showPanel(orb); });
@@ -5512,7 +5674,7 @@ const platformData = {
   function loop(now){
     requestAnimationFrame(loop);
     if(reduceMotion) return;
-    const dt = (now - t0)/1000; t0 = now;
+    const dt = Math.min(0.05, (now - t0)/1000); t0 = now;
     orbs.forEach(orb=>{
       if(!orb.frozen) orb.phase += speed*dt;
       const x = Math.cos(orb.phase) * radiusX;
@@ -5525,15 +5687,19 @@ const platformData = {
       orb.el.style.zIndex = Math.round(depth*10);
       orb.el.style.opacity = 0.65 + depth*0.35;
       
+      const svgIcon = orb.el.querySelector('svg');
       if(orb.frozen){
         const brandColor = orb.key === 'instagram' ? '#E1306C' : orb.key === 'youtube' ? '#FF0000' : '#0A66C2';
         orb.el.style.borderColor = brandColor;
-        orb.el.querySelector('svg').style.stroke = brandColor;
-        orb.el.querySelector('svg').style.opacity = '1';
+        if (svgIcon) {
+          svgIcon.style.stroke = brandColor;
+          svgIcon.style.opacity = '1';
+        }
       } else {
         orb.el.style.borderColor = 'var(--border-light)';
-        orb.el.querySelector('svg').style.stroke = 'var(--text-main)';
-        orb.el.querySelector('svg').style.opacity = '0';
+        if (svgIcon) {
+          svgIcon.style.stroke = 'var(--text-main)';
+        }
       }
     });
   }
@@ -5605,17 +5771,6 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 })();
 </script>
 
-<style>
-
-  /* Game Touch Scroll & Pointer Fix */
-  .game-container {
-    position: relative;
-    touch-action: none !important;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-</style>
 <script>
 /* ---------- T-REX RUNNER ENGINE (GOOGLE DINO) ---------- */
 (function() {
@@ -6045,71 +6200,83 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 
   // QR Code Renderer & Native Web Share API Handler
   (function() {
-    // QRCode JS fallback generation
-    if (typeof QRCode !== 'undefined') {
-      const qrel = document.getElementById('qrcode');
-      if (qrel && !qrel.querySelector('canvas')) {
-        qrel.innerHTML = '';
-        new QRCode(qrel, {
-          text: window.location.href,
-          width: 180,
-          height: 180,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
-        });
-      }
+    // Local QRCode canvas generation (zero third-party image requests)
+    const qrTargetUrl = 'https://mantej.vercel.app/';
+    const qrel = document.getElementById('qrcode');
+    if (typeof QRCode !== 'undefined' && qrel && !qrel.querySelector('canvas')) {
+      qrel.textContent = '';
+      new QRCode(qrel, {
+        text: qrTargetUrl,
+        width: 180,
+        height: 180,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
     }
 
-    // Guaranteed Universal Share Engine (Native Web Share + Custom Modal)
-  
-    window.saveQrCodeToGallery = function(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    const toast = document.getElementById('qrSaveToast');
-
-    // Draw QR image via canvas to bypass CORS (crossOrigin hack)
-    const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(window.location.href);
-
-    function showToast() {
-      if (toast) {
+    function saveQrCodeToGallery(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const toast = document.getElementById('qrSaveToast');
+      function showToast(msg) {
+        if (!toast) return;
+        if (msg) toast.textContent = msg;
         toast.style.display = 'block';
         setTimeout(() => { toast.style.display = 'none'; }, 4000);
       }
-    }
 
-    // Method 1: crossOrigin canvas → blob → download
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = function() {
+      const sourceCanvas = qrel ? qrel.querySelector('canvas') : null;
+      const sourceImg = qrel ? qrel.querySelector('img') : null;
+      const drawable = sourceCanvas || sourceImg;
+      if (!drawable) {
+        showToast('QR code is still initializing — please try again.');
+        return;
+      }
+
       try {
+        const size = 440;
+        const pad = 32;
         const offscreen = document.createElement('canvas');
-        offscreen.width  = img.naturalWidth  || 400;
-        offscreen.height = img.naturalHeight || 400;
+        offscreen.width = size;
+        offscreen.height = size;
         const octx = offscreen.getContext('2d');
-        octx.drawImage(img, 0, 0);
-        offscreen.toBlob(function(blob) {
-          if (!blob) { fallback(); return; }
-          const blobUrl = URL.createObjectURL(blob);
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, size, size);
+        octx.imageSmoothingEnabled = false;
+        octx.drawImage(drawable, pad, pad, size - pad * 2, size - pad * 2);
+
+        const triggerDownload = (href) => {
           const link = document.createElement('a');
           link.download = 'Mantej_Portfolio_QR_Code.png';
-          link.href     = blobUrl;
+          link.href = href;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
-          showToast();
-        }, 'image/png');
-      } catch(err) { fallback(); }
-    };
-    img.onerror = fallback;
-    img.src = qrUrl + '&t=' + Date.now(); // cache-bust
+          showToast('✓ QR code saved to downloads');
+        };
 
-    // Fallback: open in new tab so user can long-press save on mobile
-    function fallback() {
-      window.open(qrUrl, '_blank');
-      showToast();
+        if (offscreen.toBlob) {
+          offscreen.toBlob((blob) => {
+            if (!blob) {
+              triggerDownload(offscreen.toDataURL('image/png'));
+              return;
+            }
+            const blobUrl = URL.createObjectURL(blob);
+            triggerDownload(blobUrl);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+          }, 'image/png');
+        } else {
+          triggerDownload(offscreen.toDataURL('image/png'));
+        }
+      } catch (err) {
+        showToast('Unable to export QR code in this browser.');
+      }
     }
-  };
+
+    const saveQrBtn = document.getElementById('saveQrBtn');
+    if (saveQrBtn) {
+      saveQrBtn.addEventListener('click', saveQrCodeToGallery);
+    }
   (function() {
     const shareBtn = document.getElementById('shareQrBtn');
     const shareModal = document.getElementById('shareModal');
@@ -6190,22 +6357,22 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
     </div>
     
     <div class="share-options-grid">
-      <a href="https://api.whatsapp.com/send?text=Check%20out%20Mantej%20Singh%27s%20portfolio,%20YouTube%20%26%20Instagram!%20Take%20a%20screenshot%20of%20the%20QR%20code%20to%20connect:%20https://mantej.vercel.app" target="_blank" rel="noopener" class="share-opt-btn wa">
+      <a href="https://api.whatsapp.com/send?text=Check%20out%20Mantej%20Singh%27s%20portfolio,%20YouTube%20%26%20Instagram!%20Take%20a%20screenshot%20of%20the%20QR%20code%20to%20connect:%20https://mantej.vercel.app" target="_blank" rel="noopener noreferrer" class="share-opt-btn wa">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.764.459 3.487 1.333 5.006l-1.417 5.176 5.297-1.389c1.472.802 3.134 1.224 4.774 1.225h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.668-1.038-5.177-2.924-7.062a9.923 9.923 0 00-7.056-2.955zm5.666 14.288c-.24.673-1.399 1.282-1.923 1.344-.524.062-1.2.088-3.447-.841-2.876-1.189-4.726-4.116-4.87-4.307-.144-.191-1.168-1.554-1.168-2.964 0-1.41.738-2.103 1.002-2.39.264-.287.575-.359.767-.359.192 0 .384.002.551.01.179.008.419-.068.657.502.24.575.815 1.989.887 2.133.072.144.12.312.024.503-.096.191-.144.311-.287.478-.144.168-.303.376-.433.504-.144.144-.294.301-.126.589.168.288.747 1.233 1.603 1.996 1.101.981 2.031 1.286 2.319 1.43.288.144.456.12.624-.072.168-.192.719-.838.911-1.126.192-.288.384-.24.647-.144.264.096 1.677.791 1.964.935.288.144.479.216.551.336.072.12.072.695-.168 1.368z"/></svg>
         <span>WhatsApp</span>
       </a>
 
-      <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener" class="share-opt-btn ig">
+      <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer" class="share-opt-btn ig">
         <img src="assets/instagram_icon.svg" alt="Instagram Logo" style="width:20px; height:20px; flex-shrink:0;">
         <span>Instagram</span>
       </a>
 
-      <a href="https://www.youtube.com/@mantejtechvlogs?sub_confirmation=1" target="_blank" rel="noopener" class="share-opt-btn yt">
+      <a href="https://www.youtube.com/@mantejtechvlogs?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="share-opt-btn yt">
         <img src="assets/youtube_icon.svg" alt="YouTube Logo" style="width:20px; height:20px; flex-shrink:0;">
         <span>YouTube</span>
       </a>
 
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mantej.vercel.app" target="_blank" rel="noopener" class="share-opt-btn li">
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mantej.vercel.app" target="_blank" rel="noopener noreferrer" class="share-opt-btn li">
         <img src="assets/linkedin_icon.svg" alt="LinkedIn Logo" style="width:20px; height:20px; flex-shrink:0;">
         <span>LinkedIn</span>
       </a>
@@ -6254,7 +6421,7 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 
     <!-- Center Active Image Container -->
     <div class="lightbox-img-wrapper" id="lbImgWrapper">
-      <img id="lbActiveImg" src="" alt="Fullscreen View" class="lightbox-img">
+      <img id="lbActiveImg" alt="Fullscreen View" class="lightbox-img" decoding="async">
     </div>
 
     <!-- Next Arrow Button -->
@@ -6537,9 +6704,12 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
   const input = document.getElementById('cmdInput');
   const cmdList = document.getElementById('cmdList');
   if (!backdrop || !input || !cmdList) return;
+  let lastFocused = null;
 
   function openCmd() {
+    lastFocused = document.activeElement;
     backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
     input.value = '';
     filterItems('');
     setTimeout(() => input.focus(), 50);
@@ -6547,12 +6717,14 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 
   function closeCmd() {
     backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
   if (triggerBtn) triggerBtn.addEventListener('click', openCmd);
 
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (backdrop.classList.contains('open')) closeCmd();
       else openCmd();
@@ -6571,11 +6743,7 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
     const q = query.toLowerCase().trim();
     items.forEach(item => {
       const text = item.textContent.toLowerCase();
-      if (!q || text.includes(q)) {
-        item.style.display = 'flex';
-      } else {
-        item.style.display = 'none';
-      }
+      item.style.display = (!q || text.includes(q)) ? 'flex' : 'none';
     });
   }
 
@@ -6590,21 +6758,29 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
     const target = item.dataset.target;
     closeCmd();
 
-    if (action === 'goto' && target) {
+    if (action === 'goto' && target && /^#[a-zA-Z0-9_-]+$/.test(target)) {
       const targetEl = document.querySelector(target);
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
+        targetEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       }
+    } else if (action === 'url' && target && /^https:\/\//i.test(target)) {
+      const a = document.createElement('a');
+      a.href = target;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   });
 })();
 </script>
 
 <!-- Hardware Technical Spec Sheet Modal -->
-<div id="hwSpecModal" class="hw-spec-modal-backdrop">
+<div id="hwSpecModal" class="hw-spec-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hwSpecTitle" aria-hidden="true">
   <div class="hw-spec-modal-box">
-    <button class="modal-close-btn" id="closeHwSpecModal">&times;</button>
-    <span class="monospace-tag" style="color:#38bdf8;">[ TECHNICAL_SPEC_SHEET ]</span>
+    <button type="button" class="modal-close-btn" id="closeHwSpecModal" aria-label="Close hardware specification modal">&times;</button>
+    <span class="monospace-tag" style="color:#38bdf8;">Technical Specification</span>
     <h3 id="hwSpecTitle" style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:#f8fafc; margin:10px 0 4px;">ESP32 IoT Node Specification</h3>
     <p id="hwSpecSub" style="color:#94a3b8; font-size:0.88rem; margin-bottom:20px;">Microcontroller &amp; Sensor Interfacing Parameters</p>
 
@@ -6626,74 +6802,107 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 </div>
 
 <!-- Book a Meeting Modal (Powered by Cal.com) -->
-<div id="recruiterModal" class="recruiter-modal-backdrop">
+<div id="recruiterModal" class="recruiter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recruiterModalTitle" aria-hidden="true">
   <div class="recruiter-modal-box" style="max-width: 720px; width: 95%; max-height: 92vh; display:flex; flex-direction:column; padding:20px; border:1px solid rgba(56,189,248,0.35); background:rgba(15,23,42,0.95);">
-    <button class="modal-close-btn" id="closeRecruiterModal">&times;</button>
+    <button type="button" class="modal-close-btn" id="closeRecruiterModal" aria-label="Close booking modal">&times;</button>
     
     <div style="margin-bottom:10px; text-align:left;">
-      <span class="monospace-tag" style="color:#38bdf8;">[ CAL.COM_30MIN_SCHEDULER ]</span>
-      <h3 style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#f8fafc; margin:4px 0 2px;">Book a Meeting with Mantej</h3>
-      <p style="color:#94a3b8; font-size:0.84rem;">Select an available date &amp; time slot directly via <strong>Cal.com</strong>. Invites &amp; updates sent to <strong style="color:#38bdf8;">hustlesmith.co@gmail.com</strong>.</p>
+      <span class="monospace-tag" style="color:#38bdf8;">Cal.com · 30-Minute Session</span>
+      <h3 id="recruiterModalTitle" style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#f8fafc; margin:4px 0 2px;">Book a Meeting with Mantej</h3>
+      <p style="color:#cbd5e1; font-size:0.84rem;">Select an available date &amp; time slot directly via <strong>Cal.com</strong>. Invites &amp; updates sent to <strong style="color:#38bdf8;">hustlesmith.co@gmail.com</strong>.</p>
     </div>
 
     <!-- Embedded Cal.com Interactive Booking Widget -->
     <div id="cal-embed-wrapper" style="width:100%; height:500px; min-height:460px; background:rgba(15,23,42,0.9); border:1px solid rgba(255,255,255,0.1); border-radius:12px; overflow:hidden; position:relative;">
-      <iframe data-src="https://cal.com/bca-student-fod3gh/30min?embed=true&theme=dark" style="width:100%; height:100%; border:none;" title="Book a Meeting with Mantej - Cal.com" id="calIframe"></iframe>
+      <iframe data-src="https://cal.com/bca-student-fod3gh/30min?embed=true&theme=dark" style="width:100%; height:100%; border:none;" title="Book a Meeting with Mantej - Cal.com" id="calIframe" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; pt:8px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.78rem; color:#94a3b8;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.78rem; color:#cbd5e1;">
       <span>Email Contact: <a href="mailto:hustlesmith.co@gmail.com" style="color:#38bdf8; text-decoration:underline;">hustlesmith.co@gmail.com</a></span>
-      <a href="https://cal.com/bca-student-fod3gh/30min" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:600; text-decoration:underline;">Open in Full Cal.com Page ↗</a>
+      <a href="https://cal.com/bca-student-fod3gh/30min" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-weight:600; text-decoration:underline;">Open in Full Cal.com Page ↗</a>
     </div>
   </div>
 </div>
 
-<!-- Floating Book a Meeting Badge -->
-<div id="recruiterFloatingBadge" class="recruiter-floating-badge" title="Book a 1:1 Meeting with Mantej via Cal.com">
-  <span>Book a Meeting 📅</span>
-</div>
+<!-- Floating Book a Meeting Action -->
+<button type="button" id="recruiterFloatingBadge" class="recruiter-floating-badge" aria-haspopup="dialog" aria-controls="recruiterModal" title="Book a 1:1 Meeting with Mantej via Cal.com">
+  <span>Book a Meeting</span>
+</button>
 
 <script>
 /* ---------- HARDWARE SPEC MODAL & RECRUITER PACK ENGINE ---------- */
 (function(){
-  // Hardware Spec Modal
   const hwModal = document.getElementById('hwSpecModal');
   const closeHwBtn = document.getElementById('closeHwSpecModal');
+  const hwContactLink = document.getElementById('hwSpecContactLink');
   const hwCards = document.querySelectorAll('.project-schematic');
+  let lastHwFocus = null;
+
+  function openHwModal() {
+    if (!hwModal) return;
+    lastHwFocus = document.activeElement;
+    hwModal.classList.add('open');
+    hwModal.setAttribute('aria-hidden', 'false');
+    if (closeHwBtn) closeHwBtn.focus();
+  }
+  function closeHwModal() {
+    if (!hwModal) return;
+    hwModal.classList.remove('open');
+    hwModal.setAttribute('aria-hidden', 'true');
+    if (lastHwFocus && typeof lastHwFocus.focus === 'function') lastHwFocus.focus();
+  }
 
   hwCards.forEach(card => {
     card.style.cursor = 'pointer';
-    card.addEventListener('click', () => {
-      if (hwModal) hwModal.classList.add('open');
+    card.addEventListener('click', openHwModal);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openHwModal();
+      }
     });
   });
 
   if (closeHwBtn && hwModal) {
-    closeHwBtn.addEventListener('click', () => hwModal.classList.remove('open'));
+    closeHwBtn.addEventListener('click', closeHwModal);
     hwModal.addEventListener('click', (e) => {
-      if (e.target === hwModal) hwModal.classList.remove('open');
+      if (e.target === hwModal) closeHwModal();
     });
+  }
+  if (hwContactLink) {
+    hwContactLink.addEventListener('click', closeHwModal);
   }
 
   // Recruiter / Book a Meeting Modal
   const recModal = document.getElementById('recruiterModal');
   const recBadge = document.getElementById('recruiterFloatingBadge');
   const closeRecBtn = document.getElementById('closeRecruiterModal');
+  let lastRecFocus = null;
 
   function openMeetingModal() {
     if (!recModal) return;
+    lastRecFocus = document.activeElement;
     recModal.classList.add('open');
+    recModal.setAttribute('aria-hidden', 'false');
     const calFrame = document.getElementById('calIframe');
     if (calFrame && !calFrame.src) {
       calFrame.src = calFrame.dataset.src || 'https://cal.com/bca-student-fod3gh/30min?embed=true&theme=dark';
     }
+    if (closeRecBtn) closeRecBtn.focus();
+  }
+
+  function closeMeetingModal() {
+    if (!recModal) return;
+    recModal.classList.remove('open');
+    recModal.setAttribute('aria-hidden', 'true');
+    if (lastRecFocus && typeof lastRecFocus.focus === 'function') lastRecFocus.focus();
   }
 
   if (recBadge) {
     recBadge.addEventListener('click', openMeetingModal);
   }
 
-  // Also bind all "Book a Meeting" links across the page to open meeting modal cleanly
+  // Bind all "Book a Meeting" links across the page to open meeting modal cleanly
   document.querySelectorAll('a[href="#connect"].liquid-glass-book-btn, a.liquid-glass-book-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -6702,59 +6911,17 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
   });
 
   if (closeRecBtn && recModal) {
-    closeRecBtn.addEventListener('click', () => recModal.classList.remove('open'));
+    closeRecBtn.addEventListener('click', closeMeetingModal);
     recModal.addEventListener('click', (e) => {
-      if (e.target === recModal) recModal.classList.remove('open');
+      if (e.target === recModal) closeMeetingModal();
     });
   }
 
-  window.handleMeetingBooking = function(e) {
-    e.preventDefault();
-    const name = document.getElementById('bookingName').value;
-    const email = document.getElementById('bookingEmail').value;
-    const topic = document.getElementById('bookingTopic').value;
-    const date = document.getElementById('bookingDate').value;
-    const time = document.getElementById('bookingTime').value;
-    const notes = document.getElementById('bookingNotes').value || 'No extra notes provided.';
-
-    const successBox = document.getElementById('bookingSuccessBox');
-    const detailsEl = document.getElementById('bookingSuccessDetails');
-    const formEl = document.getElementById('meetingBookingForm');
-    const calBtn = document.getElementById('addToCalBtn');
-
-    if (detailsEl) {
-      detailsEl.innerHTML = `<strong>Thank you, ${name}!</strong><br>Topic: <u>${topic}</u><br>Requested Slot: <strong>${date} at ${time}</strong><br>Confirmation &amp; calendar invite will be sent to <strong>${email}</strong>.`;
-    }
-
-    if (calBtn && date) {
-      const cleanDate = date.replace(/-/g, '');
-      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('1:1 Meeting with Mantej Singh (' + topic + ')')}&details=${encodeURIComponent('Meeting requested by: ' + name + ' (' + email + ')\nTopic: ' + topic + '\nNotes: ' + notes)}&location=Google%20Meet&dates=${cleanDate}T110000Z/${cleanDate}T113000Z`;
-      calBtn.href = gcalUrl;
-    }
-
-    if (formEl) formEl.style.display = 'none';
-    if (successBox) successBox.style.display = 'block';
-
-    const mailSubject = encodeURIComponent(`Meeting Request: ${topic} - ${name}`);
-    const mailBody = encodeURIComponent(`Hi Mantej,\n\nI would like to book a meeting with you from your website.\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\nPreferred Date: ${date}\nPreferred Time: ${time}\nNotes: ${notes}\n\nBest regards,\n${name}`);
-    window.open(`mailto:hustlesmith.co@gmail.com?subject=${mailSubject}&body=${mailBody}`, '_blank');
-  };
-
-  window.resetMeetingForm = function() {
-    const successBox = document.getElementById('bookingSuccessBox');
-    const formEl = document.getElementById('meetingBookingForm');
-    if (formEl) {
-      formEl.reset();
-      const bDateInput = document.getElementById('bookingDate');
-      if (bDateInput) {
-        const tmr = new Date();
-        tmr.setDate(tmr.getDate() + 1);
-        bDateInput.value = tmr.toISOString().split('T')[0];
-      }
-      formEl.style.display = 'flex';
-    }
-    if (successBox) successBox.style.display = 'none';
-  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (hwModal && hwModal.classList.contains('open')) closeHwModal();
+    if (recModal && recModal.classList.contains('open')) closeMeetingModal();
+  });
 
   // Code Inspector Tab Switcher
   const tabBtns = document.querySelectorAll('.code-tab-btn');
@@ -6776,10 +6943,10 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
       const activeBlock = document.querySelector('.code-content-block.active');
-      if (activeBlock) {
+      if (activeBlock && navigator.clipboard) {
         navigator.clipboard.writeText(activeBlock.textContent.trim()).then(() => {
-          copyBtn.textContent = 'Copied! ✓';
-          setTimeout(() => copyBtn.textContent = 'Copy Snippet 📋', 2000);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy Snippet'; }, 2000);
         }).catch(() => {});
       }
     });

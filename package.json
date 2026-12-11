@@ -1,33 +1,31 @@
 {
-  "name": "portfolio-website",
+  "name": "mantejtech-portfolio",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "MantejTech Agency & Portfolio — Mantej Singh, Founder & Full-Stack Engineer at LPU.",
+  "main": "server.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/audit-check.mjs --build",
+    "lint": "node scripts/audit-check.mjs --lint"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BCASTUDENT28/mantej-portfolio.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "portfolio",
+    "mantej-singh",
+    "mantejtech",
+    "lpu",
+    "full-stack"
+  ],
+  "author": "Mantej Singh",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/BCASTUDENT28/mantej-portfolio/issues"
   },
-  "homepage": "https://github.com/BCASTUDENT28/mantej-portfolio#readme",
-  "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.42.2",
-    "lucide-react": "^1.25.0",
-    "motion": "^12.42.2",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwind-merge": "^3.6.0",
-    "three": "^0.185.1"
-  }
+  "homepage": "https://mantej.vercel.app",
+  "dependencies": {}
 }
