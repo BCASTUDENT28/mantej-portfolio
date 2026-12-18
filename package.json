@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "build": "node scripts/audit-check.mjs --build",
+    "build": "node scripts/audit-check.mjs --build && node scripts/build-static.mjs",
     "lint": "node scripts/audit-check.mjs --lint"
   },
   "repository": {
