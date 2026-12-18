@@ -3418,6 +3418,10 @@
         <div class="cmd-item-left"><span>Engineering Projects (Blink Stick &amp; Pill Reminder)</span></div>
         <span class="cmd-shortcut">Jump</span>
       </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#client-websites" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Live Client Websites (JK Ayurveda, Saini, HustleSmith, DG Herbal)</span></div>
+        <span class="cmd-shortcut">Jump</span>
+      </button>
       <button type="button" class="cmd-item" data-action="goto" data-target="#founder-journey" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
         <div class="cmd-item-left"><span>Founder Journey (HustleSmith &amp; Applify)</span></div>
         <span class="cmd-shortcut">Jump</span>
@@ -3846,19 +3850,19 @@ function start(){
   <!-- 4 Animated Stat Counters -->
   <div class="campus-stat-strip" data-reveal style="margin-top:24px;">
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="4">0</span>+</div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="4">4</span>+</div>
       <div class="campus-stat-lbl">Major Annual Fests</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="33">0</span>+</div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="33">33</span>+</div>
       <div class="campus-stat-lbl">Global Nations (One World)</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="28">0</span>+</div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="28">28</span>+</div>
       <div class="campus-stat-lbl">States Showcased (One India)</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="300">0</span>+</div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="300">300</span>+</div>
       <div class="campus-stat-lbl">Partner Institutions</div>
     </div>
   </div>
@@ -4016,7 +4020,7 @@ function start(){
           <div class="spec-item">Hardware: <strong>ESP32, NeoPixel</strong></div>
           <div class="spec-item">Software: <strong>Python Daemon</strong></div>
           <div class="spec-item">Protocol: <strong>USB Serial UART</strong></div>
-          <div class="spec-item">Result: <strong>Zero-Latency Alerts</strong></div>
+          <div class="spec-item">Result: <strong>Instant desk alerts</strong></div>
         </div>
       </div>
       <div style="order:2;">
@@ -4037,7 +4041,7 @@ function start(){
           <div class="spec-item">Hardware: <strong>ESP32, OLED, RTC</strong></div>
           <div class="spec-item">Software: <strong>C++ RTOS scheduling</strong></div>
           <div class="spec-item">Protocol: <strong>I2C OLED Driver</strong></div>
-          <div class="spec-item">Result: <strong>Missed Doses: 0%</strong></div>
+          <div class="spec-item">Result: <strong>On-time dose alerts</strong></div>
         </div>
       </div>
       <div style="order:1;">
@@ -4112,6 +4116,40 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
 
   </div>
 </section>
+<section id="client-websites" class="sec-base">
+  <div class="section-head" data-reveal>
+    <span class="idx">03.1</span><h2>Live Client Websites</h2><div class="rule"></div>
+  </div>
+  <div style="max-width:1100px; margin:0 auto;" data-reveal>
+    <p style="color:#94a3b8; font-size:0.95rem; max-width:640px; margin:0 0 28px;">Real websites I designed, built and launched for businesses. Click any card to open the live site.</p>
+    <div class="telemetry-grid">
+      <a class="telemetry-card" href="https://www.jkayurveda.com" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+        <span class="telemetry-lbl">Client Website · Nov 2026</span>
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#34d399; margin:8px 0 6px;">JK Ayurveda ↗</div>
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin:0 0 8px;">Brand site for a 3rd-generation Ayurvedic family business: WebGL poster wall, 3D product shelf, owner-editable CMS and lead forms into Google Sheets.</p>
+        <p style="font-size:0.75rem; color:#64748b; margin:0;">Vite · JavaScript · Three.js · GSAP</p>
+      </a>
+      <a class="telemetry-card" href="https://sainimedicalstore.com" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+        <span class="telemetry-lbl">Client Platform · 2026</span>
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#38bdf8; margin:8px 0 6px;">Saini Medical Store ↗</div>
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin:0 0 8px;">Online pharmacy for a 1989 store in Phagwara: medicine search, prescription upload, expiry-first stock allocation and a real-time admin dashboard.</p>
+        <p style="font-size:0.75rem; color:#64748b; margin:0;">NestJS · Next.js · PostgreSQL · Redis</p>
+      </a>
+      <a class="telemetry-card" href="https://www.hustlesmith.studio" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+        <span class="telemetry-lbl">My Brand · 2025 – Now</span>
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#ec4899; margin:8px 0 6px;">HustleSmith Studio ↗</div>
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin:0 0 8px;">Store for my hand-painted denim brand: catalogue, Razorpay checkout, custom orders and an admin panel with live order alerts.</p>
+        <p style="font-size:0.75rem; color:#64748b; margin:0;">React · Supabase · Node.js · Razorpay</p>
+      </a>
+      <a class="telemetry-card" href="https://dgherbal.com" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+        <span class="telemetry-lbl">Client Store · Oct 2026 – Now</span>
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#f59e0b; margin:8px 0 6px;">DG Herbal ↗</div>
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin:0 0 8px;">Herbal wellness store with Razorpay, Shiprocket delivery checks and partial cash-on-delivery, backed by 731 automated tests.</p>
+        <p style="font-size:0.75rem; color:#64748b; margin:0;">Medusa v2 · Next.js · PostgreSQL · Docker</p>
+      </a>
+    </div>
+  </div>
+</section>
 <section id="founder-journey" class="sec-base">
   <div class="section-head" data-reveal>
     <span class="idx">04</span><h2>Founder Story &amp; System Engine</h2><div class="rule"></div>
@@ -4144,11 +4182,11 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
       <div class="story-card-text">
         <div class="story-chapter" style="color:#ec4899; font-size:0.75rem; font-weight:800; letter-spacing:0.1em; margin-bottom:4px;">CHAPTER 04 — THE STACK</div>
         <h3 class="story-title" style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#f8fafc;">Full Stack &amp; Security</h3>
-        <p class="story-body" style="color:#94a3b8; font-size:0.88rem; line-height:1.5; margin-top:6px;">React, Node, Python &amp; C++. Penetration testing, network forensics, and CTF competitions.</p>
+        <p class="story-body" style="color:#94a3b8; font-size:0.88rem; line-height:1.5; margin-top:6px;">React, Node, Python &amp; C++. Network threat detection (SentinelAI, Smart India Hackathon 2026) and ethical-hacking practice on Kali Linux.</p>
         <div class="story-tags" style="display:flex; gap:6px; margin-top:12px;">
           <span class="story-tag" style="background:rgba(236,72,153,0.1); border:1px solid rgba(236,72,153,0.25); color:#ec4899; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:100px;">FULL STACK</span>
           <span class="story-tag" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.25); color:#38bdf8; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:100px;">CYBERSECURITY</span>
-          <span class="story-tag" style="background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.25); color:#34d399; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:100px;">CTF PLAYER</span>
+          <span class="story-tag" style="background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.25); color:#34d399; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:100px;">SIH 2026</span>
         </div>
       </div>
       <div class="story-card-visual" style="background:rgba(15,23,42,0.9); border-radius:16px; border:1px solid rgba(236,72,153,0.25); height:140px; display:flex; align-items:center; justify-center; position:relative;">
@@ -4342,7 +4380,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
     <div class="uses-card">
       <div class="uses-category">HARDWARE SETUP</div>
       <ul class="uses-list">
-        <li><strong>Primary Workstation:</strong> MacBook Pro M-Series for software architecture &amp; video rendering</li>
+        <li><strong>Primary Workstation:</strong> HP Pavilion 15 (Intel Core i5-1240P) on Windows 11 for coding &amp; video editing</li>
         <li><strong>Hardware Tinkering:</strong> ESP32 microcontrollers, Arduino boards, and custom PCB dev kits</li>
         <li><strong>Vlogging Rig:</strong> Mirrorless camera setup with wireless mics for studio &amp; campus shoots</li>
         <li><strong>Desk Setup:</strong> Dual-monitor layout on heavy-duty arm mounts</li>
@@ -4351,7 +4389,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
     <div class="uses-card">
       <div class="uses-category">SOFTWARE &amp; TOOLING</div>
       <ul class="uses-list">
-        <li><strong>IDE &amp; Terminal:</strong> VS Code with custom dark themes &amp; Zsh terminal</li>
+        <li><strong>IDE &amp; Terminal:</strong> VS Code, Cursor &amp; Antigravity with PowerShell / Git Bash</li>
         <li><strong>Design &amp; 3D:</strong> Figma for UI/UX wireframing + Spline for 3D interactive web scenes</li>
         <li><strong>Stack:</strong> JavaScript / TypeScript, HTML5/CSS3, Node.js, React &amp; Next.js</li>
         <li><strong>Hosting &amp; CI/CD:</strong> Vercel, GitHub, and Cloudflare CDN</li>
@@ -4405,19 +4443,19 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
   <!-- Requirement 2: Animated Stat Strip -->
   <div class="campus-stat-strip" data-reveal>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="4">0</span></div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="4">4</span></div>
       <div class="campus-stat-lbl">Major Annual Fests</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="33">0</span></div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="33">33</span></div>
       <div class="campus-stat-lbl">Global Nations (One World)</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="28">0</span></div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="28">28</span></div>
       <div class="campus-stat-lbl">States Showcased (One India)</div>
     </div>
     <div class="campus-stat-card">
-      <div class="campus-stat-val"><span class="campus-counter" data-target="30">0</span>+</div>
+      <div class="campus-stat-val"><span class="campus-counter" data-target="30">30</span>+</div>
       <div class="campus-stat-lbl">Partner Institutions</div>
     </div>
   </div>
@@ -4801,39 +4839,39 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
 </section>
 <section id="engineering-telemetry" class="sec-base">
   <div class="section-head" data-reveal>
-    <span class="idx">09.1</span><h2>Live Engineering Telemetry</h2><div class="rule"></div>
+    <span class="idx">09.1</span><h2>Engineering Telemetry</h2><div class="rule"></div>
   </div>
 
   <div style="max-width:1100px; margin:0 auto;" data-reveal>
     <div style="text-align:center; margin-bottom:32px;">
       <span class="monospace-tag">Engineering Metrics</span>
-      <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Live Developer Activity &amp; Build Health</h3>
-      <p style="color:#94a3b8; font-size:0.95rem; max-width:600px; margin:8px auto 0;">Real-time engineering metrics, code throughput, system uptime, and hardware bus protocol logs.</p>
+      <h3 style="font-family:var(--font-display); font-size:2rem; font-weight:800; color:#f8fafc; margin-top:8px;">Developer Activity &amp; Build Health</h3>
+      <p style="color:#94a3b8; font-size:0.95rem; max-width:600px; margin:8px auto 0;">Real numbers from GitHub and my project test suites, last updated December 2026.</p>
     </div>
 
     <div class="telemetry-grid">
       <div class="telemetry-card">
-        <span class="telemetry-lbl">GitHub Commit Velocity</span>
-        <div class="telemetry-val" id="telemetryCommits">1,480+</div>
-        <p style="font-size:0.75rem; color:#64748b;">Pushed across 28 repositories</p>
+        <span class="telemetry-lbl">GitHub Contributions</span>
+        <div class="telemetry-val" id="telemetryCommits">933</div>
+        <p style="font-size:0.75rem; color:#64748b;">In the last 12 months, across 16 repositories</p>
       </div>
 
       <div class="telemetry-card">
-        <span class="telemetry-lbl">Production Uptime</span>
-        <div class="telemetry-val" style="color:#34d399;">99.98%</div>
-        <p style="font-size:0.75rem; color:#64748b;">Serverless &amp; IoT Edge Node Mesh</p>
+        <span class="telemetry-lbl">Online Stores Built</span>
+        <div class="telemetry-val" style="color:#34d399;">3</div>
+        <p style="font-size:0.75rem; color:#64748b;">HustleSmith, Saini Medical Store, DG Herbal</p>
       </div>
 
       <div class="telemetry-card">
-        <span class="telemetry-lbl">Hardware Latency</span>
-        <div class="telemetry-val" style="color:#f59e0b;">&lt; 2.4 ms</div>
-        <p style="font-size:0.75rem; color:#64748b;">UART Serial / I2C Bus Interrupts</p>
+        <span class="telemetry-lbl">Automated Tests</span>
+        <div class="telemetry-val" style="color:#f59e0b;">960+</div>
+        <p style="font-size:0.75rem; color:#64748b;">731 in DG Herbal store + 231 in AURA V1</p>
       </div>
 
       <div class="telemetry-card">
-        <span class="telemetry-lbl">Active Code Base</span>
-        <div class="telemetry-val" style="color:#ec4899;">120K+ LOC</div>
-        <p style="font-size:0.75rem; color:#64748b;">TypeScript, C++, Python, Rust</p>
+        <span class="telemetry-lbl">Main Languages</span>
+        <div class="telemetry-val" style="color:#ec4899;">4</div>
+        <p style="font-size:0.75rem; color:#64748b;">TypeScript, Python, C, Java</p>
       </div>
     </div>
   </div>
@@ -4853,7 +4891,7 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
     <div class="build-log-item">
       <span class="monospace-tag" style="color:#38bdf8; font-size:0.75rem;">JULY 2026 — LOG #004</span>
       <h4 style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#f8fafc; margin:6px 0;">Portfolio OS 4.8 Architecture &amp; Telemetry Engine</h4>
-      <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6;">Integrated global command palette (`Cmd + K`), live session scan API counters, Spline 3D hardware canvas fallback posters, and safe-area notch layout bounds.</p>
+      <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6;">Integrated global command palette (`Cmd + K`), Spline 3D hardware canvas fallback posters, and safe-area notch layout bounds.</p>
     </div>
 
     <div class="build-log-item">
@@ -4966,10 +5004,6 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
       </button>
       <div id="qrSaveToast" role="status" aria-live="polite" style="display:none;color:#34d399;font-size:0.95rem;font-weight:700;margin-top:14px;letter-spacing:0.05em;">✓ QR code saved to downloads</div>
       
-      <!-- Session Scan Counter -->
-      <div class="qr-counter-container" style="margin-top: 24px; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: #38bdf8; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; justify-content: center;">
-        <span id="qrCounterText" class="tabular-num">Connecting…</span>
-      </div>
     </div>
   </div>
 </section>
@@ -5405,7 +5439,7 @@ document.querySelectorAll('[data-reveal]').forEach(el=>{
 /* Campus Stat Counters (IntersectionObserver Count-Up) */
 (function(){
   const counters = document.querySelectorAll('.campus-counter');
-  if (!counters.length) return;
+  if (!counters.length || reduceMotion || !('IntersectionObserver' in window)) return;
 
   function countUp(el) {
     const target = parseFloat(el.getAttribute('data-target')) || 0;
@@ -5432,6 +5466,7 @@ document.querySelectorAll('[data-reveal]').forEach(el=>{
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
+        entry.target.textContent = '0';
         countUp(entry.target);
         observer.unobserve(entry.target);
       }
@@ -6658,45 +6693,6 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
   }
 })();
 
-/* ---------- LIVE SCAN COUNTER TELEMETRY ---------- */
-(function(){
-  const textEl = document.getElementById('qrCounterText');
-  if (!textEl) return;
-
-  const namespace = 'mantej-portfolio-scans';
-  const key = 'scans';
-  const hasScannedThisSession = sessionStorage.getItem('qr_scanned_count_recorded');
-
-  let url = `https://api.counterapi.dev/v1/${namespace}/${key}`;
-  if (!hasScannedThisSession) {
-    url += '/up';
-    sessionStorage.setItem('qr_scanned_count_recorded', 'true');
-  }
-
-  fetch(url)
-    .then(res => res.json())
-    .then(data => {
-      if (data && typeof data.value === 'number') {
-        const formatted = Number(data.value).toLocaleString();
-        textEl.textContent = `${formatted} freshers connected`;
-      } else {
-        fallbackCounter();
-      }
-    })
-    .catch(() => {
-      fallbackCounter();
-    });
-
-  function fallbackCounter() {
-    let count = parseInt(localStorage.getItem('mantej_local_scans') || '1240', 10);
-    if (!hasScannedThisSession) {
-      count += 1;
-      localStorage.setItem('mantej_local_scans', count.toString());
-      sessionStorage.setItem('qr_scanned_count_recorded', 'true');
-    }
-    textEl.textContent = `${count.toLocaleString()} freshers connected`;
-  }
-})();
 /* ---------- COMMAND PALETTE (CMD + K) ENGINE ---------- */
 (function(){
   const backdrop = document.getElementById('cmdModalBackdrop');
