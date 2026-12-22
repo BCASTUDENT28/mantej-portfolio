@@ -3,11 +3,15 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = process.cwd();
-const htmlPath = path.join(root, 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
+const pages = ['index.html', 'old.html'];
 
 const errors = [];
 const warnings = [];
+let scriptTotal = 0;
+let assetTotal = 0;
+
+for (const page of pages) {
+const html = fs.readFileSync(path.join(root, page), 'utf8');
 
 // 1. Validate all inline <script> blocks compile without JS syntax errors
 const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -21,16 +25,16 @@ while ((match = scriptRegex.exec(html)) !== null) {
       try {
         JSON.parse(body);
       } catch (err) {
-        errors.push(`Invalid JSON-LD block: ${err.message}`);
+        errors.push(`${page}: invalid JSON-LD block: ${err.message}`);
       }
     }
     continue;
   }
   scriptIndex += 1;
   try {
-    new vm.Script(body, { filename: `index.html#script-${scriptIndex}` });
+    new vm.Script(body, { filename: `${page}#script-${scriptIndex}` });
   } catch (err) {
-    errors.push(`Syntax error in inline script #${scriptIndex}: ${err.message}`);
+    errors.push(`${page}: syntax error in inline script #${scriptIndex}: ${err.message}`);
   }
 }
 
@@ -53,7 +57,7 @@ while ((match = refRegex.exec(html)) !== null) {
   checked.add(ref);
   const resolved = path.resolve(root, ref.replace(/^\//, ''));
   if (!fs.existsSync(resolved)) {
-    errors.push(`Missing local asset referenced in index.html: ${ref}`);
+    errors.push(`${page}: missing local asset ${ref}`);
   }
 }
 
@@ -61,14 +65,14 @@ while ((match = refRegex.exec(html)) !== null) {
 const idSet = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of html.matchAll(/href="#([^"]+)"/g)) {
   if (!idSet.has(m[1])) {
-    errors.push(`Broken in-page anchor target: #${m[1]}`);
+    errors.push(`${page}: broken in-page anchor target #${m[1]}`);
   }
 }
 
 // 4. Verify single H1 & no duplicate IDs
 const h1Count = (html.match(/<h1\b/gi) || []).length;
 if (h1Count !== 1) {
-  errors.push(`Expected exactly 1 <h1> element, found ${h1Count}`);
+  errors.push(`${page}: expected exactly 1 <h1> element, found ${h1Count}`);
 }
 
 const idCounts = new Map();
@@ -76,32 +80,36 @@ for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
   idCounts.set(m[1], (idCounts.get(m[1]) || 0) + 1);
 }
 for (const [id, count] of idCounts.entries()) {
-  if (count > 1) errors.push(`Duplicate DOM id detected: "${id}" (${count} occurrences)`);
+  if (count > 1) errors.push(`${page}: duplicate DOM id "${id}" (${count} occurrences)`);
 }
 
 // 5. Security checks: no target="_blank" without rel="noopener", no unescaped dynamic innerHTML in booking
 for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
   if (!/rel="[^"]*noopener[^"]*noreferrer/i.test(m[0])) {
-    errors.push(`External link missing rel="noopener noreferrer": ${m[0].slice(0, 80)}`);
+    errors.push(`${page}: external link missing rel="noopener noreferrer": ${m[0].slice(0, 80)}`);
   }
 }
 if (/handleMeetingBooking/.test(html)) {
-  errors.push('Orphaned handleMeetingBooking handler still present');
+  errors.push(`${page}: orphaned handleMeetingBooking handler still present`);
 }
 
-// 6. Verify binary favicon.ico is not raw XML SVG
+// 6. Verify all <img> tags have alt text
+for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+  if (!/\balt=/i.test(m[0])) {
+    errors.push(`${page}: <img> missing alt attribute: ${m[0].slice(0, 80)}`);
+  }
+}
+
+scriptTotal += scriptIndex;
+assetTotal += checked.size;
+}
+
+// 7. Verify binary favicon.ico is not raw XML SVG
 const icoPath = path.join(root, 'favicon.ico');
 if (fs.existsSync(icoPath)) {
   const icoHeader = fs.readFileSync(icoPath).subarray(0, 4);
   if (!(icoHeader[0] === 0 && icoHeader[1] === 0 && icoHeader[2] === 1 && icoHeader[3] === 0)) {
     errors.push('favicon.ico does not have a valid ICO binary header');
-  }
-}
-
-// 7. Verify all <img> tags have alt text
-for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
-  if (!/\balt=/i.test(m[0])) {
-    errors.push(`<img> missing alt attribute: ${m[0].slice(0, 80)}`);
   }
 }
 
@@ -114,5 +122,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Audit check passed (${scriptIndex} inline scripts compiled, ${checked.size} local assets verified, 0 errors).`
+  `Audit check passed (${pages.length} pages, ${scriptTotal} inline scripts compiled, ${assetTotal} local assets verified, 0 errors).`
 );

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'public');
-const include = ['index.html', 'favicon.ico', 'favicon.svg', 'brand-logo.jpg', 'assets', 'images', 'img'];
+const include = ['index.html', 'old.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'brand-logo.jpg', 'assets', 'images', 'img'];
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
