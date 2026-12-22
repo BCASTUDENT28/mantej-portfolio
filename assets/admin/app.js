@@ -22,7 +22,7 @@ function gate(state) {
   if (!state.store || !state.password) {
     const step = (ok, title, text) => h('li', { class: ok ? 'ok' : '' }, h('b', null, title), h('p', null, text));
     root.replaceChildren(h('main', { class: 'gate setup' }, brand, h('h1', null, 'Three steps to switch it on'), h('p', null, 'Do this once in Vercel. Your website keeps working while you do it.'), h('ol', null,
-      step(state.store, 'Connect the database', 'Open your project in Vercel. Go to Storage, choose Upstash for Redis, pick the free plan and connect it to this project.'),
+      step(state.store, 'Connect the database', 'Open your project in Vercel. Go to Storage, choose MongoDB Atlas, pick the free plan and connect it to this project.'),
       step(state.password, 'Choose your password', 'In the same project go to Settings, then Environment Variables. Add ADMIN_PASSWORD with at least 12 characters. Do not send it to anyone.'),
       step(false, 'Deploy again', 'Go to Deployments, open the menu on the newest one and choose Redeploy. Then come back here.')), h('div', { class: 'row' }, btn('Check again', () => location.reload(), { kind: 'hot' }), go('Open Vercel', 'https://vercel.com/dashboard', { icon: 'out' })))); return;
   }

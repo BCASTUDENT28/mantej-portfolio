@@ -1,4 +1,4 @@
-// A very small stand-in for Redis, used only by server.mjs on this computer. Never used on Vercel.
+// A very small stand-in for the database, used only by server.mjs on this computer. Never used on Vercel.
 import fs from 'node:fs';
 import path from 'node:path';
 
