@@ -79,9 +79,11 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
 <link rel="stylesheet" href="assets/site/site.css">
 <link rel="modulepreload" href="assets/site/earth.js">
 <link rel="modulepreload" href="assets/site/places.js">
+<link rel="modulepreload" href="assets/site/maps.js">
 <link rel="modulepreload" href="assets/site/words.js">
 </head>
 <body>
+<script>try{if(!localStorage.getItem('mt.hello')&&!location.hash)document.documentElement.classList.add('first')}catch{/* private window */}</script>
 <a class="skip" href="#work">Skip to the work</a>
 <svg class="sprite" aria-hidden="true" width="0" height="0">
   <symbol id="i-site" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.6h.01M9 6.6h.01M7 13h6M7 16h4"/></symbol>
@@ -131,6 +133,7 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
 <canvas id="stars" aria-hidden="true"></canvas>
 <h1 class="title" id="title"><span class="t-small">Put your business</span> <span class="t-big"><span>On the</span> <span>map</span></span></h1>
 <canvas id="earth" aria-hidden="true"></canvas>
+<canvas id="borders" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="mark" href="#top" aria-label="MantejTech, back to top">MantejTech<sup>™</sup></a>
@@ -138,12 +141,14 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
   <nav aria-label="Main">
     <a href="#work"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg><span data-t="work">Work</span></a>
     <a href="#rates"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-t="rates">Prices</span></a>
-    <a class="only-big" href="#about"><span data-t="about">About</span></a>
+    <a class="only-big" href="what-you-pay-for.html"><span data-t="payNav">What you pay for</span></a>
+    <a class="only-big about-link" href="#about"><span data-t="about">About</span></a>
     <a class="only-small" href="https://wa.me/918054100076" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
     <a class="btn hot only-small" href="#order"><span data-t="cta">Make my website</span></a>
   </nav>
   <button class="btn white" type="button" data-call><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span data-t="call">Call me back</span></button>
   <a class="btn hot only-big" href="#order" data-t="cta">Make my website</a>
+  <p class="offer" id="offer" hidden><a href="#rates"></a><button type="button" aria-label="Close">×</button></p>
 </header>
 
 <main>
@@ -282,19 +287,50 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
     </div>
   </section>
 
+  <section class="try" id="try" data-trade="fruit" aria-labelledby="tryH">
+    <div class="wrap try-in">
+      <div class="try-text">
+        <h2 id="tryH" data-t="tryH">Type your business name</h2>
+        <p class="lead" data-t="tryP">Watch your website appear. This is only an example, and nothing is saved.</p>
+        <label class="sr" for="tName" data-t="lBiz">Business name</label>
+        <div class="field"><input id="tName" type="text" maxlength="26" autocomplete="off" placeholder="Sharma Sweets"></div>
+        <div class="trades" role="group" aria-label="What you sell">
+          <button type="button" data-trade="fruit" aria-pressed="true"><img src="assets/site/trade/fruit.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><span>Fruit and grocery</span></button>
+          <button type="button" data-trade="salon" aria-pressed="false"><img src="assets/site/trade/salon.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><span>Salon</span></button>
+          <button type="button" data-trade="flowers" aria-pressed="false"><img src="assets/site/trade/flowers.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><span>Flowers and gifts</span></button>
+          <button type="button" data-trade="clothes" aria-pressed="false"><img src="assets/site/trade/clothes.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><span>Clothes</span></button>
+          <button type="button" data-trade="wholesale" aria-pressed="false"><img src="assets/site/trade/wholesale.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><span>Wholesale</span></button>
+          <button type="button" data-trade="other" aria-pressed="false"><i aria-hidden="true"></i><span>Something else</span></button>
+        </div>
+        <a class="btn dark big" href="#order" id="tGo" data-t="tryGo">Make this real</a>
+      </div>
+      <div class="demo">
+        <p class="ding" id="ding" role="status"></p>
+        <div class="phone">
+          <div class="s-top"><b data-biz></b><i aria-hidden="true"></i></div>
+          <div class="s-hero"><img id="tPic" src="assets/site/trade/fruit.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"><strong data-biz></strong><span id="tLine"></span></div>
+          <button type="button" class="s-buy" id="tBuy"></button>
+          <div class="s-map"><svg id="tMap" viewBox="0 0 100 100" aria-hidden="true"><path/></svg><span><b data-biz></b><span id="tCity"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="about-sky">
     <video class="film" data-film="sky" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap about-in">
       <img class="me" src="img/tej3-human.webp" width="1320" height="1320" loading="lazy" decoding="async" alt="Mantej Singh in a black suit">
       <div class="about-text">
-        <h2>One person. You talk to me, I write the code.</h2>
-        <p>I study computer applications at Lovely Professional University and run my own brand on a store I built. When you message, the reply comes from the person doing the work.</p>
+        <h2 data-t="abH">One developer for the whole job</h2>
+        <p data-t="abP">I’m Mantej Singh, founder and full-stack developer of MantejTech. I design, build and look after websites, online stores and ads for businesses in any country. You always talk to the person doing the work.</p>
         <dl>
-          <div><dd>3</dd><dt>online stores built</dt></div>
-          <div><dd>960+</dd><dt>automatic tests written</dt></div>
-          <div><dd>2nd</dd><dt>prize, Next Gen Web Impact Challenge</dt></div>
+          <div><dt data-t="ab1">What I build</dt><dd data-t="ab1p">Websites, online stores, dashboards and AI helpers</dd></div>
+          <div><dt data-t="ab2">Live client work</dt><dd data-t="ab2p">Healthcare, Ayurveda and fashion</dd></div>
+          <div><dt data-t="ab3">How we talk</dt><dd data-t="ab3p">WhatsApp, email or a video call, in English, Hindi or Punjabi</dd></div>
+          <div><dt data-t="ab4">What stays yours</dt><dd data-t="ab4p">The domain, the logins and your customer list</dd></div>
         </dl>
+        <a class="btn white big" href="what-you-pay-for.html" data-t="abGo">See what you pay for</a>
       </div>
     </div>
     </div>
@@ -309,12 +345,36 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
     </div>
   </section>
 
+  <section class="world" id="world" aria-labelledby="worldH">
+    <canvas id="atlas" aria-hidden="true"></canvas>
+    <div class="wrap world-in">
+      <div class="world-head">
+        <h2 id="worldH" data-t="worldH">Made for the whole world</h2>
+        <p class="lead" data-t="worldP">Tap your country to see your prices and the time between us.</p>
+      </div>
+      <div class="land-card">
+        <h3 id="wName" aria-live="polite">India</h3>
+        <p id="wTime"></p>
+        <ul>
+          <li><span data-t="k1">Website</span><b data-price="0">From ₹2,999</b></li>
+          <li><span data-t="k2">Online store</span><b data-price="3">From ₹19,999</b></li>
+        </ul>
+        <div class="row"><a class="btn hot" href="#rates" data-t="wAll">See all prices</a><button class="btn ghost" type="button" id="wWhole" aria-pressed="false" data-t="wWhole">Whole world</button></div>
+        <label class="pickland"><span data-t="wrong">Change country</span><select data-land aria-label="Country"></select></label>
+      </div>
+      <div class="maps" id="maps" role="group" aria-label="Pick a country"></div>
+    </div>
+    <span class="tip" id="wMe" aria-hidden="true">MantejTech</span>
+    <span class="tip" id="wTip" aria-hidden="true"></span>
+  </section>
+
   <section class="rates" id="rates">
     <div class="wrap rates-in">
       <div class="rates-head">
         <h2 data-t="ratesH">Pick your price</h2>
         <p data-t="ratesP">These are starting prices. You get the full price in writing before any work begins.</p>
         <label class="pickland"><span data-t="shown">Prices shown for</span><select data-land aria-label="Country"></select></label>
+        <a class="why" href="what-you-pay-for.html" data-t="payLink">See everything that goes into the price</a>
         <div class="tabs" role="group" aria-label="Choose a service">
           <button type="button" data-tab="web" aria-pressed="true" data-t="tWeb">Websites</button>
           <button type="button" data-tab="ads" aria-pressed="false" data-t="tAds">Meta Ads</button>
@@ -366,6 +426,7 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
     <div class="drop" id="drop" hidden><i></i><b></b></div>
     <div class="wrap">
       <form id="orderForm" novalidate>
+        <p class="notice" id="notice" hidden></p>
         <div class="dots" id="dots" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
 
         <div class="step" data-step="1">
@@ -433,12 +494,14 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
           <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="what-you-pay-for.html" data-t="payNav">What you pay for</a>
           <a href="old.html">My old website</a>
         </nav>
         <div class="langs" role="group" aria-label="Language"></div>
       </footer>
       <p class="giant" aria-hidden="true">MantejTech<sup>™</sup></p>
-      <p class="fine"><span>© 2026 MantejTech. Earth images: NASA. Background films: Mixkit.</span> <button type="button" id="films" aria-pressed="false">Pause background videos</button></p>
+      <p class="fine privacy" data-t="privacy">I keep what you write here only to reply to you. Visits are counted without cookies.</p>
+      <p class="fine"><span>© 2026 MantejTech. Earth images: NASA. Background films: Mixkit. Maps: Natural Earth, with borders as India shows them.</span> <button type="button" id="films" aria-pressed="false">Pause background videos</button></p>
     </div>
   </section>
 </main>

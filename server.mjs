@@ -1,7 +1,9 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOCAL_PASSWORD } from './scripts/panel-example.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +26,7 @@ const MIME_TYPES = {
   '.webm': 'video/webm',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
 };
 
 const BLOCKED_PREFIXES = ['/scripts/', '/node_modules/', '/.'];
@@ -47,17 +50,25 @@ function safeResolvePath(rawUrlPath) {
   return candidate;
 }
 
-// Runs the files in api/ the way Vercel does. Enquiries are printed here instead of being sent.
+// Runs the files in api/ the way Vercel does. Enquiries are printed here, and saved in one file outside this folder.
 process.env.LEAD_LOG ??= '1';
+process.env.MT_LOCAL_STORE ??= path.join(os.tmpdir(), 'mantejtech-panel', 'store.json');
+const OWN_PASSWORD = !!process.env.ADMIN_PASSWORD;
+process.env.ADMIN_PASSWORD ||= LOCAL_PASSWORD;
+const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+const matches = (source, url) => new RegExp(`^${source}$`).test(url);
+const extraHeaders = url => Object.fromEntries((vercel.headers || []).filter(h => matches(h.source, url)).flatMap(h => h.headers.map(x => [x.key, x.value])));
 async function runApi(req, res) {
   const name = /^\/api\/([a-z]+)$/.exec(new URL(req.url, 'http://local').pathname)?.[1];
   let handler;
   try { handler = name && (await import(`./api/${name}.js`))[req.method]; } catch { /* no such file */ }
   if (!handler) { res.writeHead(404); res.end('Not Found'); return; }
+  // the example password is public, so only this computer may use it
+  if (name === 'admin' && !OWN_PASSWORD && !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) { res.writeHead(403); res.end('Set ADMIN_PASSWORD to open the panel from another device.'); return; }
   const parts = [];
   for await (const part of req) parts.push(part);
   const reply = await handler(new Request(`http://${req.headers.host}${req.url}`, {
-    method: req.method, headers: req.headers, body: parts.length ? Buffer.concat(parts) : undefined,
+    method: req.method, headers: { 'x-real-ip': req.socket.remoteAddress, ...req.headers }, body: parts.length ? Buffer.concat(parts) : undefined,
   }));
   res.writeHead(reply.status, Object.fromEntries(reply.headers));
   res.end(await reply.text());
@@ -75,7 +86,8 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const filePath = safeResolvePath(req.url || '/');
+  const asked = (req.url || '/').split('?')[0];
+  const filePath = safeResolvePath(vercel.rewrites?.find(r => matches(r.source, asked))?.destination || asked);
   if (!filePath) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
@@ -98,6 +110,7 @@ const server = http.createServer((req, res) => {
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Cache-Control': isMedia ? 'public, max-age=86400' : 'no-cache',
       'Accept-Ranges': 'bytes',
+      ...extraHeaders(asked),
     };
 
     const range = req.headers.range;

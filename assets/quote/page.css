@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+html{background:#0a0f1a;color:#f4f6fa;font:400 18px/1.5 Barlow,Mukta,'Mukta Mahee',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:1180px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) clamp(12px,3vw,28px) 60px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:6px 0 18px}
+.langs,.tools{display:flex;gap:6px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 18px;border:1px solid #38445b;border-radius:10px;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+.b:hover{background:#1b2537}.b.hot{border-color:#ffc061;background:#ffc061;color:#0c1119}.b.hot:hover{background:#ffd089}.b:disabled{opacity:.6;cursor:wait}
+.b[aria-pressed=true]{background:#f4f6fa;color:#0c1119;border-color:#f4f6fa}
+:focus-visible{outline:3px solid #ffc061;outline-offset:3px}
+.sheets{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.paper-q{border-radius:6px}
+aside{display:grid;gap:14px}
+.card{padding:22px;border-radius:14px;background:#141d2d;border:1px solid #28344a}
+.card :is(h2,h3,p){margin:0}.card h2{font:800 27px/1.15 'Big Shoulders','Baloo 2','Baloo Paaji 2',Barlow,sans-serif}.card h3{margin-top:18px;font-size:18px}
+.card h2+p{margin-top:8px}.card label{display:block;margin-top:16px;font-weight:600}
+.card :is(input,textarea){width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border:1px solid #4a5872;border-radius:10px;background:#0a0f1a;color:inherit;font:inherit}
+.card .b{margin-top:14px;width:100%}.big{font-weight:600;font-size:20px}.yes{border-color:#3fae5a}.yes p+p{margin-top:6px}
+.err{margin-top:8px!important;color:#ffb3a8;font-weight:600}.soft{margin-top:12px!important;color:#aeb8c9;font-size:16px}.lines{white-space:pre-line}.id{margin-top:10px!important;text-align:center;font-weight:600;overflow-wrap:anywhere}
+.qr{display:block;width:min(240px,100%);margin:14px auto 0;border-radius:8px}
+.meter{height:10px;margin-top:14px;border-radius:5px;background:#28344a;overflow:hidden}.meter i{display:block;height:100%;background:#ffc061;border-radius:5px}
+.jobs{list-style:none;margin:12px 0 0;padding:0}.jobs li{position:relative;padding:7px 0 7px 30px;color:#aeb8c9}.jobs li::before{content:'';position:absolute;left:0;top:11px;width:16px;height:16px;border:2px solid #5a6883;border-radius:50%}.jobs .done{color:#f4f6fa}.jobs .done::before{background:#ffc061;border-color:#ffc061}
+summary{min-height:28px;font-weight:600;cursor:pointer}
+.wait{display:grid;gap:14px;justify-items:start;padding:22vh 0;font-size:20px}.wait :is(h1,p){margin:0}.wait h1{font:900 clamp(38px,8vw,64px)/1.05 'Big Shoulders','Baloo 2','Baloo Paaji 2',Barlow,sans-serif}
+@media (min-width:960px){.sheets{grid-template-columns:minmax(0,1fr) 350px;gap:24px}aside{position:sticky;top:18px}.upi{display:none}}
+@media print{html{background:#fff;color:#000}.bar,aside{display:none}main{max-width:none;padding:0}@page{margin:16mm}}

@@ -1,11 +1,14 @@
-// Sends every form, call request and welcome message to Mantej on Telegram.
-// Needs two settings in Vercel: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+// Every form, call request and welcome message: saved in the panel first, then an alert to the owner's phone.
+import crypto from 'node:crypto';
+import { pushAll, telegram } from './_lib/push.js';
+import { RECORDS } from './_lib/records.js';
+import { hasStore, items, note, one, pipe, tooOften } from './_lib/store.js';
+import { answer, ipOf, readJson, sameSite, text } from './_lib/web.js';
+
 const TITLES = { order: 'NEW ORDER', call: 'CALL ME BACK', hello: 'NEW VISITOR LEFT A CONTACT' };
+const DID = { order: 'Sent the order form', call: 'Asked for a call', hello: 'Left a contact on the welcome screen' };
 const LANGS = { en: 'English', hi: 'Hindi', pa: 'Punjabi' };
 const recent = new Map();
-
-const text = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
-const answer = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 function tooMany(ip) {
   const now = Date.now(), list = (recent.get(ip) || []).filter(t => now - t < 10 * 60e3);
@@ -23,12 +26,27 @@ export function compose(d, seenAt = '') {
   return lines.join('\n');
 }
 
+// Saves the enquiry. Someone who writes again is added to their own open enquiry, never on top of it.
+async function keep(raw, d) {
+  if (await tooOften('lead:all', 200, 3600)) throw new Error('Too many enquiries in one hour');
+  const now = Date.now(), detail = [d.need && `Needs: ${d.need}`, d.when && `Best time: ${d.when}`, d.note].filter(Boolean).join('\n');
+  const line = { at: now, text: DID[d.kind] + (detail ? `\n${detail}` : '') };
+  const fresh = RECORDS.leads({ ...d, country: raw.code, plan: raw.plan, zone: raw.zone, from: raw.from, stage: 'new', history: [line] });
+  const old = items(await one('HGETALL', 'mt:leads')).filter(l => !l.trash && !['won', 'lost'].includes(l.stage) && ((d.phone && l.phone === d.phone) || (d.email && l.email.toLowerCase() === d.email.toLowerCase()))).sort((a, b) => b.at - a.at)[0];
+  let lead;
+  if (old) {
+    const gaps = Object.fromEntries(Object.entries(fresh).filter(([k, v]) => v && ['name', 'business', 'city', 'country', 'need', 'plan', 'phone', 'email', 'when', 'zone', 'note'].includes(k) && (old[k] === '' || old[k] == null)));
+    lead = { ...old, ...gaps, kind: d.kind === 'hello' ? old.kind : d.kind, seen: false, rev: old.rev + 1, edited: now, history: [...old.history, line].slice(-300) };
+    if (d.kind === 'order' && fresh.need) Object.assign(lead, { need: fresh.need, plan: fresh.plan });
+  } else lead = { ...fresh, id: crypto.randomBytes(9).toString('base64url'), rev: 1, at: now, edited: now };
+  await pipe([['HSET', 'mt:leads', lead.id, JSON.stringify(lead)], ...note(`${old ? 'Wrote again' : 'New enquiry'}: ${lead.business || lead.name || lead.phone || lead.email}`), ['INCR', 'mt:rev']]);
+  return lead;
+}
+
 export async function POST(request) {
-  const from = request.headers.get('origin'), host = request.headers.get('x-forwarded-host') || request.headers.get('host');
-  try { if (from && host && new URL(from).host !== host) return answer({ ok: false, reason: 'origin' }, 403); } catch { return answer({ ok: false, reason: 'origin' }, 403); }
-  let raw;
-  try { const body = await request.text(); if (body.length > 6000) return answer({ ok: false, reason: 'too-big' }, 413); raw = JSON.parse(body); } catch { return answer({ ok: false, reason: 'json' }, 400); }
-  if (!raw || typeof raw !== 'object') return answer({ ok: false, reason: 'json' }, 400);
+  if (!sameSite(request)) return answer({ ok: false, reason: 'origin' }, 403);
+  const raw = await readJson(request, 6000);
+  if (!raw) return answer({ ok: false, reason: 'json' }, 400);
   if (raw.website) return answer({ ok: true }); // hidden field that only robots fill in
 
   const d = {
@@ -40,26 +58,21 @@ export async function POST(request) {
   const phoneOk = /^\+?\d{7,16}$/.test(d.phone), emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);
   if (!d.kind || (!phoneOk && !emailOk)) return answer({ ok: false, reason: 'contact' }, 422);
   if (!phoneOk) d.phone = ''; if (!emailOk) d.email = '';
-
-  if (tooMany((request.headers.get('x-forwarded-for') || 'local').split(',')[0].trim())) return answer({ ok: false, reason: 'slow-down' }, 429);
+  if (tooMany(ipOf(request))) return answer({ ok: false, reason: 'slow-down' }, 429);
 
   let city = request.headers.get('x-vercel-ip-city') || '';
   try { city = decodeURIComponent(city); } catch { city = ''; }
   const message = compose(d, [city, request.headers.get('x-vercel-ip-country')].filter(Boolean).join(', '));
+  if (process.env.LEAD_LOG) console.log(`\n${message}\n`);
 
-  if (process.env.LEAD_LOG) { console.log(`\n${message}\n`); return answer({ ok: true, via: 'log' }); }
-  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
-  if (!token || !chat) return answer({ ok: false, reason: 'not-set-up' }, 503);
-  try {
-    const buttons = d.phone ? { reply_markup: { inline_keyboard: [[{ text: 'Reply on WhatsApp', url: `https://wa.me/${d.phone.replace('+', '')}` }]] } } : {};
-    const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ chat_id: chat, text: message, ...buttons }),
-    });
-    if (!r.ok) throw new Error(`Telegram answered ${r.status}`);
-    return answer({ ok: true, via: 'telegram' });
-  } catch (e) {
-    console.error('Lead alert failed:', e.message.replace(token, '***'));
-    return answer({ ok: false, reason: 'send' }, 502);
-  }
+  let lead = null;
+  if (hasStore()) try { lead = await keep(raw, d); } catch (e) { console.error('Enquiry not saved:', e.message); }
+  const button = d.phone ? { text: 'Reply on WhatsApp', url: `https://wa.me/${d.phone.replace('+', '')}` } : null;
+  const [devices, tg] = await Promise.all([
+    lead ? pushAll({ title: { order: 'New order', call: 'Call me back', hello: 'New contact' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : ''), body: [d.need, d.city || d.country, d.when && `Best time: ${d.when}`, d.phone || d.email].filter(Boolean).join('\n'), url: '/admin#leads/' + lead.id, tag: lead.id }).catch(() => 0) : 0,
+    telegram(message, button),
+  ]);
+  const alerted = !!(devices || tg || process.env.LEAD_LOG);
+  if (!lead && !alerted) return answer({ ok: false, reason: hasStore() ? 'send' : 'not-set-up' }, hasStore() ? 502 : 503);
+  return answer({ ok: true, alerted }); // "alerted: false" makes the website send an email as well
 }

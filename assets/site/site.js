@@ -1,7 +1,9 @@
 import { createEarth } from './earth.js';
 import { CITIES } from './cities.js';
-import { COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
-import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY } from './words.js';
+import { dress, hit, mail, owner, phone, settled, source, word } from './live.js';
+import { createBorders, createWorld, loadShapes, outline } from './maps.js';
+import { clockOf, COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
+import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY, TRADES } from './words.js';
 
 // Prices live in places.js, plan names and translations in words.js.
 const WHATSAPP = '918054100076';
@@ -33,6 +35,7 @@ let place = { code: 'IN', ...COUNTRIES.IN, guess: true }, prices = pricesFor('IN
 const cost = i => say(MONTHLY.has(i) ? 'month' : 'once', { p: prices.show(i) });
 const moneyName = () => { if (lang === 'pa') return prices.money === 'INR' ? 'ਰੁਪਏ' : prices.sign; try { return new Intl.NumberFormat([lang, 'en'], { style: 'currency', currency: prices.money, currencyDisplay: 'name' }).formatToParts(2).find(x => x.type === 'currency').value; } catch { return prices.money; } };
 const THE = new Set(['US', 'GB', 'AE', 'PH', 'NL', 'BS', 'GM', 'MV', 'CF', 'DO', 'KM', 'SC']);
+const inLand = () => (lang === 'en' && THE.has(place.code) ? 'the ' : '') + countryName(place.code, lang);
 const lands = $$('[data-land]'), SHORT = { US: 'USA', GB: 'UK', AE: 'UAE' };
 lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setPlace({ code: s.value }); }));
 
@@ -49,10 +52,11 @@ function setPlace(p) {
   if (place.lat == null || place.lon == null) { place.lat = COUNTRIES[p.code].lat; place.lon = COUNTRIES[p.code].lon; }
   prices = pricesFor(place.code);
   if (!fCity.value || fCity.value === old) fCity.value = place.city || '';
-  plotFlight(); lands.forEach(s => { s.value = place.code; }); words(); findCity();
+  drawn = 0; plotFlight(); lands.forEach(s => { s.value = place.code; }); words(); findCity(); showLand();
 }
 function words() {
-  $$('[data-t]').forEach(n => put(n, PAGE[lang]?.[n.dataset.t] ?? n.en));
+  $$('[data-t]').forEach(n => put(n, word(n.dataset.t, lang) ?? PAGE[lang]?.[n.dataset.t] ?? n.en));
+  dress(lang, { phone: WHATSAPP, mail: EMAIL });
   $$('[data-say]').forEach(n => put(n, say(n.dataset.say)));
   $$('[data-price]').forEach(n => put(n, say(MONTHLY.has(+n.dataset.price) ? 'month' : 'from', { p: prices.show(+n.dataset.price) })));
   put($('#heroRate'), say('from', { p: prices.show(0) }));
@@ -60,11 +64,11 @@ function words() {
   $$('.contact').forEach(c => hint(c));
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
   put($('#helloHi'), greeting(place)); $('#helloHi').lang = 'en';
-  put($('#helloSpot'), say('spot', { c: [place.city, (lang === 'en' && THE.has(place.code) ? 'the ' : '') + countryName(place.code, lang)].filter(Boolean).join(', '), m: moneyName() }));
+  put($('#helloSpot'), say('spot', { c: [place.city, inLand()].filter(Boolean).join(', '), m: moneyName() }));
   put($('#loadSay'), say('finding')); put($('b', helloPin), place.city ? say('here') : countryName(place.code, lang));
   put($('b', here), place.city ? say('here') : countryName(place.code, lang));
   put($('#films'), say(filmsOff ? 'play' : 'pause'));
-  drawRates(tab, tier, true); showNeed(); label();
+  drawRates(tab, tier, true); showNeed(); label(); tryOut(); clocks();
 }
 function setLang(l) {
   lang = l; store.set('lang', l);
@@ -91,6 +95,15 @@ drawStars(); addEventListener('resize', drawStars);
 let earth = null;
 try { earth = createEarth($('#earth'), 'assets/earth/'); } catch (e) { console.warn(e); }
 if (!earth) root.classList.add('no-earth');
+const borders = earth && createBorders($('#borders'), earth); loadShapes().catch(e => console.warn('Maps could not load', e));
+let drawn = 0, gleam = [0, 0, 0];
+// country borders on the Earth fade towards these strengths: every country, the visitor's, India
+function glow(world, mine, india) {
+  if (!borders) return;
+  const a = earth.cur.alpha * earth.ready; [world, mine, india].forEach((v, i) => { gleam[i] += (v - gleam[i]) * (reduce ? 1 : .07); });
+  if (gleam[1] > .1 && drawn < 1) drawn = reduce ? 1 : Math.min(1, drawn + .011);
+  borders.draw(gleam[0] * a, [[place.code, gleam[1] * a, 1 - (1 - drawn) ** 2], ...(place.code === 'IN' ? [] : [['IN', gleam[2] * a, 1]])]);
+}
 const ready = earth ? Promise.race([new Promise(r => earth.onReady(r)), wait(3500)]) : wait(300);
 
 // Above the visitor first, down to them, then over to Punjab. "sun" is how far east of the camera the sun stands.
@@ -164,7 +177,7 @@ function tick(now) {
       ? { lat: 14, lon: reduce ? 78 : 78 - now / 45 % 360, d: 2.7, y: s ? -.3 : -.62, x: 0, cloud: 1 }
       : { lat: place.lat, lon: place.lon, d: 1.72, y: s ? .56 : 0, x: s ? 0 : .52, cloud: .45 };
     earth.set({ ...aim, pitch: 0, fov: 36, alpha: 1, ...sunNow() }, reduce || !scene); scene = 'hello'; earth.pace(greet === 1 ? 4 : 1.9);
-    plant(helloPin, place.lat, place.lon, 1.72, 0, greet === 2);
+    plant(helloPin, place.lat, place.lon, 1.72, 0, greet === 2); glow(greet === 1 ? .42 : .2, greet === 2 ? 1 : 0, 0);
     return;
   }
   let best = '', most = 0;
@@ -212,6 +225,9 @@ function tick(now) {
   if (aim) { earth.set(aim, reduce || !scene || (scene !== best && scene !== 'hello' && !s && most < H * .25)); scene = best; } else { scene = ''; earth.goal.alpha = 0; }
   plant(here, place.lat, place.lon, 1.36, 0, best === 'fly' && p > .34 && p < .57);
   plant(drop, city?.[1], city?.[2], 1.5, vis.order.top, best === 'order' && !!city && step > 1);
+  const home = place.code === 'IN';
+  if (best === 'fly') glow(.13 * smooth(.2, .4, p) * (1 - smooth(.66, .8, p)), home ? .5 + .5 * smooth(.2, .36, p) * (1 - smooth(.6, .85, p)) : .5 + .5 * smooth(.2, .36, p) - smooth(.6, .76, p), smooth(.68, .84, p) * .7);
+  else glow(best === 'order' ? .12 : 0, best === 'rates' ? .8 : best === 'order' ? .7 : 0, 0);
 }
 
 /* ---------- background films: load when near, play in view, lighter files on phones ---------- */
@@ -251,6 +267,62 @@ if (!reduce) {
     c.setProperty('--ry', (-5 - t * 34).toFixed(2) + 'deg'); c.setProperty('--rx', (t * 20).toFixed(2) + 'deg'); c.setProperty('--sc', (1 - t * .16).toFixed(3));
   });
   addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn();
+}
+
+/* ---------- type your name, see your website ---------- */
+const trySec = $('#try'), tName = $('#tName'), tBuy = $('#tBuy'), ding = $('#ding');
+function tryOut() {
+  const t = TRADES[lang][trySec.dataset.trade], city = place.city || inLand(), name = tName.value.trim();
+  $$('[data-biz]', trySec).forEach(n => { put(n, name || say('yours')); if (name) n.lang = ''; });
+  put($('#tLine'), t[1]); put(tBuy, t[2]); put($('#tCity'), say('at', { c: city }));
+  $$('.trades button', trySec).forEach(b => put($('span', b), TRADES[lang][b.dataset.trade][0]));
+}
+$$('.trades button', trySec).forEach(b => b.addEventListener('click', () => {
+  const k = trySec.dataset.trade = b.dataset.trade, pic = $('#tPic');
+  $$('.trades button', trySec).forEach(x => x.setAttribute('aria-pressed', x === b));
+  pic.hidden = k === 'other'; if (k !== 'other') pic.src = `assets/site/trade/${k}.webp`; tryOut();
+}));
+tName.addEventListener('input', () => { tryOut(); trySec.classList.toggle('typed', !!tName.value.trim()); hit('try'); });
+tBuy.addEventListener('click', () => {
+  ding.replaceChildren(put(el('b'), say('ding', { o: TRADES[lang][trySec.dataset.trade][3], b: tName.value.trim() || say('yours') })), put(el('span'), say('now')));
+  if (!reduce) ding.animate([{ transform: 'translateY(-60px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.16,1,.3,1)' });
+  ding.classList.add('on'); clearTimeout(ding.t); ding.t = setTimeout(() => ding.classList.remove('on'), 5200);
+});
+$('#tGo').addEventListener('click', () => { if (tName.value.trim()) fBiz.value = tName.value.trim(); want(trySec.dataset.trade === 'fruit' || trySec.dataset.trade === 'clothes' ? 'web:3' : 'web:0'); label(); });
+
+/* ---------- the world map ---------- */
+const PUNJAB = [31.224, 75.77], atlas = $('#atlas'), maps = $('#maps'), wMe = $('#wMe'), wTip = $('#wTip'), wWhole = $('#wWhole');
+const SHOWN = ['IN', 'US', 'GB', 'CA', 'AU', 'AE', 'DE', 'FR', 'IT', 'NZ', 'SG', 'SA', 'ZA', 'NG', 'KE', 'PK', 'BD', 'NP', 'JP', 'BR'];
+const choose1 = code => { if (!COUNTRIES[code]) return; store.set('land', code); atlasView.whole(false); wWhole.setAttribute('aria-pressed', false); setPlace({ code }); };
+const atlasView = createWorld(atlas, {
+  home: PUNJAB, calm: reduce, onPick: choose1,
+  onHover(code, e) { wTip.hidden = !COUNTRIES[code]; if (!wTip.hidden) { const r = atlas.getBoundingClientRect(); put(wTip, countryName(code, lang)); wTip.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`; } },
+});
+wTip.hidden = true;
+atlas.free = (W, H) => { if (small.matches) return [12, 12, W - 24, H - 24]; const h = $('.world-head').getBoundingClientRect(), a = atlas.getBoundingClientRect(), l = h.right - a.left + 40; return [l, 96, W - l - 40, maps.getBoundingClientRect().top - a.top - 120]; };
+atlas.pins = me => { wMe.style.transform = `translate(${me[0].toFixed(1)}px,${me[1].toFixed(1)}px)`; };
+wWhole.addEventListener('click', () => { atlasView.whole(!atlasView.wide); wWhole.setAttribute('aria-pressed', atlasView.wide); });
+function clocks() {
+  const f = z => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang + '-IN', { hour: 'numeric', minute: '2-digit', hour12: lang === 'en', timeZone: z }).format(new Date());
+  const t = f(clockOf(place.code)), m = f('Asia/Kolkata'); put($('#wTime'), t === m ? say('same', { t }) : say('clock', { t, m }));
+  put($('#wName'), countryName(place.code, lang));
+}
+setInterval(clocks, 15000);
+function showLand() {
+  atlasView.pick(place.code, place.city ? [place.lat, place.lon] : [COUNTRIES[place.code].lat, COUNTRIES[place.code].lon]);
+  loadShapes().then(sh => {
+    const code = place.code; if (sh[code]) $('#tMap path').setAttribute('d', outline(code));
+    const list = SHOWN.includes(code) || !sh[code] ? SHOWN : [code, ...SHOWN];
+    if (maps.dataset.is !== list.join() + lang) {
+      maps.dataset.is = list.join() + lang;
+      maps.replaceChildren(...list.map(k => {
+        const b = el('button', { type: 'button' }); b.dataset.code = k;
+        b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${outline(k)}"/></svg>`; b.append(put(el('span'), lang === 'en' && SHORT[k] || countryName(k, lang)));
+        b.addEventListener('click', () => choose1(k)); return b;
+      }));
+    }
+    $$('button', maps).forEach(b => { const on = b.dataset.code === code; b.setAttribute('aria-pressed', on); if (on) maps.scrollTo({ left: b.offsetLeft - maps.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); });
+  }).catch(() => { maps.hidden = true; });
 }
 
 /* ---------- reels ring ---------- */
@@ -364,15 +436,16 @@ function contactOf(c) {
 
 /* ---------- sending: my phone first, then email, then WhatsApp, so nothing gets lost ---------- */
 async function deliver(d) {
-  const body = { ...d, lang, country: countryName(place.code), clock: `${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} ${zone()}` };
+  const body = { ...d, lang, from: source, code: place.code, zone: zone(), country: countryName(place.code), clock: `${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} ${zone()}` };
   const post = (url, b) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b), signal: AbortSignal.timeout(10000) });
-  try { const r = await post('/api/lead', body); if (r.ok && (await r.json()).ok) return true; } catch { /* next way */ }
-  if (location.hostname === 'mantej.vercel.app') {
-    try { const r = await post(`https://formsubmit.co/ajax/${EMAIL}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
+  hit(d.kind === 'order' ? 'sent' : d.kind); let saved = false;
+  try { const r = await post('/api/lead', body), j = await r.json(); saved = r.ok && j.ok; if (saved && j.alerted !== false) return true; } catch { /* next way */ }
+  if (location.hostname === 'mantej.vercel.app') { // also when it was saved but no alert reached the phone
+    try { const r = await post(`https://formsubmit.co/ajax/${mail(EMAIL)}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
   }
-  return false;
+  return saved;
 }
-const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const wa = text => `https://wa.me/${phone(WHATSAPP)}?text=${encodeURIComponent(text)}`;
 function letter(d) {
   const lines = [d.name ? `Hi Mantej, I'm ${d.name}.` : 'Hi Mantej.'];
   if (d.business) lines.push(`My business: ${[d.business, d.city].filter(Boolean).join(', ')}`);
@@ -410,7 +483,7 @@ function showNeed() {
   put($('#picked'), n === null ? say('helpme') : say('chosen', { b: plan(n)[0], p: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') }));
 }
 function go(n, focus = true) {
-  step = n; $$('.step', form).forEach(s => { s.hidden = s.dataset.step !== String(n); });
+  step = n; if (n > 1) hit('step' + n); $$('.step', form).forEach(s => { s.hidden = s.dataset.step !== String(n); });
   $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < n)); dots.setAttribute('aria-label', `Step ${n} of 3`);
   if (!focus) return;
   const h = $('.step:not([hidden]) h2', form); h.focus({ preventScroll: true });
@@ -428,7 +501,7 @@ form.addEventListener('submit', async e => {
   }
   const who = step === 3 && contactOf($('#fc')); if (!who) return;
   const n = needIndex(need);
-  await sendFrom(form, $('#orderDone'), { kind: 'order', name: fName.value.trim(), business: fBiz.value.trim(), city: fCity.value.trim(), need: n === null ? 'Help choosing' : `${PLANS.en[n][0]} (from ${prices.show(n)}${MONTHLY.has(n) ? ' a month' : ''})`, note: fNote.value.trim(), website: $('#fSite').value, ...who });
+  await sendFrom(form, $('#orderDone'), { kind: 'order', name: fName.value.trim(), business: fBiz.value.trim(), city: fCity.value.trim(), need: n === null ? 'Help choosing' : `${PLANS.en[n][0]} (from ${prices.show(n)}${MONTHLY.has(n) ? ' a month' : ''})`, note: fNote.value.trim(), website: $('#fSite').value, plan: n, ...who });
   $$('.step', form).forEach(s => { s.hidden = s.id !== 'orderDone'; }); dots.hidden = $('#orCall').hidden = true; $('h2', $('#orderDone')).focus({ preventScroll: true });
 });
 
@@ -467,12 +540,21 @@ if (FONTS[lang]) setLang(lang); else fillLands();
 setPlace(saved ? { code: saved } : place);
 located.then(setPlace);
 go(1, false);
-if (!store.get('hello') && !location.hash) welcome(); else ready.then(() => root.classList.add('lit'));
+settled.then(changed => { if (changed) words(); });
+async function begin() {
+  if (!store.get('hello') && !location.hash && !new URLSearchParams(location.search).has('preview')) { await Promise.race([settled, wait(700)]); if (owner.hello !== false) return welcome(); }
+  ready.then(() => root.classList.add('lit'));
+}
+begin();
 
 /* ---------- menu: mark the current section ---------- */
 const links = $$('.top nav a[href^="#"]:not(.btn)');
+if (new URLSearchParams(location.search).has('call')) $('.top [data-call]').click();
+if (new URLSearchParams(location.search).get('need')) { const n = new URLSearchParams(location.search).get('need'); if (/^(web:[0-4]|ads:[0-2]|auto:[0-2])$/.test(n)) want(n); }
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['top', 'services', 'work', 'shops', 'about', 'rates', 'know', 'order', 'end'].forEach(id => spy.observe($('#' + id)));
+['top', 'services', 'work', 'shops', 'try', 'about', 'world', 'rates', 'know', 'order', 'end'].forEach(id => spy.observe($('#' + id)));
+const reach = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hit(e.target.id === 'rates' ? 'rates' : 'form'); reach.unobserve(e.target); } }), { rootMargin: '0px 0px -35% 0px' });
+reach.observe($('#rates')); reach.observe($('#order'));
 
 if (earth) { earth.onFrame(tick); earth.start(); document.addEventListener('visibilitychange', () => document.hidden ? earth.stop() : earth.start()); }
 else { const loop = t => { tick(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }

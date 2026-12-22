@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What you pay for | MantejTech™</title>
+<meta name="description" content="“Website” is a small word. See the nine layers behind one, watch a single payment in slow motion, and read the bill item by item.">
+<meta name="theme-color" content="#ffc061">
+<link rel="canonical" href="https://mantej.vercel.app/what-you-pay-for.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MantejTech">
+<meta property="og:url" content="https://mantej.vercel.app/what-you-pay-for.html">
+<meta property="og:title" content="“Website” is a small word | MantejTech™">
+<meta property="og:description" content="The nine layers behind a website, one payment in slow motion, and the bill item by item.">
+<meta property="og:image" content="https://mantej.vercel.app/assets/site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders:opsz,wght@10..72,700..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/site/pay.css">
+</head>
+<body class="pay">
+<a class="skip" href="#layers">Skip to the layers</a>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M6 6.6h.01M9 6.6h.01M7 13h6M7 16h4"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></symbol>
+  <symbol id="i-ads" viewBox="0 0 24 24"><path d="M3 10v4.5h4L18 20V4.5L7 10H3zM7.2 14.7 9 20.5h3l-1.2-4M21 10.5v3.5"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M4 4.5h16v11H11l-4.5 4v-4H4v-11z"/><path d="M12 6.8l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/></symbol>
+  <symbol id="i-fix" viewBox="0 0 24 24"><path d="M14.8 6.2a4.6 4.6 0 0 1 5.7-1.4l-3 3 .5 2.2 2.2.5 1.7-1.7a4.6 4.6 0 0 1-6.3 4.9L8.4 20.9a2.3 2.3 0 0 1-3.3-3.3l7.2-7.2a4.6 4.6 0 0 1 2.5-4.2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.4a2.9 2.9 0 1 1 4.3 2.5c-1 .6-1.5 1.1-1.5 2.3M12 17.3h.01"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3.5h3.6l1.7 4.6-2.2 1.7a12.5 12.5 0 0 0 6.1 6.1l1.7-2.2 4.6 1.7V19a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.2 20.8l1.3-4.6a9 9 0 1 1 3.4 3.3l-4.7 1.3z"/><path d="M8.7 7.8c-.8.8-.7 2.4 1 4.4s3.9 3.1 5.2 2.7c.8-.3 1.1-1 1.1-1.6l-2.1-1-1 .9c-1.2-.5-2-1.4-2.5-2.5l.9-1-.9-2.2c-.6-.1-1.2 0-1.7.3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8.5 20h7M12 16v4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3.5h8.5L21 13l-8 8-10-9.5v-8zM7.6 7.8h.01"/></symbol>
+</svg>
+<header class="top">
+  <a class="mark" href="./" aria-label="MantejTech, home page">MantejTech<sup>™</sup></a>
+  <label class="land"><span class="sr">Country and prices</span><select data-land></select></label>
+  <nav aria-label="Main">
+    <a href="./#work"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg><span data-t="work">Work</span></a>
+    <a href="./#rates"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span data-t="rates">Prices</span></a>
+    <a class="only-big on" href="what-you-pay-for.html" aria-current="page"><span data-t="payNav">What you pay for</span></a>
+    <a class="only-big about-link" href="./#about"><span data-t="about">About</span></a>
+    <a class="only-small" href="https://wa.me/918054100076" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <a class="btn hot only-small" href="./#order" data-order><span data-t="cta">Make my website</span></a>
+  </nav>
+  <a class="btn white" href="./?call=1#end"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span data-t="call">Call me back</span></a>
+  <a class="btn hot only-big" href="./#order" data-order data-t="cta">Make my website</a>
+</header>
+
+<main>
+  <section class="word" aria-label="Introduction">
+    <h1><span>Website</span> <span data-t="h1b">is a small word.</span></h1>
+    <div class="word-foot">
+      <p data-t="heroP">Nine layers work underneath it. Here is where your money goes, in plain words.</p>
+      <div class="row"><a class="btn dark big" href="#bill" data-t="toBill">See the bill</a><a class="btn outline big" href="./#order" data-order data-t="cta">Make my website</a></div>
+    </div>
+  </section>
+
+  <section class="layers" id="layers" aria-label="The nine layers of a website">
+    <div class="stage" aria-hidden="true">
+      <div class="tilt">
+        <div class="stack" id="stack">
+          <div class="plate" style="--tone:#ff8b3d"><img src="assets/site/trade/flowers.webp" alt="" width="1000" height="563" decoding="async"><strong>Your shop</strong><em>Order now</em></div>
+          <div class="plate" style="--tone:#ffd60a"><code>&lt;Shop&gt;</code><code>  &lt;Hero /&gt;</code><code>  &lt;Products /&gt;</code><code>  &lt;Cart /&gt;</code><code>&lt;/Shop&gt;</code></div>
+          <div class="plate" style="--tone:#45c9bd"><code>GET   /products     200</code><code>POST  /orders       201</code><code>GET   /orders/5081  200</code><code>POST  /webhooks     200</code></div>
+          <div class="plate" style="--tone:#ff9fc6"><code>user     1042</code><code>role     owner</code><code>session  15 min</code><code>cookie   HttpOnly</code></div>
+          <div class="plate" style="--tone:#86b6ff"><code>id    item    stock</code><code>5081  Roses   12</code><code>5082  Lilies  4</code><code>5083  Tulips  0</code></div>
+          <div class="plate" style="--tone:#7fd88f"><code>order_5081</code><strong>Paid</strong><code>signature  valid</code><code>charged    once</code></div>
+          <div class="plate" style="--tone:#c9b6ff"><em>New order from Asha</em><em>Receipt sent</em><em>Sheet updated</em></div>
+          <div class="plate" style="--tone:#f2ead8"><code>✓ adds to cart</code><code>✓ pays once</code><code>✓ refuses fake price</code><code>✓ reads at 200% zoom</code></div>
+          <div class="plate" style="--tone:#ff9280"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M20 60 70 25 118 52 180 18M118 52 150 78M70 25 60 74"/><circle cx="20" cy="60" r="6"/><circle cx="70" cy="25" r="9"/><circle cx="118" cy="52" r="7"/><circle cx="180" cy="18" r="6"/><circle cx="150" cy="78" r="6"/><circle cx="60" cy="74" r="5"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="reads">
+      <article class="layer" data-tone="#ff8b3d" style="--tone:#ff8b3d">
+        <h2 data-t="L1">Design</h2>
+        <p class="plain" data-t="L1p">Where the eye goes first, and where the thumb taps.</p>
+        <ul class="does"><li>Drawn for a phone first, then for a laptop</li><li>Text contrast of at least 4.5 to 1, so older eyes can read it</li><li>A design for empty, loading, wrong and done, not only for perfect</li><li>Photos cropped and saved as light WebP files</li></ul>
+        <ul class="with" data-logos="figma photoshop canva blender" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#ffd60a" style="--tone:#ffd60a">
+        <h2 data-t="L2">Frontend</h2>
+        <p class="plain" data-t="L2p">The half of the website you can see and touch.</p>
+        <ul class="does"><li>Clean HTML that Google and screen readers understand</li><li>Parts built once and reused on every page</li><li>Each page sends only the code it needs, so phones stay quick</li><li>Nothing jumps while photos load (layout shift under 0.1)</li></ul>
+        <ul class="with" data-logos="html5 css javascript typescript react nextdotjs tailwindcss vite" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#45c9bd" style="--tone:#45c9bd">
+        <h2 data-t="L3">API</h2>
+        <p class="plain" data-t="L3p">The waiter. It carries the order to the kitchen and brings back the answer.</p>
+        <ul class="does"><li>Every route has a contract: what it accepts and what it returns</li><li>Every field is checked again on the server</li><li>Idempotency keys, so two taps make one order</li><li>Rate limits, and error messages people can act on</li></ul>
+        <ul class="with" data-logos="nodedotjs nestjs express fastapi graphql openapiinitiative" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#ff9fc6" style="--tone:#ff9fc6">
+        <h2 data-t="L4">Login and roles</h2>
+        <p class="plain" data-t="L4p">The lock. Customers see their own orders. Only you see everyone’s.</p>
+        <ul class="does"><li>Passwords scrambled with Argon2 or bcrypt, never stored as typed</li><li>Short sessions in HttpOnly, Secure cookies</li><li>Roles checked on the server for every single request</li><li>Google sign-in through OAuth 2.0 with PKCE</li></ul>
+        <ul class="with" data-logos="jsonwebtokens google clerk auth0 letsencrypt" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#86b6ff" style="--tone:#86b6ff">
+        <h2 data-t="L5">Database</h2>
+        <p class="plain" data-t="L5p">The memory. Every product, customer and order, kept in place.</p>
+        <ul class="does"><li>Foreign keys, so an order can never point at nothing</li><li>Transactions, so an order is saved whole or not at all</li><li>Indexes on the things people search for</li><li>Backups, and a practice run at restoring them</li></ul>
+        <ul class="with" data-logos="postgresql supabase redis prisma mysql mongodb googlesheets" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#7fd88f" style="--tone:#7fd88f">
+        <h2 data-t="L6">Payments</h2>
+        <p class="plain" data-t="L6p">The till. Money goes from your customer’s bank to yours.</p>
+        <ul class="does"><li>The total is worked out on the server before any charge</li><li>Each payment message is proven genuine by its signature</li><li>Failed, repeated and refunded payments all have a path</li><li>Card numbers never touch your website</li></ul>
+        <ul class="with" data-logos="razorpay stripe paypal visa mastercard googlepay applepay" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#c9b6ff" style="--tone:#c9b6ff">
+        <h2 data-t="L7">Messages</h2>
+        <p class="plain" data-t="L7p">The helper who never forgets to tell you about an order.</p>
+        <ul class="does"><li>A queue, so a slow email never slows the checkout</li><li>Failed messages are tried again, with longer gaps</li><li>Alerts on WhatsApp, email or in a sheet</li><li>SPF, DKIM and DMARC records, so inboxes trust your emails</li></ul>
+        <ul class="with" data-logos="whatsapp gmail googlesheets resend telegram twilio n8n" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#f2ead8" style="--tone:#f2ead8">
+        <h2 data-t="L8">Testing and safety</h2>
+        <p class="plain" data-t="L8p">Breaking it on purpose, before a stranger does.</p>
+        <ul class="does"><li>A robot buys something after every change to the code</li><li>Guards against SQL injection, XSS and CSRF</li><li>Secret keys kept out of the code</li><li>Every borrowed code part checked for known holes</li></ul>
+        <ul class="with" data-logos="playwright vitest postman eslint lighthouse sentry" aria-label="Tools often used"></ul>
+      </article>
+      <article class="layer" data-tone="#ff9280" style="--tone:#ff9280">
+        <h2 data-t="L9">Hosting and launch</h2>
+        <p class="plain" data-t="L9p">The shop floor. Open all night, in every country.</p>
+        <ul class="does"><li>Your domain, DNS and the HTTPS padlock</li><li>Copies near your visitors, so far away still feels close</li><li>A private preview of every change before it goes live</li><li>One step back to the last good version if anything goes wrong</li></ul>
+        <ul class="with" data-logos="vercel cloudflare docker linux nginx git github githubactions aws" aria-label="Tools often used"></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="tap" aria-labelledby="tapH">
+    <div class="wrap tap-in">
+      <div class="tap-side">
+        <h2 id="tapH" data-t="tapH">One tap. Look how much happens.</h2>
+        <p class="lead" data-t="tapP">Press Pay and watch the work underneath, slowed down.</p>
+        <div class="taps" id="taps" role="group" aria-label="What if">
+          <button type="button" aria-pressed="true" data-t="t0">Everything goes well</button>
+          <button type="button" aria-pressed="false" data-t="t1">Two people want the last one</button>
+          <button type="button" aria-pressed="false" data-t="t2">Internet drops after paying</button>
+          <button type="button" aria-pressed="false" data-t="t3">Someone fakes the price</button>
+        </div>
+        <div class="cart"><p><span data-t="cart">Your cart</span><b id="total">₹499</b></p><button type="button" class="btn hot big" id="pay">Pay ₹499</button></div>
+      </div>
+      <div class="trace">
+        <div class="time"><p><b id="clock">0</b> ms</p><p class="tap-end" id="tapEnd" role="status"></p></div>
+        <ol id="rows"></ol>
+        <p class="small" data-t="tapNote">Times are examples, played in slow motion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tongues" aria-labelledby="codeH">
+    <div class="wrap tongues-in">
+      <div>
+        <h2 id="codeH" data-t="codeH">One sum, in 20 languages</h2>
+        <p class="lead" data-t="codeP">Each language adds up a cart its own way. Tap one. Most websites need only four or five of them.</p>
+        <div class="picker" id="picker" role="group" aria-label="Programming languages"></div>
+      </div>
+      <figure><figcaption><b id="codeName">JavaScript</b><span id="codeWhy"></span></figcaption><pre tabindex="0" aria-label="Code"><code id="code"></code></pre></figure>
+    </div>
+  </section>
+
+  <section class="tools" aria-labelledby="wallH">
+    <div class="wrap">
+      <h2 id="wallH" data-t="wallH">130 tools, and knowing which to pick</h2>
+      <p class="lead" data-t="wallP">Choose what you need and see which ones light up.</p>
+      <div class="jobs" id="jobs" role="group" aria-label="What you need">
+        <button type="button" data-job="w" data-t="jw">Website</button><button type="button" data-job="s" data-t="js">Online store</button><button type="button" data-job="b" data-t="jb">Custom system</button><button type="button" data-job="a" data-t="ja">Meta Ads</button><button type="button" data-job="h" data-t="jh">AI helper</button><button type="button" data-job="m" data-t="jm">In sites I’ve built</button>
+      </div>
+      <p class="uses" id="uses" aria-live="polite"></p>
+      <div>
+        <div class="wall" id="wall"></div>
+        <div class="tell" id="tell"><svg></svg><p><b id="tellName"></b><span id="tellWhat"></span></p></div>
+      </div>
+      <p class="small" data-t="wallNote">Logos belong to their companies. MantejTech is not part of them.</p>
+    </div>
+  </section>
+
+  <section class="bill" id="bill" aria-labelledby="billH">
+    <div class="wrap bill-in">
+      <div class="bill-side">
+        <h2 id="billH" data-t="billH">The bill, item by item</h2>
+        <div class="plans" id="plans" role="group" aria-label="Choose a plan"></div>
+        <div class="others">
+          <h3 data-t="othersH">Paid to others, in your name</h3>
+          <ul>
+            <li data-t="o1">Domain name, every year</li>
+            <li data-t="o2">Hosting, depending on how big the site is</li>
+            <li data-t="o3">A small cut of each sale, to the payment company</li>
+            <li data-t="o4">Ad budget, straight to Meta</li>
+          </ul>
+          <p data-t="othersP">I tell you each amount before we start.</p>
+        </div>
+      </div>
+      <div class="paper run">
+        <p class="paper-top"><b>MantejTech<sup>™</sup></b><span id="billCount"></span></p>
+        <h3 id="billName"></h3>
+        <ol id="billList"></ol>
+        <p class="sum" id="billPrice"></p>
+        <a class="btn dark big" href="./#order" data-order data-t="cta">Make my website</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="lastH">
+    <div class="wrap">
+      <h2 id="lastH" data-t="lastH">Now you know what’s behind the word.</h2>
+      <div class="row">
+        <a class="btn hot big" href="./#order" data-order data-t="cta">Make my website</a>
+        <a class="btn white big" href="https://wa.me/918054100076" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+        <a class="btn ghost big" href="./#rates" data-t="allRates">See all prices</a>
+      </div>
+      <footer class="foot">
+        <nav aria-label="Contact and social">
+          <a href="mailto:hustlesmith.co@gmail.com">Email</a>
+          <a href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.youtube.com/@mantejtechvlogs" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.linkedin.com/in/mantej-singh-307134379/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+        <div class="langs" role="group" aria-label="Language"></div>
+      </footer>
+      <p class="fine privacy" data-t="privacy">I keep what you write here only to reply to you. Visits are counted without cookies.</p>
+      <p class="fine"><span>© 2026 MantejTech. Logo drawings: Simple Icons and Devicon.</span></p>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="wrap">This page needs JavaScript for the moving parts. <a href="https://wa.me/918054100076">Message me on WhatsApp</a> with any question.</p></noscript>
+<script type="module" src="assets/site/pay.js"></script>
+</body>
+</html>

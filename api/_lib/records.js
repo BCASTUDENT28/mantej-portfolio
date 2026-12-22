@@ -1,0 +1,41 @@
+// What each kind of record may contain. Anything else sent by a browser is dropped.
+import { block, text } from './web.js';
+
+const str = max => v => text(v, max), long = max => v => block(v, max);
+const num = (min, max, d = null) => v => { const n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? d : Math.min(max, Math.max(min, Math.round(n * 1000) / 1000)); };
+const int = (min, max, d = null) => v => { const n = num(min, max, d)(v); return n === null ? d : Math.round(n); };
+const yes = v => v === true;
+const pick = (list, d = list[0]) => v => (list.includes(v) ? v : d);
+const day = v => (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) ? v : '');
+const time = int(0, 9e15, 0);
+const many = (of, max) => v => (Array.isArray(v) ? v.slice(0, max).map(of) : []);
+const shape = fields => v => { const o = {}, s = v && typeof v === 'object' ? v : {}; for (const k in fields) o[k] = fields[k](s[k]); return o; };
+const code = v => (/^[A-Z]{2}$/.test(v) ? v : ''), money = v => (/^[A-Z]{3}$/.test(v) ? v : 'INR');
+const phone = v => { const p = text(v, 30).replace(/[^\d+]/g, ''); return /^\+?\d{7,16}$/.test(p) ? p : ''; };
+const email = v => { const e = text(v, 120); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? e : ''; };
+const link = max => v => { const u = text(v, max); try { return ['https:', 'http:'].includes(new URL(u).protocol) ? u : ''; } catch { return ''; } };
+const id = v => (typeof v === 'string' && /^[\w-]{4,40}$/.test(v) ? v : ''), lang = pick(['en', 'hi', 'pa']);
+const line = shape({ at: time, text: long(1500) });
+
+export const STAGES = ['new', 'talking', 'priced', 'won', 'lost'];
+export const RECORDS = {
+  leads: shape({ kind: pick(['order', 'call', 'hello', 'manual'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 10), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
+  quotes: shape({ leadId: id, no: str(30), status: pick(['draft', 'sent', 'accepted', 'declined']), lang, money, name: str(80), business: str(100), phone, email, country: code, title: str(120), intro: long(1200), items: many(shape({ name: str(120), note: long(1200), qty: num(0, 9999, 1), price: num(0, 1e9, 0) }), 40), off: num(0, 1e9, 0), taxName: str(20), tax: num(0, 100, 0), days: str(40), until: day, parts: many(shape({ name: str(60), pct: num(0, 100, 0) }), 8), terms: long(3000), payments: many(shape({ at: day, amount: num(0, 1e9, 0), how: str(40), note: str(120) }), 60), sentAt: time, trash: time, example: yes }),
+  projects: shape({ leadId: id, quoteId: id, name: str(120), client: str(100), stage: pick(['next', 'building', 'review', 'live', 'paused']), due: day, share: yes, live: link(300), draft: link(300), note: long(4000), jobs: many(shape({ text: str(160), done: yes }), 80), trash: time, example: yes }),
+  sites: shape({ name: str(100), url: link(300), watch: yes, domainEnds: day, careEnds: day, note: long(1000), leadId: id, trash: time, example: yes }),
+  replies: shape({ name: str(60), en: long(1500), hi: long(1500), pa: long(1500), order: int(0, 999, 0), trash: time }),
+  links: shape({ name: str(60), from: v => text(v, 40).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''), page: pick(['/', '/what-you-pay-for.html']), trash: time }),
+  costs: shape({ at: day, name: str(100), amount: num(0, 1e9, 0), money, trash: time, example: yes }),
+};
+
+const three = max => shape({ en: long(max), hi: long(max), pa: long(max) });
+const texts = v => { const o = {}; for (const l of ['en', 'hi', 'pa']) { o[l] = {}; for (const [k, t] of Object.entries(v?.[l] || {}).slice(0, 300)) if (/^\w{1,30}$/.test(k) && typeof t === 'string' && t.trim()) o[l][k] = block(t, 1200); } return o; };
+const prices = v => { const o = {}; for (const [k, list] of Object.entries(v || {}).slice(0, 60)) if (/^[A-Z]{3}(_LOW)?$/.test(k) && Array.isArray(list) && list.length === 11) { const row = list.map(num(0, 1e9)); if (row.every(n => n !== null && n > 0)) o[k] = row; } return o; };
+export const SECTIONS = ['shops', 'try', 'world', 'know'];
+// Shown to everyone on the website
+export const cleanSite = shape({
+  prices, texts, offer: shape({ on: yes, text: three(160), until: day }), notice: shape({ on: yes, text: three(300), until: day }),
+  whatsapp: v => { const p = text(v, 20).replace(/\D/g, ''); return p.length >= 8 && p.length <= 15 ? p : ''; }, email, hide: v => (Array.isArray(v) ? SECTIONS.filter(s => v.includes(s)) : []), hello: v => v !== false,
+});
+// Used on quotes and in the panel
+export const cleanBusiness = shape({ name: str(80), owner: str(80), address: long(400), taxId: str(40), upi: v => (/^[\w.-]{2,64}@[a-zA-Z][\w.-]{1,40}$/.test(text(v, 110)) ? text(v, 110) : ''), payOther: long(1200), terms: long(3000), goal: num(0, 1e9), goalMoney: money });

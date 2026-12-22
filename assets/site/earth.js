@@ -220,6 +220,8 @@ export function createEarth(canvas, base) {
     onFrame: f => listeners.push(f),
     start() { if (!on) { on = true; last = performance.now(); raf = requestAnimationFrame(frame); } },
     stop() { on = false; cancelAnimationFrame(raf); },
+    get ready() { return ready; },
+    view: () => cam && { ...cam, x: cur.x, y: cur.y },
     // screen position of a place, in CSS pixels
     project(lat, lon, up = 1) {
       if (!cam) return null;
