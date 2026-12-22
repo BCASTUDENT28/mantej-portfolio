@@ -3356,6 +3356,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="assets/instagram/gallery.css">
 </head>
 <body class="in-hero-stage">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -3424,6 +3425,10 @@
       </button>
       <button type="button" class="cmd-item" data-action="goto" data-target="#founder-journey" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
         <div class="cmd-item-left"><span>Founder Journey (HustleSmith &amp; Applify)</span></div>
+        <span class="cmd-shortcut">Jump</span>
+      </button>
+      <button type="button" class="cmd-item" data-action="goto" data-target="#instagram" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
+        <div class="cmd-item-left"><span>Instagram Posts &amp; Reels</span></div>
         <span class="cmd-shortcut">Jump</span>
       </button>
       <button type="button" class="cmd-item" data-action="goto" data-target="#campus" style="width:100%;background:transparent;border:none;text-align:left;color:inherit;font:inherit;">
@@ -3686,6 +3691,7 @@ function start(){
     <a href="#founder-journey" class="magnet">Story</a>
     <a href="#game" class="magnet">Play Game</a>
     <a href="#uses" class="magnet">Skills</a>
+    <a href="#instagram" class="magnet">Reels</a>
     <a href="#campus" class="magnet">Campus Mesh</a>
     <a href="#connect" class="magnet">Connect</a>
   </div>
@@ -3706,6 +3712,7 @@ function start(){
   <a href="#founder-journey" class="drawer-link">Story</a>
   <a href="#game" class="drawer-link">Play Game</a>
   <a href="#uses" class="drawer-link">Skills</a>
+  <a href="#instagram" class="drawer-link">Posts &amp; Reels</a>
   <a href="#campus" class="drawer-link">Campus Mesh</a>
   <a href="#connect" class="drawer-link">Connect</a>
 </div>
@@ -4396,6 +4403,31 @@ ser = serial.Serial(<span style="color:#34d399;">'/dev/ttyUSB0'</span>, <span st
       </ul>
     </div>
   </div>
+</section>
+<section id="instagram" class="sec-alt">
+  <div class="section-head" data-reveal>
+    <span class="idx">07</span><h2>Posts &amp; Reels</h2><div class="rule"></div>
+  </div>
+  <div class="ig-wrap">
+    <div class="ig-bar" id="igFilters" role="group" aria-label="Filter posts">
+      <a class="ig-follow" href="https://www.instagram.com/hustler_mantej/" target="_blank" rel="noopener noreferrer">@hustler_mantej on Instagram</a>
+    </div>
+    <div class="ig-grid" id="igGrid"></div>
+    <button type="button" class="ig-more" id="igMore" hidden>Show more</button>
+  </div>
+  <dialog class="ig-view" id="igView" aria-label="Post viewer">
+    <div class="ig-stage">
+      <div class="ig-media" style="display:contents"></div>
+      <button type="button" class="ig-btn ig-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="ig-btn ig-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="ig-btn ig-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="ig-info" aria-live="polite">
+      <h3 class="ig-title"></h3>
+      <p class="ig-text"></p>
+      <a class="ig-link" target="_blank" rel="noopener noreferrer">View on Instagram</a>
+    </div>
+  </dialog>
 </section>
 <section id="campus" class="sec-alt">
   <!-- Geometric Abstract Phulkari-inspired Motif Background -->
@@ -6950,5 +6982,7 @@ const HUSTLESMITH_LIVE = true; // Set to true when HustleSmith Studio officially
 })();
 </script>
 
+<script src="assets/instagram/posts.js" defer></script>
+<script src="assets/instagram/gallery.js" defer></script>
 </body>
 </html>
