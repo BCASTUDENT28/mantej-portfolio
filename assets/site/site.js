@@ -1,42 +1,77 @@
 import { createEarth } from './earth.js';
 import { CITIES } from './cities.js';
+import { COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
+import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY } from './words.js';
 
+// Prices live in places.js, plan names and translations in words.js.
 const WHATSAPP = '918054100076';
 const EMAIL = 'hustlesmith.co@gmail.com';
-
-// Rates: change prices and text here only. Lowest first in every group.
-const RATES = {
-  web: [
-    { name: 'One-page website', price: 4999, gets: ['Your services, photos and map', 'Call and WhatsApp buttons', 'Works well on every phone'] },
-    { name: 'Business website', price: 12999, gets: ['Up to 6 pages', 'Enquiry form', 'Basic setup so Google can find you'] },
-    { name: 'Premium website', price: 24999, gets: ['Custom design with motion or 3D', 'Change text and photos yourself', 'Everything in Business'] },
-    { name: 'Online store', price: 34999, gets: ['Products, cart and online payments', 'Delivery setup', 'Admin panel for your orders'] },
-    { name: 'Custom platform', price: 69999, gets: ['Logins and dashboards', 'Stock, bookings or both', 'Built around how you work'] },
-  ],
-  ads: [
-    { name: 'Ads setup', price: 2999, gets: ['Ad account and tracking', 'Audience picked with you', 'First campaign ready to run'] },
-    { name: 'Ads every month', price: 6999, per: 'month', gets: ['Up to 2 campaigns', 'Fresh ad designs', 'A plain report each month'] },
-    { name: 'Ads, videos and page', price: 14999, per: 'month', gets: ['Everything in the monthly plan', 'Ad videos', 'A page built for the campaign'] },
-  ],
-  auto: [
-    { name: 'Website care', price: 999, per: 'month', gets: ['Updates and backups', 'Small text and photo changes'] },
-    { name: 'Enquiry automation', price: 7999, gets: ['Enquiries go to a sheet and your email', 'Customers get an instant reply'] },
-    { name: 'AI assistant', price: 14999, gets: ['Answers common questions on your site', 'Uses only your own information'] },
-  ],
-};
-const GROUPS = { web: 'Websites', ads: 'Meta Ads', auto: 'Care and AI' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const rupees = n => '₹' + n.toLocaleString('en-IN');
-const cost = r => `From ${rupees(r.price)}${r.per ? ' a month' : ', one time'}`;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const store = { get(k) { try { return localStorage.getItem('mt.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('mt.' + k, v); } catch { /* private window */ } } };
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 900px)');
 root.classList.add('js');
+
+/* ---------- language ---------- */
+let lang = LANGS[store.get('lang')] ? store.get('lang') : 'en';
+const fill = (s, v = {}) => s.replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
+const say = (k, v) => fill(SAY[lang][k] ?? SAY.en[k], v);
+const put = (n, text) => { n.textContent = text; n.lang = lang; return n; };
+const plan = i => PLANS[lang][i], needIndex = v => (v ? GROUPS[v.split(':')[0]][+v.split(':')[1]] : null);
+const FONTS = { hi: 'Baloo+2:wght@700;800&family=Mukta:wght@400;600', pa: 'Baloo+Paaji+2:wght@700;800&family=Mukta+Mahee:wght@400;600' };
+$$('[data-t]').forEach(n => { n.en = n.textContent; });
+
+/* ---------- where the visitor is, and prices there ---------- */
+let place = { code: 'IN', ...COUNTRIES.IN, guess: true }, prices = pricesFor('IN'), city = null, need = '', tab = 'web', tier = 1, tierMax = 1;
+const cost = i => say(MONTHLY.has(i) ? 'month' : 'once', { p: prices.show(i) });
+const moneyName = () => { if (lang === 'pa') return prices.money === 'INR' ? 'ਰੁਪਏ' : prices.sign; try { return new Intl.NumberFormat([lang, 'en'], { style: 'currency', currency: prices.money, currencyDisplay: 'name' }).formatToParts(2).find(x => x.type === 'currency').value; } catch { return prices.money; } };
+const THE = new Set(['US', 'GB', 'AE', 'PH', 'NL', 'BS', 'GM', 'MV', 'CF', 'DO', 'KM', 'SC']);
+const lands = $$('[data-land]'), SHORT = { US: 'USA', GB: 'UK', AE: 'UAE' };
+lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setPlace({ code: s.value }); }));
+
+function fillLands() {
+  const list = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  lands.forEach(s => {
+    const signs = !!s.closest('.land');
+    s.replaceChildren(...list.map(([c, n]) => el('option', { value: c, textContent: signs ? `${pricesFor(c).sign} ${SHORT[c] || n}` : n })));
+    s.value = place.code; s.lang = lang;
+  });
+}
+function setPlace(p) {
+  const old = place.city; place = { ...COUNTRIES[p.code], ...p };
+  if (place.lat == null || place.lon == null) { place.lat = COUNTRIES[p.code].lat; place.lon = COUNTRIES[p.code].lon; }
+  prices = pricesFor(place.code);
+  if (!fCity.value || fCity.value === old) fCity.value = place.city || '';
+  plotFlight(); lands.forEach(s => { s.value = place.code; }); words(); findCity();
+}
+function words() {
+  $$('[data-t]').forEach(n => put(n, PAGE[lang]?.[n.dataset.t] ?? n.en));
+  $$('[data-say]').forEach(n => put(n, say(n.dataset.say)));
+  $$('[data-price]').forEach(n => put(n, say(MONTHLY.has(+n.dataset.price) ? 'month' : 'from', { p: prices.show(+n.dataset.price) })));
+  put($('#heroRate'), say('from', { p: prices.show(0) }));
+  $$('.dial').forEach(n => { n.textContent = '+' + place.dial; });
+  $$('.contact').forEach(c => hint(c));
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
+  put($('#helloHi'), greeting(place)); $('#helloHi').lang = 'en';
+  put($('#helloSpot'), say('spot', { c: [place.city, (lang === 'en' && THE.has(place.code) ? 'the ' : '') + countryName(place.code, lang)].filter(Boolean).join(', '), m: moneyName() }));
+  put($('#loadSay'), say('finding')); put($('b', helloPin), place.city ? say('here') : countryName(place.code, lang));
+  put($('b', here), place.city ? say('here') : countryName(place.code, lang));
+  put($('#films'), say(filmsOff ? 'play' : 'pause'));
+  drawRates(tab, tier, true); showNeed(); label();
+}
+function setLang(l) {
+  lang = l; store.set('lang', l);
+  if (FONTS[l] && !$(`#font-${l}`)) document.head.append(el('link', { id: 'font-' + l, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${FONTS[l]}&display=swap` }));
+  fillLands(); words();
+}
+$$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { const b = el('button', { type: 'button', textContent: n, lang: l }); b.addEventListener('click', () => setLang(l)); return b; })));
 
 /* ---------- stars ---------- */
 const stars = $('#stars');
@@ -55,37 +90,59 @@ drawStars(); addEventListener('resize', drawStars);
 /* ---------- Earth and the flight ---------- */
 let earth = null;
 try { earth = createEarth($('#earth'), 'assets/earth/'); } catch (e) { console.warn(e); }
-const light = () => root.classList.add('lit');
-if (earth) { earth.onReady(light); setTimeout(light, 3500); } else { root.classList.add('no-earth'); light(); }
+if (!earth) root.classList.add('no-earth');
+const ready = earth ? Promise.race([new Promise(r => earth.onReady(r)), wait(3500)]) : wait(300);
 
-const FLIGHT = [
-  { at: 0, lat: 3, lon: 78, d: 2.08, pitch: 27.7, fov: 34, sunLon: 173, sunLat: 6, cloud: 1 },
-  { at: .30, lat: 15, lon: 79, d: 1.55, pitch: 10, fov: 40, sunLon: 184, sunLat: 4, cloud: .9 },
-  { at: .48, lat: 20, lon: 78.4, d: 1.40, pitch: 6, fov: 40, sunLon: 194, sunLat: 0, cloud: .7 },
-  { at: .74, lat: 28.6, lon: 75.6, d: 1.105, pitch: 32, fov: 42, sunLon: 222, sunLat: -8, cloud: 0 },
-  { at: 1, lat: 29.0, lon: 75.6, d: 1.092, pitch: 32, fov: 42, sunLon: 224, sunLat: -8, cloud: 0 },
-];
+// Above the visitor first, down to them, then over to Punjab. "sun" is how far east of the camera the sun stands.
+let FLIGHT = [], heroPitch = 27.7;
+function plotFlight() {
+  const lat = clamp(place.lat, -46, 60), lon = place.lon, to = lon + ((75.6 - lon + 540) % 360 - 180);
+  const near = { lat, lon, d: 1.36, pitch: 4, fov: 40, sun: 116, sunLat: 0, cloud: .55 };
+  const punjab = { lat: 28.6, lon: to, d: 1.105, pitch: 32, fov: 42, sun: 146, sunLat: -8, cloud: 0 };
+  const far = Math.abs(to - lon) > 35 || Math.abs(lat - 28.6) > 30;
+  FLIGHT = [
+    { at: 0, lat: lat - 19, lon, d: 2.08, pitch: heroPitch, fov: 34, sun: 95, sunLat: 6, cloud: 1 },
+    { at: .27, lat: lat - 8, lon, d: 1.55, pitch: 10, fov: 40, sun: 105, sunLat: 4, cloud: .9 },
+    { at: .42, ...near }, { at: .53, ...near, d: 1.34 },
+    ...(far ? [{ at: .66, lat: (lat + 28.6) / 2, lon: (lon + to) / 2, d: 1.8, pitch: 8, fov: 40, sun: 128, sunLat: -3, cloud: .9 }] : []),
+    { at: .82, ...punjab }, { at: 1, ...punjab, lat: 29, d: 1.092, sun: 148 },
+  ];
+}
 function flight(p) {
   let i = 0; while (i < FLIGHT.length - 2 && p > FLIGHT[i + 1].at) i++;
   const a = FLIGHT[i], b = FLIGHT[i + 1], t = smooth(a.at, b.at, p), o = {};
   for (const k in a) if (k !== 'at') o[k] = k === 'd' ? 1 + Math.exp(Math.log(a.d - 1) * (1 - t) + Math.log(b.d - 1) * t) : a[k] + (b[k] - a[k]) * t;
-  return o;
+  o.sunLon = o.lon + o.sun; delete o.sun; return o;
 }
 // sit the horizon behind the headline on any screen shape
 function fitHero() {
   const t = $('.t-big'), H = $('#earth').clientHeight, W = innerWidth, s = small.matches, d = 2.08 + (s ? .25 : 0);
   const y = t.offsetTop + t.offsetHeight * (s ? .93 : .73), ty = Math.tan(17 * Math.PI / 180) * (W >= H ? 1 : Math.min(1.75, H / W * .8));
-  FLIGHT[0].pitch = (Math.asin(1 / d) - Math.atan((1 - 2 * y / H) * ty)) * 180 / Math.PI;
+  heroPitch = (Math.asin(1 / d) - Math.atan((1 - 2 * y / H) * ty)) * 180 / Math.PI; plotFlight();
 }
 fitHero(); addEventListener('resize', fitHero); document.fonts?.ready.then(fitHero); addEventListener('load', fitHero);
+// the real sun, right now
+function sunNow() {
+  const d = new Date(), day = (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5;
+  return { sunLon: 180 - (day % 1) * 360, sunLat: 23.44 * Math.sin(2 * Math.PI * (day - 80) / 365) };
+}
+
 const secs = { fly: $('#top'), rates: $('#rates'), order: $('#order') };
 const title = $('#title'), intro = $('#intro'), lineA = $('#lineA'), found = $('#found'), pins = $('#pins'), pinSvg = $('svg', pins);
 const pinList = $$('a', pins).map(a => ({ a, at: a.dataset.at.split(',').map(Number), to: a.dataset.to.split(',').map(Number), m: a.dataset.m.split(',').map(Number) }));
 const altB = $('#alt'), altHint = $('#altHint'), look = { x: 0, y: 0 }; let lastKm = 0;
 if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-let scene = '', tier = 0, tierMax = 1, city = null;
+const drop = $('#drop'), here = $('#here'), helloPin = $('#helloPin'), shops = $('#shops'), shopsFilm = $('#shopsFilm'), shopWord = $('#shopWord');
+const WORDS = ['fruit', 'haircuts', 'flowers', 'clothes', 'in bulk'];
+let scene = '', ordering = false, greet = 0, gentle = 0, wordAt = 0;
 
 function show(node, v) { node.style.opacity = v.toFixed(3); node.style.visibility = v > .02 ? 'visible' : 'hidden'; }
+// a pin lands only once the Earth has arrived under it
+function plant(node, lat, lon, d, top = 0, ok = true) {
+  const s = ok && earth && earth.project(lat, lon);
+  const off = earth ? Math.abs((earth.cur.lon - lon + 540) % 360 - 180) + Math.abs(earth.cur.lat - lat) + Math.abs(earth.cur.d - d) * 8 : 99;
+  if (s && s.seen && (off < 7 || !node.hidden)) { node.hidden = false; node.style.transform = `translate(${s.x.toFixed(1)}px,${(s.y - top).toFixed(1)}px)`; } else node.hidden = true;
+}
 function placePins(v) {
   show(pins, v);
   if (v < .02 || !earth) return;
@@ -99,54 +156,86 @@ function placePins(v) {
   });
   pinSvg.innerHTML = svg;
 }
-const drop = $('#drop');
 function tick(now) {
-  const H = innerHeight, vis = {};
+  const H = innerHeight, s = small.matches, vis = {};
+  if (greet) {
+    if (!earth) return;
+    const aim = greet === 1
+      ? { lat: 14, lon: reduce ? 78 : 78 - now / 45 % 360, d: 2.7, y: s ? -.3 : -.62, x: 0, cloud: 1 }
+      : { lat: place.lat, lon: place.lon, d: 1.72, y: s ? .56 : 0, x: s ? 0 : .52, cloud: .45 };
+    earth.set({ ...aim, pitch: 0, fov: 36, alpha: 1, ...sunNow() }, reduce || !scene); scene = 'hello'; earth.pace(greet === 1 ? 4 : 1.9);
+    plant(helloPin, place.lat, place.lon, 1.72, 0, greet === 2);
+    return;
+  }
   let best = '', most = 0;
   for (const k in secs) {
     const r = secs[k].getBoundingClientRect(), v = Math.min(H, r.bottom) - Math.max(0, r.top);
     vis[k] = r; if (v > most) { most = v; best = k; }
   }
+  const sr = shops.getBoundingClientRect();
+  if (sr.top < H && sr.bottom > 0) {
+    const k = reduce ? 1 : smooth(H * .85, 0, sr.top);
+    shops.firstElementChild.style.clipPath = k > .995 ? 'none' : `inset(${((1 - k) * 16).toFixed(2)}% ${((1 - k) * 12).toFixed(2)}% round ${((1 - k) * 60).toFixed(0)}px)`;
+    const w = Math.min(4, Math.floor(shopsFilm.currentTime / 2.6));
+    if (w !== wordAt) { wordAt = w; shopWord.textContent = WORDS[w]; if (!reduce) shopWord.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); }
+  }
+  const busy = best === 'order' && most > H * .3; if (busy !== ordering) root.classList.toggle('ordering', ordering = busy);
   const p = clamp(-vis.fly.top / Math.max(1, vis.fly.height - H));
   if (best === 'fly') {
     root.classList.toggle('flying', p > .004);
-    const out = 1 - smooth(.015, .13, p);
+    const out = 1 - smooth(.015, .12, p);
     title.style.opacity = out; title.style.transform = `translateY(${(-p * 90).toFixed(2)}vh)`;
     title.style.visibility = out > .01 ? '' : 'hidden';
-    if (p > .004) show(intro, 1 - smooth(.01, .09, p)); else intro.removeAttribute('style');
-    show(lineA, smooth(.20, .29, p) * (1 - smooth(.44, .53, p)));
-    show(found, smooth(.72, .80, p)); placePins(smooth(.70, .82, p));
+    if (p > .004) show(intro, 1 - smooth(.01, .08, p)); else intro.removeAttribute('style');
+    show(lineA, smooth(.24, .32, p) * (1 - smooth(.52, .58, p)));
+    show(found, smooth(.82, .88, p)); placePins(smooth(.79, .89, p));
   } else { title.style.visibility = 'hidden'; }
   if (!earth) return;
   let aim = null;
   if (best === 'fly') {
-    aim = flight(reduce ? (p < .16 ? 0 : p < .62 ? .48 : 1) : p); aim.x = 0; aim.y = small.matches ? .16 * smooth(.55, .8, p) : 0;
-    if (small.matches) aim.d += .25 * (1 - smooth(0, .3, p));
-    if (!reduce) { const w = 1 - smooth(0, .5, p); aim.lon += (Math.sin(now / 9000) * 1.6 - look.x * 3) * w; aim.lat += look.y * 1.6 * w; }
-    const km = Math.round((earth.cur.d - 1) * 637.1) * 10; if (km !== lastKm) { lastKm = km; altB.textContent = km.toLocaleString('en-IN'); }
+    aim = flight(reduce ? (p < .16 ? 0 : p < .66 ? .47 : 1) : p); aim.x = s ? 0 : .34 * smooth(.3, .4, p) * (1 - smooth(.52, .62, p)); aim.y = s ? .16 * smooth(.62, .85, p) : 0;
+    if (s) aim.d += .25 * (1 - smooth(0, .3, p));
+    if (!reduce) { const w = 1 - smooth(0, .4, p); aim.lon += (Math.sin(now / 9000) * 1.6 - look.x * 3) * w; aim.lat += look.y * 1.6 * w; }
+    const km = Math.round((earth.cur.d - 1) * 637.1) * 10; if (km !== lastKm) { lastKm = km; altB.textContent = km.toLocaleString('en-US'); }
     altHint.style.opacity = 1 - smooth(.55, .7, p);
-    aim.alpha = 1; earth.pace(5);
+    aim.alpha = 1; earth.pace(now < gentle ? 1.7 : 5);
   } else if (best === 'rates') {
-    const k = tierMax ? tier / tierMax : 0, s = small.matches;
-    aim = { lat: 16 - k * 10, lon: 66 + k * 14 + (reduce ? 0 : Math.sin(now / 12000) * 2), d: 1 + .13 * Math.pow(17, k), pitch: 58 * (1 - k) ** 1.1, fov: 44, sunLat: 20, sunLon: 196 - k * 6, cloud: .25 + k * .75, alpha: s ? .55 : .92, x: s ? 0 : .30 * k, y: s ? -.1 : -.22 * k };
-    earth.pace(1.9);
+    const k = tierMax ? tier / tierMax : 0;
+    aim = { lat: 16 - k * 10, lon: place.lon - 12 + k * 14 + (reduce ? 0 : Math.sin(now / 12000) * 2), d: 1 + .13 * Math.pow(17, k), pitch: 58 * (1 - k) ** 1.1, fov: 44, sunLat: 20, cloud: .25 + k * .75, alpha: s ? .55 : .92, x: s ? 0 : .30 * k, y: s ? -.1 : -.22 * k };
+    aim.lat += clamp(place.lat, -46, 56) - 22; aim.sunLon = aim.lon + 130 - k * 20; earth.pace(1.9);
   } else if (best === 'order') {
-    const s = small.matches;
-    aim = city ? { lat: city[1] - (s ? 0 : 1.5), lon: city[2], d: 1.5, pitch: 3, fov: 38, cloud: .3 } : { lat: 12, lon: 78 + (reduce ? 0 : Math.sin(now / 11000) * 16), d: 2.5, pitch: 0, fov: 42, cloud: .9 };
-    aim.sunLat = 12; aim.sunLon = aim.lon + (city ? 112 : 104); aim.alpha = 1; aim.x = s ? 0 : .56; aim.y = s ? .46 : .02;
+    aim = city ? { lat: city[1] - (s ? 0 : 1.5), lon: city[2], d: s ? 1.62 : 1.5, pitch: 3, fov: 38, cloud: .3 } : { lat: clamp(place.lat, -40, 50) - 6, lon: place.lon + (reduce ? 0 : Math.sin(now / 11000) * 12), d: 2.3, pitch: 0, fov: 42, cloud: .9 };
+    aim.sunLat = 12; aim.sunLon = aim.lon + (city ? 112 : 104); aim.alpha = 1; aim.x = s ? 0 : .56; aim.y = s ? .66 : .02;
     if (s && vis.order.top < 0) earth.cur.y = aim.y -= vis.order.top / H * 2; // on phones the Earth scrolls away with the form
     earth.pace(city ? 2.8 : 1.7);
   }
-  if (aim) { earth.set(aim, reduce || !scene || (scene !== best && !small.matches && most < H * .25)); scene = best; } else { scene = ''; earth.goal.alpha = 0; }
-  if (best === 'order' && city) {
-    const s = earth.project(city[1], city[2]), r = vis.order;
-    // the pin lands once the Earth has arrived
-    const off = Math.abs((earth.cur.lon - city[2] + 540) % 360 - 180) + Math.abs(earth.cur.lat - city[1]) + (earth.cur.d - 1.5) * 8;
-    if (s && s.seen && (off < 5 || !drop.hidden)) { drop.hidden = false; drop.style.transform = `translate(${s.x.toFixed(1)}px,${(s.y - r.top).toFixed(1)}px)`; } else drop.hidden = true;
-  }
+  if (aim) { earth.set(aim, reduce || !scene || (scene !== best && scene !== 'hello' && !s && most < H * .25)); scene = best; } else { scene = ''; earth.goal.alpha = 0; }
+  plant(here, place.lat, place.lon, 1.36, 0, best === 'fly' && p > .34 && p < .57);
+  plant(drop, city?.[1], city?.[2], 1.5, vis.order.top, best === 'order' && !!city && step > 1);
 }
-if (earth) { earth.onFrame(tick); earth.start(); document.addEventListener('visibilitychange', () => document.hidden ? earth.stop() : earth.start()); }
-else { const loop = t => { tick(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+/* ---------- background films: load when near, play in view, lighter files on phones ---------- */
+const films = $$('.film'), calm = reduce || navigator.connection?.saveData; let filmsOff = false;
+const playFilm = v => { if (v.src && !filmsOff) v.play().catch(() => {}); };
+films.forEach(v => { v.muted = true; });
+const near = new IntersectionObserver((es, o) => es.forEach(({ target: v, isIntersecting }) => {
+  if (!isIntersecting) return; o.unobserve(v);
+  const file = `assets/film/${v.dataset.film}${small.matches ? '-m' : ''}`;
+  v.poster = file + '.webp'; if (!calm) { v.src = file + '.mp4'; if (v.inView) playFilm(v); }
+}), { rootMargin: '80% 0px' });
+const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { v.inView = isIntersecting; isIntersecting ? playFilm(v) : v.pause(); }), { threshold: .02 });
+films.forEach(v => { near.observe(v); seen.observe(v); });
+$('#films').addEventListener('click', e => {
+  filmsOff = !filmsOff; films.forEach(v => { if (filmsOff) v.pause(); else if (v.inView) playFilm(v); });
+  e.currentTarget.setAttribute('aria-pressed', filmsOff); put(e.currentTarget, say(filmsOff ? 'play' : 'pause'));
+});
+if (calm) $('#films').hidden = true;
+
+/* ---------- services: the panel you point at opens up ---------- */
+const panels = $$('.panel');
+const openPanel = p => panels.forEach(q => q.classList.toggle('on', q === p));
+panels.forEach(p => { p.addEventListener('pointerenter', () => openPanel(p)); p.addEventListener('focus', () => openPanel(p)); });
+openPanel(panels[0]);
 
 /* ---------- client screens: play in view, turn to face you as they arrive ---------- */
 const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
@@ -163,11 +252,6 @@ if (!reduce) {
   });
   addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn();
 }
-
-/* ---------- menu: mark the current section ---------- */
-const links = $$('.dock nav a');
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['top', 'work', 'about', 'rates', 'know', 'order'].forEach(id => spy.observe($('#' + id)));
 
 /* ---------- reels ring ---------- */
 function reels() {
@@ -220,12 +304,12 @@ function reels() {
 }
 document.readyState === 'complete' ? reels() : addEventListener('load', reels);
 
-/* ---------- rates ---------- */
-const climb = $('#climb'), pick = $('#pick'), need = $('#fNeed');
+/* ---------- prices ---------- */
+const climb = $('#climb'), pick = $('#pick');
 const curve = t => [3 + t * 91, 91 - 74 * Math.pow(t, 1.35)];
 let along = 0;
 function drawPath() {
-  const w = climb.clientWidth / 100, h = climb.clientHeight / 100, p = $('.p1', climb);
+  const w = climb.clientWidth / 100, h = climb.clientHeight / 100, p = $('.p1', climb); if (!p) return;
   const d = 'M' + Array.from({ length: 41 }, (_, i) => curve(i / 40)).map(([x, y]) => (x * w).toFixed(1) + ' ' + (y * h).toFixed(1)).join('L');
   $$('path', climb).forEach(q => q.setAttribute('d', d));
   const len = p.getTotalLength(), x = curve(along)[0] * w;
@@ -234,55 +318,161 @@ function drawPath() {
   p.style.strokeDasharray = len; p.style.strokeDashoffset = len - a;
 }
 addEventListener('resize', drawPath);
-function drawRates(tab, first) {
-  const list = RATES[tab]; tierMax = list.length - 1;
-  $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
-  climb.innerHTML = `<svg aria-hidden="true"><path class="p0"/><path class="p1"/></svg>`;
-  along = 0; drawPath();
-  list.forEach((r, i) => {
-    const [x, y] = curve(tierMax ? i / tierMax : 0);
-    const b = el('button', { type: 'button', className: 'stop' }, el('i'), el('span', {}, r.name, el('b', { textContent: rupees(r.price) + (r.per ? '/mo' : '') })));
+function drawRates(t, first, still) {
+  const list = GROUPS[t]; tab = t; tierMax = list.length - 1;
+  $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+  climb.innerHTML = '<svg aria-hidden="true"><path class="p0"/><path class="p1"/></svg>';
+  along = still ? first / tierMax : 0; drawPath();
+  list.forEach((n, i) => {
+    const [x, y] = curve(i / tierMax);
+    const b = el('button', { type: 'button', className: 'stop' }, el('i'), el('span', { lang }, plan(n)[0], el('b', { textContent: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') })));
     b.style.left = x + '%'; b.style.top = y + '%';
-    b.addEventListener('click', () => choose(tab, i)); climb.append(b);
+    b.addEventListener('click', () => choose(i)); climb.append(b);
   });
-  requestAnimationFrame(() => choose(tab, first));
+  if (still) choose(first); else requestAnimationFrame(() => choose(first));
 }
-function choose(tab, i) {
-  const r = RATES[tab][i]; tier = i;
+function choose(i) {
+  const n = GROUPS[tab][i], [name, ...gets] = plan(n); tier = i;
   $$('.stop', climb).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  along = tierMax ? i / tierMax : 0; drawPath();
-  const go = el('a', { className: 'btn hot big', href: '#order', textContent: 'Choose this' });
-  go.addEventListener('click', () => { need.value = `${tab}:${i}`; });
-  pick.replaceChildren(el('h3', { textContent: r.name }), el('p', { className: 'cost', textContent: cost(r) }), el('ul', {}, ...r.gets.map(g => el('li', { textContent: g }))), go);
+  along = i / tierMax; drawPath();
+  const go = el('a', { className: 'btn hot big', href: '#order', textContent: say('choose'), lang }), need = `${tab}:${i}`;
+  go.addEventListener('click', () => want(need));
+  pick.replaceChildren(el('h3', { textContent: name, lang }), el('p', { className: 'cost', textContent: cost(n), lang }), el('ul', { lang }, ...gets.map(g => el('li', { textContent: g }))), go);
 }
-$$('.tabs button').forEach(b => b.addEventListener('click', () => drawRates(b.dataset.tab, 0)));
-drawRates('web', 1);
-need.append(el('option', { value: '', textContent: 'help choosing' }));
-for (const g in RATES) need.append(Object.assign(el('optgroup', {}, ...RATES[g].map((r, i) => el('option', { value: `${g}:${i}`, textContent: `${r.name} (from ${rupees(r.price)}${r.per ? '/month' : ''})` }))), { label: GROUPS[g] }));
+$$('.tabs button').forEach(b => b.addEventListener('click', () => drawRates(b.dataset.tab, b.dataset.tab === 'web' ? 1 : 0)));
 
-/* ---------- order ---------- */
-const form = $('#orderForm'), fName = $('#fName'), fBiz = $('#fBiz'), fCity = $('#fCity'), fMore = $('#fMore'), err = $('#err');
-$('#cities').append(...CITIES.map(c => el('option', { value: c[0] })));
-const label = () => { $('b', drop).textContent = fBiz.value.trim() || 'Your business'; };
-const findCity = () => {
-  const was = city;
-  const q = fCity.value.trim().toLowerCase();
-  city = q ? CITIES.find(c => c[0].toLowerCase() === q || (c[3] || []).includes(q)) || null : null;
-  if (city !== was) drop.hidden = true; label();
-};
-fCity.addEventListener('input', findCity); fBiz.addEventListener('input', label);
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const miss = [[fName, 'your name'], [fBiz, 'your business name']].filter(([f]) => { const bad = !f.value.trim(); f.setAttribute('aria-invalid', bad); return bad; });
-  err.hidden = !miss.length;
-  if (miss.length) { err.textContent = `Please add ${miss.map(m => m[1]).join(' and ')}.`; miss[0][0].focus(); return; }
-  const [g, i] = need.value.split(':'), r = g && RATES[g][i];
-  const text = [
-    `Hi Mantej, I'm ${fName.value.trim()} and I run ${fBiz.value.trim()}${fCity.value.trim() ? ' in ' + fCity.value.trim() : ''}.`,
-    r ? `I need: ${r.name} (${cost(r).replace('From', 'from')}).` : 'I need help choosing what to build.',
-    ...(fMore.value.trim() ? ['', fMore.value.trim()] : []),
-  ].join('\n');
-  if (e.submitter?.dataset.via === 'mail') location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('New project: ' + fBiz.value.trim())}&body=${encodeURIComponent(text)}`;
-  else window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+/* ---------- one box for a WhatsApp number or an email ---------- */
+function hint(c) {
+  const mail = c.dataset.mode === 'email', i = $('input', c);
+  $('.dial', c).hidden = mail; i.type = mail ? 'email' : 'tel'; i.inputMode = mail ? 'email' : 'tel';
+  i.autocomplete = mail ? 'email' : 'tel-national'; i.placeholder = mail ? 'name@example.com' : place.code === 'IN' ? '98765 43210' : '';
+}
+$$('.contact').forEach(c => {
+  const i = $('input', c), err = $('.err', c);
+  $$('[data-kind]', c).forEach(b => b.addEventListener('click', () => {
+    if (c.dataset.mode !== b.dataset.kind) { c.dataset.mode = b.dataset.kind; i.value = ''; }
+    $$('[data-kind]', c).forEach(x => x.setAttribute('aria-pressed', x === b)); err.hidden = true; i.removeAttribute('aria-invalid'); hint(c); i.focus();
+  }));
+  i.addEventListener('input', () => { if (!err.hidden && readContact(i.value, place.dial)) { err.hidden = true; i.removeAttribute('aria-invalid'); } });
 });
-[fName, fBiz].forEach(f => f.addEventListener('input', () => { if (f.value.trim()) { f.removeAttribute('aria-invalid'); if (!$('[aria-invalid=true]', form)) err.hidden = true; } }));
+function contactOf(c) {
+  const i = $('input', c), got = readContact(i.value, place.dial), err = $('.err', c);
+  err.hidden = !!got; i.toggleAttribute('aria-invalid', !got);
+  if (!got) { i.setAttribute('aria-invalid', 'true'); put(err, say(c.dataset.mode === 'email' ? 'needMail' : 'needPhone')); i.focus(); }
+  return got;
+}
+
+/* ---------- sending: my phone first, then email, then WhatsApp, so nothing gets lost ---------- */
+async function deliver(d) {
+  const body = { ...d, lang, country: countryName(place.code), clock: `${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} ${zone()}` };
+  const post = (url, b) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b), signal: AbortSignal.timeout(10000) });
+  try { const r = await post('/api/lead', body); if (r.ok && (await r.json()).ok) return true; } catch { /* next way */ }
+  if (location.hostname === 'mantej.vercel.app') {
+    try { const r = await post(`https://formsubmit.co/ajax/${EMAIL}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
+  }
+  return false;
+}
+const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+function letter(d) {
+  const lines = [d.name ? `Hi Mantej, I'm ${d.name}.` : 'Hi Mantej.'];
+  if (d.business) lines.push(`My business: ${[d.business, d.city].filter(Boolean).join(', ')}`);
+  if (d.need) lines.push(`I need: ${d.need}`);
+  if (d.kind === 'call') lines.push(`Please call me back. Best time: ${d.when}.`);
+  lines.push(`My contact: ${d.phone || d.email}`); if (d.note) lines.push('', d.note);
+  return lines.join('\n');
+}
+async function sendFrom(form, box, d) {
+  const b = $('[type=submit]:not([hidden])', form.querySelector('.step:not([hidden])') || form), was = b.textContent;
+  b.disabled = true; put(b, say('sending'));
+  const ok = await deliver(d); b.disabled = false; b.textContent = was;
+  const [h, p, link] = [$('h2', box), $('.lead', box), $('.wa', box)];
+  put(h, say(ok ? (d.kind === 'call' ? 'sentCall' : 'sent') : 'tap')); put(p, ok ? say('sentBody', { n: d.phone || d.email }) : say('tapBody'));
+  put(link, say(ok ? 'voice' : 'openWa')); link.hidden = ok && d.kind !== 'order';
+  link.href = wa(ok ? `Hi Mantej, ${d.name || 'I'} here${d.business ? ' from ' + d.business : ''}. I just filled your form.` : letter(d));
+  return ok;
+}
+
+/* ---------- order form: one question at a time ---------- */
+const form = $('#orderForm'), fBiz = $('#fBiz'), fCity = $('#fCity'), fName = $('#fName'), fNote = $('#fNote'), bizErr = $('#bizErr'), dots = $('#dots');
+let step = 1;
+$('#cities').append(...CITIES.map(c => el('option', { value: c[0] })));
+function label() { put($('b', drop), fBiz.value.trim() || say('yours')); if (fBiz.value.trim()) $('b', drop).lang = ''; }
+function findCity() {
+  const q = fCity.value.trim().toLowerCase(), was = city;
+  city = !q ? null : q === place.city?.toLowerCase() ? [place.city, place.lat, place.lon] : CITIES.find(c => c[0].toLowerCase() === q || (c[3] || []).includes(q)) || null;
+  if (city?.[0] !== was?.[0]) drop.hidden = true; label();
+}
+fCity.addEventListener('input', findCity);
+fBiz.addEventListener('input', () => { label(); if (fBiz.value.trim()) { bizErr.hidden = true; fBiz.removeAttribute('aria-invalid'); } });
+function showNeed() {
+  const n = needIndex(need);
+  $$('.tile').forEach(t => t.setAttribute('aria-pressed', !!need && t.dataset.need === need));
+  put($('#picked'), n === null ? say('helpme') : say('chosen', { b: plan(n)[0], p: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') }));
+}
+function go(n, focus = true) {
+  step = n; $$('.step', form).forEach(s => { s.hidden = s.dataset.step !== String(n); });
+  $$('i', dots).forEach((d, i) => d.classList.toggle('on', i < n)); dots.setAttribute('aria-label', `Step ${n} of 3`);
+  if (!focus) return;
+  const h = $('.step:not([hidden]) h2', form); h.focus({ preventScroll: true });
+  if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+}
+function want(v, focus = false) { need = v; showNeed(); go(2, focus); }
+$$('.tile').forEach(t => t.addEventListener('click', () => want(t.dataset.need, true)));
+panels.forEach(p => p.addEventListener('click', () => want(p.dataset.need)));
+$$('[data-back]').forEach(b => b.addEventListener('click', () => go(step - 1)));
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (step === 2) {
+    if (!fBiz.value.trim()) { put(bizErr, say('needBiz')); bizErr.hidden = false; fBiz.setAttribute('aria-invalid', 'true'); fBiz.focus(); return; }
+    return go(3);
+  }
+  const who = step === 3 && contactOf($('#fc')); if (!who) return;
+  const n = needIndex(need);
+  await sendFrom(form, $('#orderDone'), { kind: 'order', name: fName.value.trim(), business: fBiz.value.trim(), city: fCity.value.trim(), need: n === null ? 'Help choosing' : `${PLANS.en[n][0]} (from ${prices.show(n)}${MONTHLY.has(n) ? ' a month' : ''})`, note: fNote.value.trim(), website: $('#fSite').value, ...who });
+  $$('.step', form).forEach(s => { s.hidden = s.id !== 'orderDone'; }); dots.hidden = $('#orCall').hidden = true; $('h2', $('#orderDone')).focus({ preventScroll: true });
+});
+
+/* ---------- call me back ---------- */
+const call = $('#call'), callForm = $('#callForm'), callDone = $('#callDone');
+$$('[data-call]').forEach(b => b.addEventListener('click', () => { callForm.hidden = false; callDone.hidden = true; call.showModal(); }));
+$$('[data-shut]', call).forEach(b => b.addEventListener('click', () => call.close()));
+call.addEventListener('click', e => { if (e.target === call) call.close(); });
+callForm.addEventListener('submit', async e => {
+  e.preventDefault(); const who = contactOf($('#cc')); if (!who) return;
+  await sendFrom(callForm, callDone, { kind: 'call', name: $('#cName').value.trim(), when: callForm.elements.when.value, city: place.city || '', ...who });
+  callForm.hidden = true; callDone.hidden = false; $('h2', callDone).focus();
+});
+
+/* ---------- welcome, first visit only ---------- */
+const hello = $('#hello'), helloForm = $('#helloForm'), helloDone = $('#helloDone');
+$('#helloSkip').addEventListener('click', () => hello.close());
+$('[data-shut]', hello).addEventListener('click', () => hello.close());
+hello.addEventListener('close', () => {
+  store.set('hello', '1'); greet = 0; helloPin.hidden = true; gentle = performance.now() + 2600; root.classList.remove('greet', 'met'); root.classList.add('lit');
+});
+helloForm.addEventListener('submit', async e => {
+  e.preventDefault(); const who = contactOf($('#hc')); if (!who) return;
+  await sendFrom(helloForm, helloDone, { kind: 'hello', city: place.city || '', ...who });
+  helloForm.hidden = true; helloDone.hidden = false; $('h2', helloDone).focus();
+});
+const saved = COUNTRIES[store.get('land')] ? store.get('land') : null;
+const located = locate().then(p => (saved && p.code !== saved && !new URLSearchParams(location.search).has('country') ? { code: saved } : p));
+async function welcome() {
+  greet = 1; root.classList.add('greet'); hello.showModal();
+  await Promise.all([ready, located, wait(reduce ? 0 : 1900)]);
+  if (!hello.open) return;
+  greet = 2; root.classList.add('met'); $('#helloHi').focus({ preventScroll: true });
+}
+if (FONTS[lang]) setLang(lang); else fillLands();
+setPlace(saved ? { code: saved } : place);
+located.then(setPlace);
+go(1, false);
+if (!store.get('hello') && !location.hash) welcome(); else ready.then(() => root.classList.add('lit'));
+
+/* ---------- menu: mark the current section ---------- */
+const links = $$('.top nav a[href^="#"]:not(.btn)');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['top', 'services', 'work', 'shops', 'about', 'rates', 'know', 'order', 'end'].forEach(id => spy.observe($('#' + id)));
+
+if (earth) { earth.onFrame(tick); earth.start(); document.addEventListener('visibilitychange', () => document.hidden ? earth.stop() : earth.start()); }
+else { const loop = t => { tick(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }

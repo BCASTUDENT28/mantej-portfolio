@@ -47,7 +47,28 @@ function safeResolvePath(rawUrlPath) {
   return candidate;
 }
 
+// Runs the files in api/ the way Vercel does. Enquiries are printed here instead of being sent.
+process.env.LEAD_LOG ??= '1';
+async function runApi(req, res) {
+  const name = /^\/api\/([a-z]+)$/.exec(new URL(req.url, 'http://local').pathname)?.[1];
+  let handler;
+  try { handler = name && (await import(`./api/${name}.js`))[req.method]; } catch { /* no such file */ }
+  if (!handler) { res.writeHead(404); res.end('Not Found'); return; }
+  const parts = [];
+  for await (const part of req) parts.push(part);
+  const reply = await handler(new Request(`http://${req.headers.host}${req.url}`, {
+    method: req.method, headers: req.headers, body: parts.length ? Buffer.concat(parts) : undefined,
+  }));
+  res.writeHead(reply.status, Object.fromEntries(reply.headers));
+  res.end(await reply.text());
+}
+
 const server = http.createServer((req, res) => {
+  if (req.url?.startsWith('/api/')) {
+    runApi(req, res).catch((e) => { console.error(e); if (!res.headersSent) res.writeHead(500); res.end(); });
+    return;
+  }
+
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Method Not Allowed');
