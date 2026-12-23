@@ -1,5 +1,6 @@
 // What a client sees behind their private quote link, and what happens when they say yes
 import { sessionOf } from './_lib/auth.js';
+import { mailOwner } from './_lib/mail.js';
 import { pushAll, telegram } from './_lib/push.js';
 import { dayOf, getJson, hasStore, items as list, note, one, pipe, tooOften } from './_lib/store.js';
 import { answer, block, ipOf, readJson, sameSite, text } from './_lib/web.js';
@@ -10,7 +11,7 @@ async function find(token) {
   const id = await one('HGET', 'mt:tokens', token); return id ? read(await one('HGET', 'mt:quotes', id)) : null;
 }
 const nameOf = q => q.business || q.name || q.no;
-const tell = (title, body, id) => Promise.all([pushAll({ title, body, url: '/admin#quotes/' + id, tag: id }), telegram(`${title}\n${body}`)]);
+const tell = (title, body, id) => Promise.all([pushAll({ title, body, url: '/admin#quotes/' + id, tag: id }), telegram(`${title}\n${body}`), mailOwner(title, body, { path: '/admin#quotes/' + id })]);
 async function onLead(q, line, change = {}) {
   const lead = q.leadId && read(await one('HGET', 'mt:leads', q.leadId)); if (!lead) return;
   Object.assign(lead, change, { rev: lead.rev + 1, edited: Date.now(), history: [...lead.history, { at: Date.now(), text: line }].slice(-300) });

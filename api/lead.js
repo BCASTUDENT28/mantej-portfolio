@@ -1,5 +1,6 @@
 // Every form, call request and welcome message: saved in the panel first, then an alert to the owner's phone.
 import crypto from 'node:crypto';
+import { mailOwner, mailThanks } from './_lib/mail.js';
 import { pushAll, telegram } from './_lib/push.js';
 import { RECORDS } from './_lib/records.js';
 import { hasStore, items, note, one, pipe, tooOften } from './_lib/store.js';
@@ -68,11 +69,14 @@ export async function POST(request) {
   let lead = null;
   if (hasStore()) try { lead = await keep(raw, d); } catch (e) { console.error('Enquiry not saved:', e.message); }
   const button = d.phone ? { text: 'Reply on WhatsApp', url: `https://wa.me/${d.phone.replace('+', '')}` } : null;
-  const [devices, tg] = await Promise.all([
-    lead ? pushAll({ title: { order: 'New order', call: 'Call me back', hello: 'New contact' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : ''), body: [d.need, d.city || d.country, d.when && `Best time: ${d.when}`, d.phone || d.email].filter(Boolean).join('\n'), url: '/admin#leads/' + lead.id, tag: lead.id }).catch(() => 0) : 0,
+  const title = { order: 'New order', call: 'Call me back', hello: 'New contact' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : '');
+  const [devices, tg, email] = await Promise.all([
+    lead ? pushAll({ title, body: [d.need, d.city || d.country, d.when && `Best time: ${d.when}`, d.phone || d.email].filter(Boolean).join('\n'), url: '/admin#leads/' + lead.id, tag: lead.id }).catch(() => 0) : 0,
     telegram(message, button),
+    mailOwner(title, message.split('\n').slice(1).join('\n'), { path: lead ? '/admin#leads/' + lead.id : '/admin', button, reply: d.email, ...(lead ? { once: `lead-${lead.id}-${lead.rev}` } : {}) }),
+    lead && d.email ? mailThanks(d.email, d.lang).catch(() => false) : false,
   ]);
-  const alerted = !!(devices || tg || process.env.LEAD_LOG);
+  const alerted = !!(devices || tg || email.ok || process.env.LEAD_LOG);
   if (!lead && !alerted) return answer({ ok: false, reason: hasStore() ? 'send' : 'not-set-up' }, hasStore() ? 502 : 503);
   return answer({ ok: true, alerted }); // "alerted: false" makes the website send an email as well
 }

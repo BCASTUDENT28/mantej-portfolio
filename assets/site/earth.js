@@ -1,6 +1,6 @@
 // Live Earth, drawn in one fragment shader from NASA imagery (public domain):
 // Blue Marble (day), Black Marble (city lights) and VIIRS clouds for 23 September 2025.
-// Small textures load first so the planet appears fast; the 8K set replaces them when ready.
+// Small textures load first so the planet appears fast; the 8K set replaces them when ready. Phones stop at 4K: 8K fills their memory.
 const RAD = Math.PI / 180;
 const VERT = `#version 300 es
 in vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}`;
@@ -94,28 +94,33 @@ export function createEarth(canvas, base) {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
-  gl.bindAttribLocation(prog, 0, 'p'); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog);
-  const U = {};
-  for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(prog, i).name; U[n] = gl.getUniformLocation(prog, n); }
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   const units = { uDay: 0, uNight: 1, uCloud: 2, uIndia: 3, uPunjab: 4 };
-  for (const k in units) {
-    gl.uniform1i(U[k], units[k]);
-    gl.activeTexture(gl.TEXTURE0 + units[k]); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  let U, aniso, maxTex, lost = false;
+  function boot() {
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.bindAttribLocation(prog, 0, 'p'); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    U = {};
+    for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(prog, i).name; U[n] = gl.getUniformLocation(prog, n); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    for (const k in units) {
+      gl.uniform1i(U[k], units[k]);
+      gl.activeTexture(gl.TEXTURE0 + units[k]); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+    }
+    maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
   }
-  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  boot();
   async function load(unit, file, gray, repeat) {
     const blob = await (await fetch(base + file)).blob();
     const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    if (lost) { bmp.close(); throw new Error('graphics paused'); }
     const old = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + units[unit]);
     const prev = gl.getParameter(gl.TEXTURE_BINDING_2D);
@@ -133,19 +138,20 @@ export function createEarth(canvas, base) {
   const goal = { ...cur };
   let W = 1, H = 1, dpr = 1, india = 0, punjab = 0, indiaOn = 0, punjabOn = 0, ready = 0, on = false, cam = null, raf = 0, last = 0, speed = 4.2, readyCb;
   // slower graphics chips get fewer pixels instead of a stutter
-  let scale = 1, ema = .016, seen = 0, firstEma = 0, settled = false;
+  let scale = 1, ema = .016, seen = 0, firstEma = 0, settled = false, late = 0;
   function tune(raw) {
-    if (settled || !loaded || raw > .1 || cur.alpha < .1) return;
+    if (settled || !loaded || cur.alpha < .1) return;
+    if (raw > .1) { if (++late < 6) return; raw = .1; } else late = 0; // one long pause is a hiccup, six in a row is a slow phone
     ema += (raw - ema) * .06;
     if (++seen < 70) return;
     seen = 0;
     if (ema < .024) return;
     if (scale === 1) { firstEma = ema; scale = .75; }
     else if (scale === .75) scale = .55;
-    else { settled = true; if (ema > firstEma * .85) scale = .75; else return; }
+    else { settled = true; if (ema > firstEma * .85) scale = 1; else return; } // fewer pixels did not help (battery saver), so keep it sharp
     resize();
   }
-  const lowPower = matchMedia('(max-width: 820px)').matches || (navigator.deviceMemory || 8) < 6;
+  const lowPower = matchMedia('(max-width: 820px), (pointer: coarse)').matches || (navigator.deviceMemory || 8) < 6;
 
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 1.6) * scale;
@@ -162,7 +168,7 @@ export function createEarth(canvas, base) {
     cam = { C: n.map(v => v * cur.d), F: add([-Math.cos(th), n], [Math.sin(th), Hd]), U: add([Math.sin(th), n], [Math.cos(th), Hd]), R, tx, ty };
   }
   function draw(now) {
-    camera();
+    camera(); if (lost) return;
     const sun = vec(cur.sunLat, cur.sunLon);
     const sb = dot(cam.C, sun), miss = Math.sqrt(Math.max(cur.d * cur.d - sb * sb, 0));
     const sunVis = sb > 0 ? 1 : Math.min(1, Math.max(0, (miss - .992) / .02));
@@ -193,22 +199,26 @@ export function createEarth(canvas, base) {
     listeners.forEach(f => f(now, dt));
   }
   let loaded = false;
-  Promise.all([load('uDay', 'day-2k.webp', 0, 1), load('uNight', 'night-2k.webp', 1, 1), load('uCloud', 'clouds-1k.webp', 1, 1)]).then(async () => {
+  const paint = () => Promise.all([load('uDay', 'day-2k.webp', 0, 1), load('uNight', 'night-2k.webp', 1, 1), load('uCloud', 'clouds-1k.webp', 1, 1)]).then(async () => {
     loaded = true; readyCb && readyCb();
     const idle = ms => new Promise(r => setTimeout(r, ms));
     const big = !lowPower && maxTex >= 8192;
     let steps = [
-      ...(maxTex >= 8192 ? [['uNight', 'night-8k.webp', 1, 1]] : []),
+      ...(maxTex >= 4096 ? [['uNight', big ? 'night-8k.webp' : 'night-4k.webp', 1, 1]] : []),
       ['uCloud', big ? 'clouds-4k.webp' : 'clouds-2k.webp', 1, 1],
       ...(maxTex >= 4096 ? [['uDay', big ? 'day-8k.webp' : 'day-4k.webp', 0, 1]] : []),
-      ['uIndia', 'india.webp', 1, 0], ['uPunjab', 'punjab.webp', 1, 0],
+      ['uIndia', big ? 'india.webp' : 'india-2k.webp', 1, 0], ['uPunjab', 'punjab.webp', 1, 0],
     ];
     if (navigator.connection?.saveData) steps = steps.slice(0, 1);
     steps.forEach(s => fetch(base + s[1]).catch(() => {})); // download together, hand to the graphics chip one by one
     await idle(2300); // let the headline finish rising first
-    for (const s of steps) { try { await load(...s); if (s[0] === 'uIndia') indiaOn = 1; if (s[0] === 'uPunjab') punjabOn = 1; } catch (e) { console.warn('Earth detail skipped', e); } await idle(180); }
+    for (const s of steps) { if (lost) return; try { await load(...s); if (s[0] === 'uIndia') indiaOn = 1; if (s[0] === 'uPunjab') punjabOn = 1; } catch (e) { console.warn('Earth detail skipped', e); } await idle(180); }
     api.full = true;
-  }).catch(e => { console.warn('Earth could not load', e); canvas.hidden = true; });
+  }).catch(e => { if (lost) return; console.warn('Earth could not load', e); canvas.hidden = true; });
+  paint();
+  // phones take the graphics chip away from pages in the background; draw everything again when it is back
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; ready = india = punjab = indiaOn = punjabOn = 0; loaded = false; });
+  canvas.addEventListener('webglcontextrestored', () => { try { boot(); lost = false; paint(); } catch (e) { console.warn('Earth could not come back', e); } });
 
   new ResizeObserver(resize).observe(canvas); resize();
   const api = {

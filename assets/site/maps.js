@@ -45,15 +45,25 @@ void main() { float d = abs(across), k = min(1., seen * 260.); vec4 c = core * (
 // lines on the globe, drawn by the graphics card
 export function createBorders(canvas, earth) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false }); if (!gl) return null;
-  const prog = gl.createProgram();
-  for (const [kind, src] of [[gl.VERTEX_SHADER, LINE_V], [gl.FRAGMENT_SHADER, LINE_F]]) { const s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
-  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('Borders could not start', gl.getProgramInfoLog(prog)); return null; }
-  gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(gl.MAX);
-  const u = Object.fromEntries(['C', 'F', 'R', 'U', 'tan2', 'shift', 'size', 'reach', 'part', 'core', 'halo', 'width'].map(n => [n, gl.getUniformLocation(prog, n)]));
-  const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), gl.STATIC_DRAW);
-  let W = 0, H = 0, shown = false; const made = {};
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; gl.viewport(0, 0, canvas.width, canvas.height); };
+  let u, quad, W = 0, H = 0, shown = false, made = {}, lost = false;
+  function boot() {
+    const prog = gl.createProgram();
+    for (const [kind, src] of [[gl.VERTEX_SHADER, LINE_V], [gl.FRAGMENT_SHADER, LINE_F]]) { const s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('Borders could not start', gl.getProgramInfoLog(prog)); return false; }
+    gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.blendEquation(gl.MAX);
+    u = Object.fromEntries(['C', 'F', 'R', 'U', 'tan2', 'shift', 'size', 'reach', 'part', 'core', 'halo', 'width'].map(n => [n, gl.getUniformLocation(prog, n)]));
+    quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    made = {}; return true;
+  }
+  if (!boot()) return null;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 1.5), w = Math.round((W = canvas.clientWidth) * d), h = Math.round((H = canvas.clientHeight) * d);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } // a phone hiding its address bar is not a new size
+    gl.viewport(0, 0, w, h);
+  };
   addEventListener('resize', size); size();
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+  canvas.addEventListener('webglcontextrestored', () => { lost = !boot(); size(); });
   function lines(rings) { // one short piece per pair of points: from, to, how far along the ring
     const all = rings.reduce((s, r) => s + r.length / 3, 0), f = new Float32Array(all * 7); let o = 0;
     for (const r of rings) for (let i = 0, n = r.length / 3; i < n; i++) { const j = (i + 1) % n; f.set([r[i * 3], r[i * 3 + 1], r[i * 3 + 2], r[j * 3], r[j * 3 + 1], r[j * 3 + 2], i / n], o); o += 7; }
@@ -71,7 +81,7 @@ export function createBorders(canvas, earth) {
   return {
     // world: brightness of every border. list: [code, brightness, how much of the line is drawn]
     draw(world, list) {
-      const v = shapes && (world > .01 || list.some(l => l[1] > .01)) && earth.view();
+      const v = !lost && shapes && (world > .01 || list.some(l => l[1] > .01)) && earth.view();
       if (!v) { if (shown) { shown = false; canvas.style.visibility = 'hidden'; } return; }
       if (!shown) { shown = true; canvas.style.visibility = ''; }
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

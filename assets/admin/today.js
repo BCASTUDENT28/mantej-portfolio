@@ -30,7 +30,7 @@ export function jobs() {
 
 function setup() {
   const todo = [
-    !S.alerts.devices && !S.alerts.telegram && ['Get an alert on your phone for every enquiry', '#settings/alerts'],
+    !S.alerts.devices && !S.alerts.telegram && !S.alerts.mail && ['Get an alert on your phone for every enquiry', '#settings/alerts'],
     !S.business.name && ['Add your business details for quotes', '#settings/business'],
     !S.business.upi && !S.business.payOther && ['Add how clients can pay you', '#settings/business'],
     !live('sites').length && ['Add client websites, so you know when one goes down', '#sites'],

@@ -80,7 +80,9 @@ $$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { co
 /* ---------- stars ---------- */
 const stars = $('#stars');
 function drawStars() {
-  const d = Math.min(devicePixelRatio || 1, 2), w = stars.width = innerWidth * d, h = stars.height = stars.clientHeight * d, c = stars.getContext('2d');
+  const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * d), h = Math.round(stars.clientHeight * d), c = stars.getContext('2d');
+  if (stars.width === w && stars.height === h) return; // a phone hiding its address bar is not a new size
+  stars.width = w; stars.height = h;
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < w * h / (d * d) / 1500; i++) {
     const m = rnd() ** 5;
@@ -159,11 +161,11 @@ function plant(node, lat, lon, d, top = 0, ok = true) {
 function placePins(v) {
   show(pins, v);
   if (v < .02 || !earth) return;
-  let svg = '';
+  let svg = ''; const floor = small.matches ? found.offsetTop + found.firstElementChild.offsetTop - 38 : Infinity; // on phones the names stay above the heading
   pinList.forEach(p => {
     const s = earth.project(...p.at); if (!s) return;
     const [ox, oy] = small.matches ? p.m : p.to, g = smooth(.1, 1, v), w = p.a.offsetWidth;
-    const x = clamp(s.x + ox * g, 12 + w / 2, innerWidth - 12 - w / 2), y = s.y + oy * g;
+    const x = clamp(s.x + ox * g, 12 + w / 2, innerWidth - 12 - w / 2), y = Math.min(s.y + oy * g, floor - Math.max(0, -oy - 70));
     p.a.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
     svg += `<path d="M${s.x.toFixed(1)} ${s.y.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}"/><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="6"/>`;
   });
@@ -258,6 +260,14 @@ const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersec
   if (isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause();
 }), { threshold: .25 });
 $$('.screen video').forEach(v => { if (reduce) v.controls = true; watch.observe(v); });
+// phones: a video far off the screen gives its memory back, and shows its picture until it is near again
+if (small.matches) {
+  const far = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting || !v.src || v.controls) return;
+    v.removeAttribute('src'); v.load(); if (v.dataset.film) near.observe(v);
+  }), { rootMargin: '220% 0px' });
+  [...films, ...$$('.screen video')].forEach(v => far.observe(v));
+}
 const screens = $$('.screen');
 if (!reduce) {
   const turn = () => screens.forEach(s => {

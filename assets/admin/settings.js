@@ -32,26 +32,69 @@ function messages() {
 
 /* ---------- alerts ---------- */
 const canPush = 'serviceWorker' in navigator && 'PushManager' in window, apple = /iphone|ipad/i.test(navigator.userAgent), installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-let here = null;
-async function look() { if (!canPush) return; const reg = await navigator.serviceWorker.getRegistration('/admin'), sub = await reg?.pushManager.getSubscription(), v = !!sub && Notification.permission === 'granted'; if (v !== here) { here = v; on.draw(); } }
+let here = null, asking = false, testing = false, tg = null, post = null;
+// the same short name the server gives this browser's address
+const idOf = async url => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+// "on" only when the server still has this device: an address that Google or Apple dropped would stay silent
+async function look() { if (!canPush) return; const reg = await navigator.serviceWorker.getRegistration('/admin'), sub = await reg?.pushManager.getSubscription(), v = !!sub && Notification.permission === 'granted' && (S.alerts.ids || []).includes(await idOf(sub.endpoint)); if (v !== here) { here = v; on.draw(); } }
 const deviceName = () => { const u = navigator.userAgent; return `${/edg/i.test(u) ? 'Edge' : /firefox/i.test(u) ? 'Firefox' : /chrome/i.test(u) ? 'Chrome' : 'Safari'} on ${/android/i.test(u) ? 'Android' : apple ? 'iPhone or iPad' : /windows/i.test(u) ? 'Windows' : /mac/i.test(u) ? 'Mac' : 'this device'}`; };
 async function pushOn(e) {
   const b = e.currentTarget, say = t => { b.disabled = t !== 0; b.lastElementChild.textContent = t || 'Switch on alerts here'; };
   if (!canPush) { toast(apple ? 'First add this panel to your Home Screen, then open it from there.' : 'This browser cannot show alerts. Try Chrome.', null, true); return; }
-  if ((await Notification.requestPermission()) !== 'granted') { toast('Alerts are blocked for this page. Allow notifications in the browser’s site settings, then try again.', null, true); return; }
-  say('Switching on…'); try {
+  if (asking) { toast('Your browser is asking you a question. Tap Allow there first.'); return; }
+  asking = true; say('Switching on…'); // before the browser's question, so tapping again cannot make a second address
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') { say(0); toast('Alerts are blocked for this page. Allow notifications in the browser’s site settings, then try again.', null, true); return; }
     const reg = await navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }), { key } = await api('push-key'); await new Promise(ok => { const w = reg.installing || reg.waiting; if (reg.active || !w) ok(); else w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); });
+    await (await reg.pushManager.getSubscription())?.unsubscribe(); // the server does not have this one, so it may be dead: take a fresh address
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }), got = await api('push-on', { sub: sub.toJSON(), name: deviceName() }); S.alerts = got.alerts; here = true; on.draw(); toast('Alerts are on for this device', { label: 'Send a test', run: test });
-  } catch (e) { say(0); toast(e.code ? e.message : 'The browser refused. Check that you are not in a private window.', null, true); }
+  } catch (e) { say(0); toast(typeof e.code === 'string' ? e.message : 'The browser refused. Check that you are not in a private window.', null, true); } finally { asking = false; }
 }
 async function pushOff() { const reg = await navigator.serviceWorker.getRegistration('/admin'), sub = await reg?.pushManager.getSubscription(); if (sub) { const got = await api('push-off', { endpoint: sub.endpoint }).catch(() => null); if (got) S.alerts = got.alerts; await sub.unsubscribe(); } here = false; on.draw(); toast('Alerts are off for this device'); }
-async function test() { try { const r = await api('push-test', {}); toast(r.devices || r.telegram ? `Sent to ${[r.devices && plural(r.devices, 'device'), r.telegram && 'Telegram'].filter(Boolean).join(' and ')}. It should arrive in a few seconds.` : 'Nothing is set up to receive alerts yet.', null, !(r.devices || r.telegram)); } catch (e) { toast(e.message, null, true); } }
+async function test() {
+  if (testing) return; testing = true;
+  try {
+    const was = here, r = await api('push-test', {}), ways = [r.devices && plural(r.devices, 'device'), r.telegram && 'Telegram', r.mail && 'email'].filter(Boolean), sent = ways.length > 2 ? `${ways[0]}, ${ways[1]} and ${ways[2]}` : ways.join(' and '); S.alerts = r.alerts; if (r.check) tg = r.check; if (r.mailCheck) post = r.mailCheck; await look();
+    const lost = was && !here, bad = [lost && 'This device no longer accepts alerts. Switch it on again.', (r.check || r.mailCheck) && `${[r.check && 'Telegram', r.mailCheck && 'Email'].filter(Boolean).join(' and ')} did not take it. The reason is on this page.`].filter(Boolean).join(' ');
+    toast([sent && `Sent to ${sent}. It should arrive in a few seconds.`, bad].filter(Boolean).join(' ') || 'Nothing is set up to receive alerts yet.', null, !sent || !!bad); on.draw();
+  } catch (e) { toast(e.message, null, true); } finally { testing = false; }
+}
+const WHY = {
+  token: () => 'Telegram does not know this bot token. In Telegram open @BotFather, send /mybots, pick your bot and tap API Token. Copy the whole line into TELEGRAM_BOT_TOKEN in Vercel, then redeploy.',
+  chat: c => `The token works${c.bot ? ` (@${c.bot})` : ''}, but the bot cannot find your chat. Open the bot in Telegram and press Start, then check again. If it still fails, TELEGRAM_CHAT_ID must be your number, not your @name.`,
+  blocked: c => `The bot${c.bot ? ` @${c.bot}` : ''} is not allowed to write to you. Open it in Telegram and press Start.`,
+  down: () => 'Telegram did not answer. Try again in a minute.',
+};
+async function checkTelegram() { if (tg?.wait) return; tg = { wait: true }; try { tg = (await api('telegram-check', {})).check; } catch (e) { tg = { ok: false, text: e.message }; } on.draw(); }
+function telegramBox() {
+  if (!S.alerts.telegramSet) return h('p', { class: 'soft' }, 'Optional. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel to get every enquiry there as well.');
+  if (!tg) setTimeout(checkTelegram); if (!tg || tg.wait) return h('p', { class: 'soft' }, 'Asking Telegram…');
+  if (tg.ok) return h('p', { class: 'ok' }, icon('check'), `Connected.${tg.bot ? ` @${tg.bot} writes to ${tg.to || 'you'}.` : ''}`);
+  return [h('p', { class: 'warn' }, tg.text || (WHY[tg.why] || WHY.down)(tg)), btn('Check again', () => { checkTelegram(); on.draw(); })];
+}
+const MAIL_WHY = {
+  key: 'Resend does not know this key. Open resend.com, go to API Keys and make a new one with sending access. Copy it into RESEND_API_KEY in Vercel, then redeploy.',
+  to: 'The key is there, but ALERT_EMAIL is missing or is not an email address. Add it in Vercel, then redeploy.',
+  own: 'Without your own domain, Resend only writes to the address you signed up with. Put that same address in ALERT_EMAIL in Vercel, then redeploy.',
+  domain: 'Resend has not checked your domain yet. Open resend.com, go to Domains and finish the steps there. RESEND_FROM must be an address on that domain.',
+  quota: 'Today’s free emails are used up. Resend starts counting again at 5:30 in the morning, India time.',
+  down: 'Resend did not take it. Try again in a minute.',
+};
+async function checkMail() { if (post?.wait) return; post = { wait: true }; try { post = (await api('mail-check', {})).check; } catch (e) { post = { ok: false, text: e.message }; } on.draw(); }
+function mailBox() {
+  if (!S.alerts.mailSet) return h('p', { class: 'soft' }, 'Optional. Make a free account at resend.com, then add RESEND_API_KEY and ALERT_EMAIL in Vercel to get every enquiry in your inbox.');
+  if (!post) setTimeout(checkMail); if (!post || post.wait) return h('p', { class: 'soft' }, 'Asking Resend…');
+  if (!post.ok) return [h('p', { class: 'warn' }, post.text || MAIL_WHY[post.why] || MAIL_WHY.down), btn('Check again', () => { checkMail(); on.draw(); })];
+  return [h('p', { class: 'ok' }, icon('check'), h('span', null, 'Set up for ', h('b', null, post.to), '. Send a test below to be sure.')),
+    h('p', { class: 'soft' }, post.clients ? `Clients who leave an email also get “your message reached me” from ${post.from}, in their language.` : 'Clients do not get an email yet. For that you need your own domain in Resend, then an address on it as RESEND_FROM in Vercel.')];
+}
 function alerts() {
   look(); const a = S.alerts;
   return [top('Alerts', 'New enquiries, quotes opened and accepted, websites down'),
     section('This device', here ? [h('p', { class: 'ok' }, icon('check'), 'Alerts are on here.'), btn('Switch off here', pushOff)] : [h('p', null, 'You get a message on the screen for every new enquiry, even when this panel is closed.'), apple && !installed && h('p', { class: 'warn' }, 'On iPhone: tap Share, then “Add to Home Screen”. Open the panel from that icon and come back here.'), btn('Switch on alerts here', pushOn, { kind: 'hot', icon: 'bell' })], a.devices > 0 && h('p', { class: 'soft' }, `${plural(a.devices, 'device')} in total get alerts.`)),
-    section('Telegram', a.telegram ? h('p', { class: 'ok' }, icon('check'), 'Telegram is connected.') : h('p', { class: 'soft' }, 'Optional. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel to get every enquiry there as well.')),
-    section('Try it', btn('Send a test alert', test, { icon: 'play' }), h('p', { class: 'soft' }, 'If no alert can reach you, the website also sends the enquiry by email.'))];
+    section('Telegram', telegramBox()),
+    section('Email', mailBox()),
+    section('Try it', btn('Send a test alert', test, { icon: 'play' }), h('p', { class: 'soft' }, 'Every enquiry is also saved in this panel, even when no alert reaches you.'))];
 }
 
 /* ---------- safety ---------- */
@@ -92,4 +135,4 @@ function bin() {
 }
 const log = () => [top('Activity', 'The last 150 things'), S.log.length ? h('ol', { class: 'log long' }, S.log.map(x => h('li', null, h('span', null, x.text), h('time', null, when(x.at))))) : empty('Nothing yet', 'Logins, changes and client actions show here.')];
 const VIEW = { business, messages, alerts, safety, backup, bin, log };
-export default { name: 'Settings', list, detail: id => (VIEW[id] ? VIEW[id]() : null), enter: () => { sessions = null; }, next: () => PARTS.map(p => p[0]), sub: () => 'Your business, alerts and safety' };
+export default { name: 'Settings', list, detail: id => (VIEW[id] ? VIEW[id]() : null), enter: () => { sessions = null; tg = null; post = null; }, next: () => PARTS.map(p => p[0]), sub: () => 'Your business, alerts and safety' };

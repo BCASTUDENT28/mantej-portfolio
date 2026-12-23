@@ -1,8 +1,10 @@
 /* MantejTech: from orbit to your street and back up */
+/* stands in at the same width until the real heading font arrives */
+@font-face{font-family:"Big Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");font-weight:700 900;size-adjust:80%}
 :root{
   --space:#04060b; --night:#0a0f1a; --text:#f4f6fa; --mute:#aeb8c9; --lamp:#ffc061; --ink:#0c1119;
   --sky:#a9d0ea; --line:#2a3446;
-  --big:"Big Shoulders","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,sans-serif;
+  --big:"Big Shoulders","Big Stand-in","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,sans-serif;
   --pad:max(4.2vw,20px); --out:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -91,11 +93,13 @@ option{background:var(--night);color:#fff}
 .hello::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#04060bf2 0,#04060bd9 36%,#04060b00 66%);opacity:0;transition:opacity 1s .4s}
 .met .hello::before{opacity:1}
 .greet{overflow:hidden}
-.first:not(.js) :is(.top,.title,main){animation:held 3s step-end both} /* nothing flashes before the welcome; shows by itself if the script fails */
+.first:not(.greet):not(.lit) :is(.top,.title,main){animation:held 5s step-end both} /* nothing flashes before the welcome; shows by itself if the script fails */
 @keyframes held{from{visibility:hidden}to{visibility:visible}}
 .greet .top,.greet main,.greet .title{visibility:hidden}
 .brandback{display:none}
-.greet .brandback{display:block;position:fixed;z-index:1;inset:0;text-align:center;pointer-events:none;font:900 min(20.6vw,58vh)/.8 var(--big);letter-spacing:-.012em;padding-top:max(12vh,70px);white-space:nowrap;transition:opacity .7s,transform 1.2s var(--out);animation:rise 1.6s var(--out) both}
+:is(.greet,.first:not(.lit)) .brandback{display:block;position:fixed;z-index:1;inset:0;text-align:center;pointer-events:none;font:900 min(20.6vw,58vh)/.8 var(--big);letter-spacing:-.012em;padding-top:max(12vh,70px);white-space:nowrap;transition:opacity .7s,transform 1.2s var(--out);animation:rise 1.6s var(--out) both}
+.first:not(.js) .brandback{animation:rise 1.6s var(--out) both,gone 5s step-end both}
+@keyframes gone{to{visibility:hidden}}
 .met .brandback{opacity:0;transform:translateY(-12vh)}
 .hello-mark{position:absolute;left:var(--pad);top:26px;font:800 27px/1 var(--big);opacity:0;transition:opacity .8s .5s}
 .met .hello-mark{opacity:1}
@@ -486,7 +490,7 @@ option{background:var(--night);color:#fff}
   .fly .line{top:24%;max-width:7.4em;font-size:clamp(42px,12vw,88px)}
   .found{padding:110px var(--pad) 108px;background:linear-gradient(#04060b00,#04060be6 38%)}
   .alt{display:none}
-  .greet .brandback{padding-top:21vh}
+  :is(.greet,.first:not(.lit)) .brandback{padding-top:21vh}
   .hello{overflow-y:auto}
   .hello-in{position:relative;left:auto;top:auto;width:auto;min-height:100%;padding:27vh var(--pad) 22px;transform:translateY(40px)!important}
   .hello::before{background:linear-gradient(#04060b00 16vh,#04060beb 40vh)}

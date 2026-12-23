@@ -43,9 +43,26 @@ export async function pushAll(message) {
   return sent.filter(Boolean).length;
 }
 
-// Telegram, when it is set up in Vercel
+// Telegram, when it is set up in Vercel. The two values are found however they were pasted:
+// with spaces, with "bot" in front, inside the whole BotFather message, or in each other's place.
+export function telegramKeys({ TELEGRAM_BOT_TOKEN: a = '', TELEGRAM_CHAT_ID: b = '' } = process.env) {
+  const token = /\d{6,12}:[\w-]{30,}/, bot = (a.match(token) || b.match(token) || [''])[0];
+  const chat = [b, a].map(v => v.replace(token, '').match(/-?\d{5,}|@\w{5,}/)?.[0]).find(Boolean) || '';
+  return { bot, chat, any: !!(a.trim() || b.trim()) };
+}
+// asks Telegram who the bot is and whether it can reach the chat. Sends no message.
+export async function telegramCheck() {
+  const { bot, chat, any } = telegramKeys(); if (!any) return { ok: false, why: 'none' }; if (!bot) return { ok: false, why: 'token' };
+  const ask = async what => { const r = await fetch(`https://api.telegram.org/bot${bot}/${what}`, { signal: AbortSignal.timeout(8000) }); return { status: r.status, got: (await r.json().catch(() => null))?.result }; };
+  try {
+    const me = await ask('getMe'); if ([401, 404].includes(me.status)) return { ok: false, why: 'token' }; if (!me.got) return { ok: false, why: 'down' };
+    const name = me.got.username || ''; if (!chat) return { ok: false, why: 'chat', bot: name };
+    const c = await ask('getChat?chat_id=' + encodeURIComponent(chat)); if (c.status >= 500 || c.status === 429) return { ok: false, why: 'down', bot: name };
+    return c.got ? { ok: true, bot: name, to: c.got.title || c.got.first_name || '' } : { ok: false, why: 'chat', bot: name };
+  } catch { return { ok: false, why: 'down' }; } // the reason is not logged: the address holds the token
+}
 export async function telegram(text, button) {
-  const { TELEGRAM_BOT_TOKEN: bot, TELEGRAM_CHAT_ID: chat } = process.env; if (!bot || !chat) return false;
+  const { bot, chat } = telegramKeys(); if (!bot || !chat) return false;
   try {
     const r = await fetch(`https://api.telegram.org/bot${bot}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),

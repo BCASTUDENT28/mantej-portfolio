@@ -1,7 +1,8 @@
 // The owner's panel. Everything here needs a login except "state" and "login".
 import crypto from 'node:crypto';
 import * as auth from './_lib/auth.js';
-import { endpointOk, idOf, pushAll, telegram, vapid } from './_lib/push.js';
+import { mailCheck, mailKeys, mailOwner } from './_lib/mail.js';
+import { endpointOk, idOf, pushAll, telegram, telegramCheck, telegramKeys, vapid } from './_lib/push.js';
 import { cleanBusiness, cleanSite, RECORDS } from './_lib/records.js';
 import { dayOf, getJson, hasStore, isLocal, items, note, one, pairs, pipe, setJson, tooOften } from './_lib/store.js';
 import { answer, readJson, sameSite, text } from './_lib/web.js';
@@ -9,7 +10,7 @@ import { look } from './_lib/watch.js';
 
 const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost' };
 const bump = () => ['INCR', 'mt:rev'];
-const alerts = async () => ({ devices: +(await one('HLEN', 'mt:push')) || 0, telegram: !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) });
+const alerts = async () => { const ids = items(await one('HGETALL', 'mt:push')).map(s => s.id), t = telegramKeys(), m = mailKeys(); return { devices: ids.length, ids, telegram: !!(t.bot && t.chat), telegramSet: t.any, mail: !!(m.key && m.to), mailSet: m.any }; };
 
 async function everything(session) {
   const got = await pipe([...SETS.map(s => ['HGETALL', `mt:${s}`]), ['HGETALL', 'mt:checks'], ['GET', 'mt:site'], ['GET', 'mt:business'], ['LRANGE', 'mt:log', 0, 149], ['GET', 'mt:rev'], ['GET', 'mt:auth']]);
@@ -79,9 +80,12 @@ const WORK = {
   async 'push-off'({ endpoint }) { await one('HDEL', 'mt:push', idOf(text(endpoint, 1000))); return answer({ ok: true, alerts: await alerts() }); },
   async 'push-test'() {
     if (await tooOften('test', 10, 600)) return answer({ error: 'slow-down' }, 429);
-    const [devices, tg] = await Promise.all([pushAll({ title: 'Test alert', body: 'This is how a new enquiry will reach you.', url: '/admin' }), telegram('Test alert from your MantejTech panel.')]);
-    return answer({ devices, telegram: tg });
+    const [devices, tg, m] = await Promise.all([pushAll({ title: 'Test alert', body: 'This is how a new enquiry will reach you.', url: '/admin' }), telegram('Test alert from your MantejTech panel.'), mailOwner('Test alert', 'This is how a new enquiry will reach you.')]);
+    const check = !tg && telegramKeys().any ? await telegramCheck() : null; // says what to fix, not only that it failed
+    return answer({ devices, telegram: tg, mail: m.ok, mailCheck: !m.ok && mailKeys().any ? (m.why === 'none' ? await mailCheck() : m) : null, check: check?.ok ? { ...check, ok: false, why: 'blocked' } : check, alerts: await alerts() });
   },
+  async 'telegram-check'() { if (await tooOften('telegram', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await telegramCheck() }); },
+  async 'mail-check'() { if (await tooOften('mail-check', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await mailCheck() }); },
   async password({ now, next }, request, session) {
     if (await auth.guessLimit(request)) return answer({ error: 'slow-down' }, 429);
     if (!(await auth.passwordOk(now, await getJson('mt:auth')))) return answer({ error: 'wrong' }, 403);
