@@ -9,6 +9,7 @@ import moneyView from './money.js';
 import visitors from './visitors.js';
 import website, { unsaved } from './website.js';
 import settings from './settings.js';
+import { canMail, mailSheet } from './mail.js';
 import { hideTip } from './charts.js';
 
 quotes.make = async a => 'quotes/' + (await newQuote(a)).id;
@@ -46,7 +47,7 @@ function frame() {
   titleBox = h('header', { class: 'head' }); listBox = h('div', { class: 'pane list' }); detailBox = h('div', { class: 'pane detail', hidden: true }); body = h('div', { class: 'panes' }, listBox, detailBox);
   root.replaceChildren(h('a', { class: 'skip', href: '#main', onclick: e => { e.preventDefault(); $('#main').focus(); } }, 'Skip to the page'), side, h('main', { id: 'main', tabindex: -1 }, S.local && h('p', { class: 'local' }, 'Practice copy on this computer, with made-up clients. Your real panel starts empty.'), titleBox, body), low);
 }
-const own = () => [{ label: 'Light', icon: 'today', run: () => theme('light') }, { label: 'Dark', icon: 'moon', run: () => theme('dark') }, { label: 'Same as my device', icon: 'settings', run: () => theme('auto') }, { label: 'Open my website', icon: 'out', href: '/' }, !touch && { label: 'Keyboard shortcuts', icon: 'list', run: help }, { label: 'Log out', icon: 'leave', run: async () => { await api('logout', {}).catch(() => {}); location.reload(); } }];
+const own = () => [canMail() && { label: 'Write an email', icon: 'mail', run: () => mailSheet() }, { label: 'Light', icon: 'today', run: () => theme('light') }, { label: 'Dark', icon: 'moon', run: () => theme('dark') }, { label: 'Same as my device', icon: 'settings', run: () => theme('auto') }, { label: 'Open my website', icon: 'out', href: '/' }, !touch && { label: 'Keyboard shortcuts', icon: 'list', run: help }, { label: 'Log out', icon: 'leave', run: async () => { await api('logout', {}).catch(() => {}); location.reload(); } }];
 
 /* ---------- drawing. Keeps your place, your cursor and half-typed words ---------- */
 let late = false;
@@ -83,7 +84,7 @@ async function route() {
 /* ---------- search and shortcuts ---------- */
 function palette() {
   if ($('.palette')) return; const box = h('input', { type: 'search', placeholder: 'A name, number, city, or what you want to do', 'aria-label': 'Search or do', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'found' }), out = h('div', { id: 'found', role: 'listbox' }); let at = 0, rows = [];
-  const acts = [['Add an enquiry', 'plus', () => leads.add()], ['Write a quote', 'plus', () => quotes.add()], ['Start a project', 'plus', () => projects.add()], ['Add a cost', 'plus', () => moneyView.add()], ['Make a tracked link or QR code', 'qr', () => { to('visitors'); visitors.add(); }], ['Change when people can book', 'meets', () => to('meets')], ['Change my prices', 'website', () => to('website')], ['Send a test alert', 'bell', () => to('settings/alerts')], ['Download a backup', 'get', () => to('settings/backup')], ['Open my website', 'out', () => open('/', '_blank', 'noopener')], ...Object.keys(VIEWS).map(k => [VIEWS[k].name, k, () => to(k)])];
+  const acts = [['Add an enquiry', 'plus', () => leads.add()], ['Write a quote', 'plus', () => quotes.add()], ...(canMail() ? [['Write an email', 'mail', () => mailSheet()]] : []), ['Start a project', 'plus', () => projects.add()], ['Add a cost', 'plus', () => moneyView.add()], ['Make a tracked link or QR code', 'qr', () => { to('visitors'); visitors.add(); }], ['Change when people can book', 'meets', () => to('meets')], ['Change my prices', 'website', () => to('website')], ['Send a test alert', 'bell', () => to('settings/alerts')], ['Download a backup', 'get', () => to('settings/backup')], ['Open my website', 'out', () => open('/', '_blank', 'noopener')], ...Object.keys(VIEWS).map(k => [VIEWS[k].name, k, () => to(k)])];
   const search = () => {
     const w = box.value.toLowerCase().split(/\s+/).filter(Boolean), ok = t => w.every(x => t.toLowerCase().includes(x)), num = box.value.replace(/\D/g, ''), hit = [];
     if (w.length) {

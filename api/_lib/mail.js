@@ -64,6 +64,14 @@ export async function mailThanks(to, lang) {
   return (await send({ from: `MantejTech <${from}>`, to: [to], subject: title, html: page(title, body, [[label, HOME]], l), text: `${body}\n\n${HOME}`, ...(reply ? { reply_to: reply } : {}) }, `thanks-${mark}-${new Date().toISOString().slice(0, 10)}`)).ok;
 }
 
+// A letter the owner wrote in the panel. It looks like any ordinary email, and a hidden copy goes to the owner's inbox.
+export async function mailClient({ to, subject, body, once }) {
+  const { key, to: me, from } = mailKeys(); if (!key || !from) return { ok: false, why: key ? 'domain' : 'key' };
+  const words = body.split(/(https?:\/\/[^\s<>"']*[^\s<>"'.,!?;:)\]।])/).map((t, i) => (i % 2 ? `<a href="${safe(t)}">${safe(t)}</a>` : safe(t).replace(/\n/g, '<br>'))).join('');
+  const mark = crypto.createHash('sha256').update([to, subject, body].join('\n')).digest('hex').slice(0, 24); // pressing Send again after a lost connection does not send it twice
+  return send({ from: `MantejTech <${from}>`, to: [to], subject, text: body, html: `<!doctype html><html><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#0c1119">${words}</body></html>`, ...(me && me.toLowerCase() !== to.toLowerCase() ? { bcc: [me] } : {}) }, `letter-${once}-${mark}`);
+}
+
 // Asks Resend about the key and the domain. Sends no email.
 export async function mailCheck() {
   const { key, to, from, any } = mailKeys(), clients = !!from; if (!any) return { ok: false, why: 'none' }; if (!key) return { ok: false, why: 'key' }; if (!to) return { ok: false, why: 'to' };

@@ -4,6 +4,7 @@ import { countryName, MONEY, PRICES, SIGN } from '../site/places.js';
 import { MONTHLY, PLANS } from '../site/words.js';
 import { paper, sums } from '../quote/paper.js';
 import { fillIn, LANGS, quoteUrl, replies } from './replies.js';
+import { canMail, mailSheet, signed } from './mail.js';
 
 const V = { stage: 'all' };
 const projectOf = q => live('projects').find(p => p.quoteId === q.id);
@@ -37,7 +38,7 @@ export function markSent(q, how) {
 function shareSheet(q) {
   const l = find('leads', q.leadId) || { id: '', name: q.name, business: q.business, phone: q.phone, email: q.email }, r = replies().find(r => r.name === (payDue(q) ? 'Payment reminder' : 'Send the quote')), url = quoteUrl(q);
   const text = fillIn((r[q.lang] || r.en).replaceAll('{link}', url).replaceAll('{price}', money(payDue(q), q.money)), l, q.lang).text, area = h('textarea', { rows: 7, 'aria-label': 'Message', lang: q.lang, value: text }), phone = q.phone || l.phone, mail = q.email || l.email;
-  const d = sheet(`Send ${q.no}`, h('div', { class: 'reply' }, !sums(q).total && h('p', { class: 'warn' }, 'The total is zero. Add a price first.'), area, h('div', { class: 'row' }, phone && btn('Open WhatsApp', () => { open(waLink(phone, area.value), '_blank', 'noopener'); markSent(q, 'WhatsApp'); d.close(); }, { kind: 'hot', icon: 'wa' }), mail && btn('Open email', () => { location.href = `mailto:${mail}?subject=${encodeURIComponent(`${q.title || 'Your quote'} (${q.no})`)}&body=${encodeURIComponent(area.value)}`; markSent(q, 'email'); d.close(); }, { icon: 'mail', kind: phone ? '' : 'hot' }), btn('Copy the link', () => { copy(url, 'Link copied'); markSent(q, 'link'); d.close(); }, { icon: 'link', kind: phone || mail ? '' : 'hot' }))));
+  const d = sheet(`Send ${q.no}`, h('div', { class: 'reply' }, !sums(q).total && h('p', { class: 'warn' }, 'The total is zero. Add a price first.'), area, h('div', { class: 'row' }, phone && btn('Open WhatsApp', () => { open(waLink(phone, area.value), '_blank', 'noopener'); markSent(q, 'WhatsApp'); d.close(); }, { kind: 'hot', icon: 'wa' }), mail && btn(canMail() ? 'Email' : 'Open email', () => { if (canMail()) { d.close(); mailSheet({ to: mail, subject: `${q.title || 'Your quote'} (${q.no})`, text: signed(area.value, q.lang), lang: q.lang, sent: () => markSent(q, 'email') }); return; } location.href = `mailto:${mail}?subject=${encodeURIComponent(`${q.title || 'Your quote'} (${q.no})`)}&body=${encodeURIComponent(area.value)}`; markSent(q, 'email'); d.close(); }, { icon: 'mail', kind: phone ? '' : 'hot' }), btn('Copy the link', () => { copy(url, 'Link copied'); markSent(q, 'link'); d.close(); }, { icon: 'link', kind: phone || mail ? '' : 'hot' }))));
 }
 export function paySheet(q) {
   const t = sums(q), at = h('input', { type: 'date', value: dayOf(), max: dayOf() }), amount = h('input', { type: 'number', inputmode: 'decimal', step: 'any', min: 0, value: t.next || t.left || '' }), how = pick(['UPI', 'Bank transfer', 'Cash', 'Card', 'PayPal', 'Wise', 'Other'].map(x => [x, x]), q.money === 'INR' ? 'UPI' : 'Bank transfer'), noted = h('input', { type: 'text', placeholder: 'Reference number' }), err = h('p', { class: 'err', role: 'alert', hidden: true });

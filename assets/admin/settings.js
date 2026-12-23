@@ -1,6 +1,7 @@
 // Settings: business details, ready messages, alerts, login safety, backup and the bin
 import { add, ago, api, ask, btn, change, chips, CURRENCIES, dayOf, empty, field, h, heard, icon, iconBtn, live, load, nameOf, on, pick, plural, S, saveFile, section, sheet, toast, when } from './core.js';
 import { LANGS, READY, replies } from './replies.js';
+import { canMail, MAIL_WHY, mailSheet } from './mail.js';
 import { qrSvg } from './qr.js';
 
 const PARTS = [['business', 'Business and payments', 'Shown on your quotes', 'money'], ['messages', 'Ready messages', 'WhatsApp and email texts', 'note'], ['alerts', 'Alerts', 'Know the moment someone writes', 'bell'], ['safety', 'Login and safety', 'Password, phone code, devices', 'lock'], ['backup', 'Backup', 'Keep your own copy', 'get'], ['bin', 'Bin', 'Bring things back', 'bin'], ['log', 'Activity', 'Everything that happened', 'clock']];
@@ -72,21 +73,14 @@ function telegramBox() {
   if (tg.ok) return h('p', { class: 'ok' }, icon('check'), `Connected.${tg.bot ? ` @${tg.bot} writes to ${tg.to || 'you'}.` : ''}`);
   return [h('p', { class: 'warn' }, tg.text || (WHY[tg.why] || WHY.down)(tg)), btn('Check again', () => { checkTelegram(); on.draw(); })];
 }
-const MAIL_WHY = {
-  key: 'Resend does not know this key. Open resend.com, go to API Keys and make a new one with sending access. Copy it into RESEND_API_KEY in Vercel, then redeploy.',
-  to: 'The key is there, but ALERT_EMAIL is missing or is not an email address. Add it in Vercel, then redeploy.',
-  own: 'Without your own domain, Resend only writes to the address you signed up with. Put that same address in ALERT_EMAIL in Vercel, then redeploy.',
-  domain: 'Resend has not checked your domain yet. Open resend.com, go to Domains and finish the steps there. RESEND_FROM must be an address on that domain.',
-  quota: 'Today’s free emails are used up. Resend starts counting again at 5:30 in the morning, India time.',
-  down: 'Resend did not take it. Try again in a minute.',
-};
 async function checkMail() { if (post?.wait) return; post = { wait: true }; try { post = (await api('mail-check', {})).check; } catch (e) { post = { ok: false, text: e.message }; } on.draw(); }
 function mailBox() {
   if (!S.alerts.mailSet) return h('p', { class: 'soft' }, 'Optional. Make a free account at resend.com, then add RESEND_API_KEY and ALERT_EMAIL in Vercel to get every enquiry in your inbox.');
   if (!post) setTimeout(checkMail); if (!post || post.wait) return h('p', { class: 'soft' }, 'Asking Resend…');
   if (!post.ok) return [h('p', { class: 'warn' }, post.text || MAIL_WHY[post.why] || MAIL_WHY.down), btn('Check again', () => { checkMail(); on.draw(); })];
   return [h('p', { class: 'ok' }, icon('check'), h('span', null, 'Set up for ', h('b', null, post.to), '. Send a test below to be sure.')),
-    h('p', { class: 'soft' }, post.clients ? `Clients who leave an email also get “your message reached me” from ${post.from}, in their language.` : 'Clients do not get an email yet. For that you need your own domain in Resend, then an address on it as RESEND_FROM in Vercel.')];
+    h('p', { class: 'soft' }, post.clients ? `Clients who leave an email also get “your message reached me” from ${post.from}, in their language.` : 'Clients do not get an email yet. For that you need your own domain in Resend, then an address on it as RESEND_FROM in Vercel.'),
+    canMail() && btn('Write an email', () => mailSheet(), { icon: 'mail' })];
 }
 function alerts() {
   look(); const a = S.alerts;

@@ -1,16 +1,16 @@
 // The owner's panel. Everything here needs a login except "state" and "login".
 import crypto from 'node:crypto';
 import * as auth from './_lib/auth.js';
-import { mailCheck, mailKeys, mailOwner } from './_lib/mail.js';
+import { mailCheck, mailClient, mailKeys, mailOwner } from './_lib/mail.js';
 import { endpointOk, idOf, pushAll, telegram, telegramCheck, telegramKeys, vapid } from './_lib/push.js';
 import { cleanBusiness, cleanSite, RECORDS } from './_lib/records.js';
 import { dayOf, getJson, hasStore, isLocal, items, note, one, pairs, pipe, setJson, tooOften } from './_lib/store.js';
-import { answer, readJson, sameSite, text } from './_lib/web.js';
+import { answer, block, readJson, sameSite, text } from './_lib/web.js';
 import { look } from './_lib/watch.js';
 
 const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost', meets: 'meeting' };
 const bump = () => ['INCR', 'mt:rev'];
-const alerts = async () => { const ids = items(await one('HGETALL', 'mt:push')).map(s => s.id), t = telegramKeys(), m = mailKeys(); return { devices: ids.length, ids, telegram: !!(t.bot && t.chat), telegramSet: t.any, mail: !!(m.key && m.to), mailSet: m.any }; };
+const alerts = async () => { const ids = items(await one('HGETALL', 'mt:push')).map(s => s.id), t = telegramKeys(), m = mailKeys(); return { devices: ids.length, ids, telegram: !!(t.bot && t.chat), telegramSet: t.any, mail: !!(m.key && m.to), mailSet: m.any, from: m.key ? m.from : '' }; };
 
 async function everything(session) {
   const got = await pipe([...SETS.map(s => ['HGETALL', `mt:${s}`]), ['HGETALL', 'mt:checks'], ['GET', 'mt:site'], ['GET', 'mt:business'], ['LRANGE', 'mt:log', 0, 149], ['GET', 'mt:rev'], ['GET', 'mt:auth']]);
@@ -86,6 +86,13 @@ const WORK = {
   },
   async 'telegram-check'() { if (await tooOften('telegram', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await telegramCheck() }); },
   async 'mail-check'() { if (await tooOften('mail-check', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await mailCheck() }); },
+  // an email the owner wrote in the panel, to one person
+  async mail({ to, subject, text: words, once }) {
+    const mail = { to: RECORDS.leads({ email: to }).email, subject: text(subject, 150), body: block(words, 6000), once: text(once, 40) }; if (!mail.to || /[,;<>"]/.test(mail.to) || !mail.subject || !mail.body) return answer({ error: 'mail-form' }, 400);
+    if (await tooOften(`letters:${dayOf()}`, 25, 90000)) return answer({ error: 'mail-many' }, 429); // each one also sends a copy, and the free plan has 100 a day
+    const got = await mailClient(mail); if (!got.ok) return answer({ error: 'mail', why: got.why }, 502);
+    await pipe(note(`Email to ${mail.to}: ${mail.subject}`)); return answer({ ok: true });
+  },
   async password({ now, next }, request, session) {
     if (await auth.guessLimit(request)) return answer({ error: 'slow-down' }, 429);
     if (!(await auth.passwordOk(now, await getJson('mt:auth')))) return answer({ error: 'wrong' }, 403);

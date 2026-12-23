@@ -2,6 +2,7 @@
 import { h, btn, find, history, live, money, sheet, S, chips, change, toast, addDays, waLink, copy, nameOf, moneyOf, to } from './core.js';
 import { pricesFor } from '../site/places.js';
 import { sums } from '../quote/paper.js';
+import { canMail, mailSheet, noted, signed, subjectFor } from './mail.js';
 
 export const LANGS = { en: 'English', hi: 'Hindi', pa: 'Punjabi' };
 export const READY = [
@@ -36,7 +37,7 @@ export function replySheet(lead, first) {
   const draw = () => {
     const got = fillIn(pick[lang] || pick.en || '', lead, lang), area = h('textarea', { rows: 8, 'aria-label': 'Message', lang, value: got.text }), warn = got.missing.map(m => WANT[m]).filter(Boolean);
     box.replaceChildren(h('div', { class: 'reply-pick' }, chips(replies().map(r => [r.name, r.name]), pick.name, v => { pick = replies().find(r => r.name === v); draw(); }, 'Message')), chips(Object.entries(LANGS), lang, v => { lang = v; draw(); }, 'Language'), area, warn.map(t => h('p', { class: 'warn' }, t, ' ', t.includes('quote') && btn('Make a quote', () => { d.close(); to('quotes/new/' + lead.id); }))),
-      h('div', { class: 'row' }, lead.phone && btn('Open WhatsApp', () => { open(waLink(lead.phone, area.value), '_blank', 'noopener'); told(lead, `WhatsApp: ${pick.name}`); d.close(); }, { kind: 'hot', icon: 'wa' }), lead.email && btn('Open email', () => { location.href = `mailto:${lead.email}?subject=${encodeURIComponent('MantejTech')}&body=${encodeURIComponent(area.value)}`; told(lead, `Email: ${pick.name}`); d.close(); }, { kind: lead.phone ? '' : 'hot', icon: 'mail' }), btn('Copy', () => copy(area.value), { icon: 'copy' })));
+      h('div', { class: 'row' }, lead.phone && btn('Open WhatsApp', () => { open(waLink(lead.phone, area.value), '_blank', 'noopener'); told(lead, `WhatsApp: ${pick.name}`); d.close(); }, { kind: 'hot', icon: 'wa' }), lead.email && btn(canMail() ? 'Email' : 'Open email', () => { if (canMail()) { d.close(); mailSheet({ to: lead.email, subject: subjectFor(pick.name, lang), text: signed(area.value, lang), lang, sent: mail => told(lead, noted(mail)) }); return; } location.href = `mailto:${lead.email}?subject=${encodeURIComponent('MantejTech')}&body=${encodeURIComponent(area.value)}`; told(lead, `Email: ${pick.name}`); d.close(); }, { kind: lead.phone ? '' : 'hot', icon: 'mail' }), btn('Copy', () => copy(area.value), { icon: 'copy' })));
   };
   draw();
 }
