@@ -12,8 +12,8 @@ export async function keep(raw, d, did) {
   let lead;
   if (old) {
     const gaps = Object.fromEntries(Object.entries(fresh).filter(([k, v]) => v && ['name', 'business', 'city', 'country', 'need', 'plan', 'phone', 'email', 'when', 'zone', 'note'].includes(k) && (old[k] === '' || old[k] == null)));
-    lead = { ...old, ...gaps, kind: d.kind === 'hello' ? old.kind : d.kind, seen: false, rev: old.rev + 1, edited: now, history: [...old.history, line].slice(-300) };
-    if (d.kind === 'order' && fresh.need) Object.assign(lead, { need: fresh.need, plan: fresh.plan });
+    lead = { ...old, ...gaps, kind: d.kind === 'hello' || (d.kind === 'price' && old.kind !== 'hello') ? old.kind : d.kind, seen: false, rev: old.rev + 1, edited: now, history: [...old.history, line].slice(-300) };
+    if (['order', 'price'].includes(d.kind) && fresh.need) Object.assign(lead, { need: fresh.need, plan: fresh.plan });
     if (d.kind === 'meet') lead.when = fresh.when;
   } else lead = { ...fresh, id: crypto.randomBytes(9).toString('base64url'), rev: 1, at: now, edited: now };
   await pipe([['HSET', 'mt:leads', lead.id, JSON.stringify(lead)], ...note(`${old ? 'Wrote again' : 'New enquiry'}: ${lead.business || lead.name || lead.phone || lead.email}`), ['INCR', 'mt:rev']]);

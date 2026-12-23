@@ -1,6 +1,7 @@
 // what-you-pay-for.html: the layers, one tap in slow motion, languages, tools and the bill
 import { dress, hit, settled, word } from './live.js';
 import { COUNTRIES, countryName, locate, pricesFor } from './places.js';
+import { packOf, packSay } from './packs.js';
 import { LANGS, MONTHLY, PAGE, PLANS } from './words.js';
 import { BILL, CODE, PAY, PAYPAGE, TAPS } from './pay-words.js';
 import { TOOLS } from './tools.js';
@@ -91,12 +92,15 @@ jobs.forEach(b => b.addEventListener('click', () => lightUp(b.dataset.job)));
 const about = t => { tellName.textContent = t[1]; tellWhat.textContent = t[2]; tell.replaceChild(logo(t[0]), tell.firstElementChild); };
 
 /* ---------- the bill ---------- */
-const bill = $('#bill'), list = $('#billList'), plansBox = $('#plans'); let plan = 1;
+const bill = $('#bill'), list = $('#billList'), plansBox = $('#plans'), asked = Number(new URLSearchParams(location.search).get('plan') ?? 1); let plan = BILL[asked] ? asked : 1;
 function print(i, still) {
   plan = i; const keys = BILL[i].split(' ');
   pressed($$('button', plansBox), $(`[data-plan="${i}"]`, plansBox));
   put($('#billName'), PLANS[lang][i][0]); put($('#billCount'), say('count', { n: keys.length })); put($('#billPrice'), price(i));
   list.replaceChildren(...keys.map((k, n) => { const li = put(el('li'), say(k)); li.style.setProperty('--d', n * 55 + 'ms'); return li; }));
+  const p = packOf(i, lang, prices);
+  $('#others').replaceChildren(...p.theirs.map(([k, v]) => put(el('li'), k)).map((li, n) => { li.append(el('b', { textContent: p.theirs[n][1] })); return li; }));
+  put($('#startSay'), packSay(lang, 'start')); put($('#startSum'), p.start); put($('#laterSum'), p.later ? `${packSay(lang, 'later')}: ${p.later}` : ''); put($('#othersNote'), packSay(lang, 'note'));
   const need = i < 5 ? `web:${i}` : i < 8 ? `ads:${i - 5}` : `auto:${i - 8}`; $$('[data-order]').forEach(a => { a.href = `./?need=${need}#order`; });
   if (!still && !reduce) { const p = $('.paper'); p.classList.remove('run'); void p.offsetWidth; p.classList.add('run'); }
 }

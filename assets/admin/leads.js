@@ -9,7 +9,7 @@ import { sums } from '../quote/paper.js';
 const V = { stage: 'open', q: '', mode: 'list', sort: 'new', ...store.get('leads'), q: '' };
 const keep = () => store.set('leads', { ...V, q: '' });
 const isOpen = l => l.stage !== 'won' && l.stage !== 'lost';
-const KIND = { order: 'Order form', call: 'Asked for a call', hello: 'Welcome screen', meet: 'Booked a meeting', manual: 'Added by you' };
+const KIND = { order: 'Order form', call: 'Asked for a call', hello: 'Welcome screen', meet: 'Booked a meeting', price: 'Asked for a price', manual: 'Added by you' };
 export const guess = l => l.value || (l.plan != null ? +pricesFor(l.country || 'IN').show(l.plan).replace(/[^\d.]/g, '') : 0);
 const hay = l => [l.name, l.business, l.city, landName(l.country), l.need, l.phone, l.email, l.tags?.join(' '), l.note, l.notes?.map(n => n.text).join(' ')].join(' ').toLowerCase();
 export const waiting = () => live('leads').filter(l => !l.seen).length;

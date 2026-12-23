@@ -4,6 +4,7 @@ import { dress, hit, mail, owner, phone, settled, source, word } from './live.js
 import { createMeet } from './meet.js';
 import { createBorders, createWorld, loadShapes, outline } from './maps.js';
 import { clockOf, COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
+import { packOf, packSay } from './packs.js';
 import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY, TRADES } from './words.js';
 
 // Prices live in places.js, plan names and translations in words.js.
@@ -26,6 +27,7 @@ root.classList.add('js');
 let meeting = null, lang = LANGS[store.get('lang')] ? store.get('lang') : 'en';
 const fill = (s, v = {}) => s.replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
 const say = (k, v) => fill(SAY[lang][k] ?? SAY.en[k], v);
+const say2 = k => SAY[lang][k] ?? SAY.en[k]; // lists
 const put = (n, text) => { n.textContent = text; n.lang = lang; return n; };
 const plan = i => PLANS[lang][i], needIndex = v => (v ? GROUPS[v.split(':')[0]][+v.split(':')[1]] : null);
 const FONTS = { hi: 'Baloo+2:wght@700;800&family=Mukta:wght@400;600', pa: 'Baloo+Paaji+2:wght@700;800&family=Mukta+Mahee:wght@400;600' };
@@ -62,13 +64,14 @@ function words() {
   $$('[data-price]').forEach(n => put(n, say(MONTHLY.has(+n.dataset.price) ? 'month' : 'from', { p: prices.show(+n.dataset.price) })));
   put($('#heroRate'), say('from', { p: prices.show(0) }));
   $$('.dial').forEach(n => { n.textContent = '+' + place.dial; });
-  $$('.contact').forEach(c => hint(c));
+  $$('.contact').forEach(c => hint(c)); requestAnimationFrame(fitHero);
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
   put($('#helloHi'), greeting(place)); $('#helloHi').lang = 'en';
   put($('#helloSpot'), say('spot', { c: [place.city, inLand()].filter(Boolean).join(', '), m: moneyName() }));
   put($('#loadSay'), say('finding')); put($('b', helloPin), place.city ? say('here') : countryName(place.code, lang));
   put($('b', here), place.city ? say('here') : countryName(place.code, lang));
   put($('#films'), say(filmsOff ? 'play' : 'pause'));
+  $('#sName').placeholder = say('bizHold'); hook(0, true);
   drawRates(tab, tier, true); showNeed(); label(); tryOut(); clocks(); meeting?.draw();
 }
 function setLang(l) {
@@ -130,11 +133,13 @@ function flight(p) {
   for (const k in a) if (k !== 'at') o[k] = k === 'd' ? 1 + Math.exp(Math.log(a.d - 1) * (1 - t) + Math.log(b.d - 1) * t) : a[k] + (b[k] - a[k]) * t;
   o.sunLon = o.lon + o.sun; delete o.sun; return o;
 }
+const land = $('#land');
 // sit the horizon behind the headline on any screen shape
 function fitHero() {
   const t = $('.t-big'), H = $('#earth').clientHeight, W = innerWidth, s = small.matches, d = 2.08 + (s ? .25 : 0);
   const y = t.offsetTop + t.offsetHeight * (s ? .93 : .73), ty = Math.tan(17 * Math.PI / 180) * (W >= H ? 1 : Math.min(1.75, H / W * .8));
   heroPitch = (Math.asin(1 / d) - Math.atan((1 - 2 * y / H) * ty)) * 180 / Math.PI; plotFlight();
+  const last = $('span:last-of-type', t) || t; land.style.setProperty('--at', Math.min(t.offsetTop + last.offsetTop + last.offsetHeight * .5, $('#intro').offsetTop - land.offsetHeight / 2 - 8).toFixed(0) + 'px'); // on phones the kilometres sit beside the last word
 }
 fitHero(); addEventListener('resize', fitHero); document.fonts?.ready.then(fitHero); addEventListener('load', fitHero);
 // the real sun, right now
@@ -150,6 +155,24 @@ const altB = $('#alt'), altHint = $('#altHint'), look = { x: 0, y: 0 }; let last
 if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { look.x = e.clientX / innerWidth * 2 - 1; look.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 const drop = $('#drop'), here = $('#here'), helloPin = $('#helloPin'), shops = $('#shops'), shopsFilm = $('#shopsFilm'), shopWord = $('#shopWord');
 const WORDS = ['fruit', 'haircuts', 'flowers', 'clothes', 'in bulk'];
+// The opening: fall towards the Earth, then keep coming down slowly for as long as nobody scrolls
+let fell = 0, from = 6.5; // Earth widths above the ground at the start
+function fall(now, aim, p) {
+  if (reduce) return; if (scene === 'hello') from = 0; if (!fell && root.classList.contains('lit')) fell = now; // after the welcome screen the camera is already close
+  const base = aim.d, t = fell ? clamp((now - fell) / 3600) : 0, k = 1 - (1 - t) ** 3, still = 1 - smooth(0, .2, p);
+  if (from && t < 1) aim.d = 1 + Math.exp(Math.log(from) * (1 - k) + Math.log(base - 1) * k);
+  if (fell) aim.d -= .4 * (1 - Math.exp(-Math.max(0, now - fell - (from ? 2400 : 1500)) / 26000)); aim.d = base + (aim.d - base) * still;
+  aim.pitch += (Math.asin(1 / aim.d) - Math.asin(1 / base)) * 180 / Math.PI * still; // the horizon stays behind the headline
+}
+// one tap flies all the way down; any touch, wheel or key gives the page back
+let landing = 0;
+land.addEventListener('click', () => {
+  const a = scrollY, b = secs.fly.offsetTop + (secs.fly.offsetHeight - innerHeight) * .93; if (reduce) return scrollTo({ top: b, behavior: 'instant' });
+  const go = landing = performance.now(), T = 9500 * Math.max(.35, (b - a) / b), stop = () => { landing = 0; }; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, stop, { once: true, passive: true }));
+  const step = now => { if (landing !== go) return; const t = clamp((now - go) / T); scrollTo({ top: a + (b - a) * (t < .12 ? t * t / .24 / .88 : t > .88 ? 1 - (1 - t) ** 2 / .24 / .88 : (t - .06) / .88), behavior: 'instant' }); if (t < 1) requestAnimationFrame(step); else landing = 0; };
+  requestAnimationFrame(step);
+});
+
 let scene = '', ordering = false, greet = 0, gentle = 0, wordAt = 0;
 
 function show(node, v) { node.style.opacity = v.toFixed(3); node.style.visibility = v > .02 ? 'visible' : 'hidden'; }
@@ -202,7 +225,7 @@ function tick(now) {
     const out = 1 - smooth(.015, .12, p);
     title.style.opacity = out; title.style.transform = `translateY(${(-p * 90).toFixed(2)}vh)`;
     title.style.visibility = out > .01 ? '' : 'hidden';
-    if (p > .004) show(intro, 1 - smooth(.01, .08, p)); else intro.removeAttribute('style');
+    if (p > .004 && !(p < .1 && intro.contains(document.activeElement))) show(intro, 1 - smooth(.01, .08, p)); else intro.removeAttribute('style'); // stays while someone is typing in it
     show(lineA, smooth(.24, .32, p) * (1 - smooth(.52, .58, p)));
     show(found, smooth(.82, .88, p)); placePins(smooth(.79, .89, p));
   } else { title.style.visibility = 'hidden'; }
@@ -210,10 +233,11 @@ function tick(now) {
   let aim = null;
   if (best === 'fly') {
     aim = flight(reduce ? (p < .16 ? 0 : p < .66 ? .47 : 1) : p); aim.x = s ? 0 : .34 * smooth(.3, .4, p) * (1 - smooth(.52, .62, p)); aim.y = s ? .16 * smooth(.62, .85, p) : 0;
-    if (s) aim.d += .25 * (1 - smooth(0, .3, p));
+    if (s) aim.d += .25 * (1 - smooth(0, .3, p)); fall(now, aim, p);
     if (!reduce) { const w = 1 - smooth(0, .4, p); aim.lon += (Math.sin(now / 9000) * 1.6 - look.x * 3) * w; aim.lat += look.y * 1.6 * w; }
-    const km = Math.round((earth.cur.d - 1) * 637.1) * 10; if (km !== lastKm) { lastKm = km; altB.textContent = km.toLocaleString('en-US'); }
-    altHint.style.opacity = 1 - smooth(.55, .7, p);
+    const km = Math.round((earth.cur.d - 1) * 637.1) * 10; if (scene && km !== lastKm) { lastKm = km; altB.textContent = km.toLocaleString('en-US'); }
+    altHint.style.opacity = 1 - smooth(.55, .7, p); land.disabled = p > .6;
+    if (s) { land.classList.toggle('low', p > .1); land.style.opacity = p > .1 ? smooth(.1, .15, p) * (1 - smooth(.7, .78, p)) : 1 - smooth(.03, .09, p); } else land.style.opacity = '';
     aim.alpha = 1; earth.pace(now < gentle ? 1.7 : 5);
   } else if (best === 'rates') {
     const k = tierMax ? tier / tierMax : 0;
@@ -284,8 +308,8 @@ if (!reduce) {
 const trySec = $('#try'), tName = $('#tName'), tBuy = $('#tBuy'), ding = $('#ding');
 function tryOut() {
   const t = TRADES[lang][trySec.dataset.trade], city = place.city || inLand(), name = tName.value.trim();
-  $$('[data-biz]', trySec).forEach(n => { put(n, name || say('yours')); if (name) n.lang = ''; });
-  put($('#tLine'), t[1]); put(tBuy, t[2]); put($('#tCity'), say('at', { c: city }));
+  $$('[data-biz]').forEach(n => { put(n, name || say('yours')); if (name) n.lang = ''; });
+  put($('#tLine'), t[1]); put(tBuy, t[2]); put($('#inBuy'), t[2]); put($('#tCity'), say('at', { c: city }));
   $$('.trades button', trySec).forEach(b => put($('span', b), TRADES[lang][b.dataset.trade][0]));
 }
 $$('.trades button', trySec).forEach(b => b.addEventListener('click', () => {
@@ -300,6 +324,30 @@ tBuy.addEventListener('click', () => {
   ding.classList.add('on'); clearTimeout(ding.t); ding.t = setTimeout(() => ding.classList.remove('on'), 5200);
 });
 $('#tGo').addEventListener('click', () => { if (tName.value.trim()) fBiz.value = tName.value.trim(); want(trySec.dataset.trade === 'fruit' || trySec.dataset.trade === 'clothes' ? 'web:3' : 'web:0'); label(); });
+
+/* ---------- the first screen: a changing word, and a name box that opens the example ---------- */
+let hooked = 0;
+function hook(i, still) {
+  const b = $('#hookWord'), list = say2('hooks'); hooked = i % list.length; put(b, list[hooked]);
+  if (!still) b.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+if (!reduce) setInterval(() => { if (!document.hidden && !greet && scrollY < innerHeight / 3) hook(hooked + 1); }, 2300);
+let show1 = false;
+$('#start').addEventListener('submit', e => {
+  e.preventDefault(); const box = $('#sName'), v = box.value.trim(); box.blur();
+  if (trySec.hidden) { if (v) fBiz.value = v; label(); $('#order').scrollIntoView(); return; } // the owner can switch the example off
+  if (v) { tName.value = v; tName.dispatchEvent(new Event('input')); show1 = true; }
+  trySec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); if (!v) tName.focus({ preventScroll: true });
+});
+new IntersectionObserver(([e]) => { if (e.isIntersecting && show1) { show1 = false; setTimeout(() => tBuy.click(), 1300); } }, { threshold: .6 }).observe($('.phone', trySec)); // their first example order
+
+/* ---------- the nine jobs under a website light up one by one ---------- */
+const inside = $('#inside'), bands = $$('.band', inside); let lit = 0, held = reduce, turning = 0;
+const light = i => { lit = i; bands.forEach((b, k) => b.classList.toggle('on', reduce || k === i)); };
+bands.forEach((b, i) => { b.addEventListener('click', () => { held = true; light(i); }); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; light(i); } }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { held = true; light(i); } }); });
+$('.bands').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') held = reduce; });
+new IntersectionObserver(([e]) => { clearInterval(turning); if (!e.isIntersecting) return; inside.classList.add('in'); turning = setInterval(() => { if (!held && !document.hidden) light((lit + 1) % bands.length); }, 2400); }, { threshold: .12 }).observe($('.bands'));
+light(0);
 
 /* ---------- the world map ---------- */
 const PUNJAB = [31.224, 75.77], atlas = $('#atlas'), maps = $('#maps'), wMe = $('#wMe'), wTip = $('#wTip'), wWhole = $('#wWhole');
@@ -387,46 +435,94 @@ function reels() {
 }
 document.readyState === 'complete' ? reels() : addEventListener('load', reels);
 
-/* ---------- prices ---------- */
-const climb = $('#climb'), pick = $('#pick');
-const curve = t => [3 + t * 91, 91 - 74 * Math.pow(t, 1.35)];
-let along = 0;
-function drawPath() {
-  const w = climb.clientWidth / 100, h = climb.clientHeight / 100, p = $('.p1', climb); if (!p) return;
-  const d = 'M' + Array.from({ length: 41 }, (_, i) => curve(i / 40)).map(([x, y]) => (x * w).toFixed(1) + ' ' + (y * h).toFixed(1)).join('L');
-  $$('path', climb).forEach(q => q.setAttribute('d', d));
-  const len = p.getTotalLength(), x = curve(along)[0] * w;
-  let a = 0, b = len;
-  for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (p.getPointAtLength(m).x < x) a = m; else b = m; }
-  p.style.strokeDasharray = len; p.style.strokeDashoffset = len - a;
-}
-addEventListener('resize', drawPath);
+/* ---------- packages: pick one and its whole bill prints ---------- */
+const packList = $('#packList'), pack = $('#pack'), packBody = $('#packBody'), foot = $('#packFoot'), askForm = $('#askForm'), askDone = $('#askDone'), voices = window.speechSynthesis;
+const pk = (k, v) => packSay(lang, k, v), icon = i => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + i); s.append(u); return s; };
+let packed = -1, counting = 0;
 function drawRates(t, first, still) {
   const list = GROUPS[t]; tab = t; tierMax = list.length - 1;
   $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
-  climb.innerHTML = '<svg aria-hidden="true"><path class="p0"/><path class="p1"/></svg>';
-  along = still ? first / tierMax : 0; drawPath();
-  list.forEach((n, i) => {
-    const [x, y] = curve(i / tierMax);
-    const b = el('button', { type: 'button', className: 'stop' }, el('i'), el('span', { lang }, plan(n)[0], el('b', { textContent: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') })));
-    b.style.left = x + '%'; b.style.top = y + '%';
-    b.addEventListener('click', () => choose(i)); climb.append(b);
-  });
-  if (still) choose(first); else requestAnimationFrame(() => choose(first));
+  packList.replaceChildren(...list.map((n, i) => {
+    const p = packOf(n, lang, prices), b = el('button', { type: 'button', className: 'pk', lang }, el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: p.who }), ...(p.first ? [el('i', { textContent: pk('tag') })] : [])), el('strong', { textContent: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') }));
+    b.addEventListener('click', () => choose(i)); return b;
+  }));
+  choose(first, still);
 }
-function choose(i) {
-  const n = GROUPS[tab][i], [name, ...gets] = plan(n); tier = i;
-  $$('.stop', climb).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  along = i / tierMax; drawPath();
-  const go = el('a', { className: 'btn hot big', href: '#order', textContent: say('choose'), lang }), need = `${tab}:${i}`;
-  go.addEventListener('click', () => want(need));
-  pick.replaceChildren(el('h3', { textContent: name, lang }), el('p', { className: 'cost', textContent: cost(n), lang }), el('ul', { lang }, ...gets.map(g => el('li', { textContent: g }))), go);
+function choose(i, still) {
+  const n = GROUPS[tab][i], p = packOf(n, lang, prices), rows = $$('.pk', packList), row = rows[i], was = row.getBoundingClientRect().top, link = `${tab}:${i}`; tier = i;
+  rows.forEach(b => b.setAttribute('aria-pressed', b === row));
+  if (n !== packed) { packed = n; askForm.hidden = askDone.hidden = true; }
+  voices?.cancel(); let d = 0; const late = x => { x.style.setProperty('--d', (d += 45) + 'ms'); return x; };
+  const lines = (kind, title, list) => el('section', { className: 'due ' + kind }, late(el('h4', { textContent: title })), el('dl', {}, ...list.map(([k, v]) => late(el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))))));
+  const split = el('div', { className: 'split' }, el('i'), el('i')); split.style.setProperty('--a', (p.share * 100).toFixed(1) + '%'); split.ariaHidden = 'true';
+  const go = el('a', { className: 'btn hot big', href: '#order', textContent: say('choose') }), send = el('button', { type: 'button', className: 'btn outline big', textContent: pk('send') });
+  go.addEventListener('click', () => want(link));
+  send.addEventListener('click', () => { askForm.hidden = false; askDone.hidden = true; if (!contactReady()) $('input', askForm).focus(); else $('[type=submit]', askForm).focus(); });
+  packBody.lang = lang;
+  packBody.replaceChildren(
+    el('div', { className: 'pack-top' }, el('h3', { id: 'packName', textContent: p.name }), el('p', { textContent: cost(n) })),
+    el('h4', { textContent: pk('get') }), el('ul', { className: 'gets' }, ...p.gets.map(g => late(el('li', { textContent: g })))),
+    lines('mine', pk('me'), p.mine), lines('theirs', pk('them'), p.theirs), ...(p.share < 1 ? [split] : []),
+    el('p', { className: 'pack-sum' }, el('span', { textContent: pk('start') }), el('b', { textContent: p.start })),
+    ...(p.later ? [el('p', { className: 'pack-later', textContent: `${pk('later')}: ${p.later}` })] : []),
+    el('div', { className: 'row' }, go, send));
+  const hear = el('button', { type: 'button', id: 'hear' }, icon('i-say'), el('span', { textContent: pk('listen') })), tellOn = el('button', { type: 'button' }, icon('i-share'), el('span', { textContent: pk('share') }));
+  hear.hidden = !voiceFor(); hear.addEventListener('click', () => readOut(p, hear)); tellOn.addEventListener('click', () => share(p, link, $('span', tellOn)));
+  const full = [0, 1, 2, 3, 4, 6, 10].includes(n); foot.lang = lang;
+  foot.replaceChildren(el('div', {}, hear, tellOn, ...(full ? [el('a', { href: `what-you-pay-for.html?plan=${n}#bill`, textContent: pk('jobs') })] : [])), el('p', { textContent: pk('note') }));
+  if (small.matches) row.after(pack); else $('#packSlot').append(pack); // on phones the bill opens right under the package you tapped
+  if (still) return;
+  if (small.matches) scrollBy({ top: row.getBoundingClientRect().top - was, behavior: 'instant' });
+  print(p);
 }
+// the bill prints line by line and the total counts up
+function print(p) {
+  if (reduce) return;
+  pack.classList.remove('run'); void pack.offsetWidth; pack.classList.add('run');
+  const b = $('.pack-sum b', packBody), found = p.start.match(/\d[\d,]*/); if (!found) return;
+  const all = +found[0].replace(/,/g, ''), t0 = performance.now(), me = ++counting, like = found[0].match(/,\d\d,/) || ['INR', 'NPR'].includes(prices.money) ? 'en-IN' : 'en-US';
+  const step1 = now => { if (me !== counting || !b.isConnected) return; const k = 1 - (1 - clamp((now - t0 - 260) / 900)) ** 3; b.textContent = k < 1 ? p.start.replace(found[0], Math.round(all * k).toLocaleString(like)) : p.start; if (k < 1) requestAnimationFrame(step1); };
+  requestAnimationFrame(step1);
+}
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); print(packOf(GROUPS[tab][tier], lang, prices)); } }, { rootMargin: '0px 0px -25% 0px' }).observe(pack);
+small.addEventListener('change', () => drawRates(tab, tier, true));
 $$('.tabs button').forEach(b => b.addEventListener('click', () => drawRates(b.dataset.tab, b.dataset.tab === 'web' ? 1 : 0)));
+// reads the bill aloud, for owners who would rather listen. Shown only when the phone has a voice for the language.
+function voiceFor() { const all = voices?.getVoices() || [], tag = v => v.lang.replace('_', '-').toLowerCase(); return all.find(v => tag(v) === `${lang}-${place.code}`.toLowerCase()) || all.find(v => tag(v).startsWith(lang + '-')); }
+voices?.addEventListener?.('voiceschanged', () => { const b = $('#hear'); if (b) b.hidden = !voiceFor(); });
+function readOut(p, b) {
+  const text = $('span', b); if (voices.speaking) { voices.cancel(); return; }
+  const said = [p.name, p.who, pk('get'), ...p.gets, pk('me'), ...p.mine.map(x => x.join(', ')), pk('them'), ...p.theirs.map(x => x.filter(Boolean).join(', ')), `${pk('start')}, ${p.start}`, p.later && `${pk('later')}, ${p.later}`].filter(Boolean);
+  text.textContent = pk('stop'); const end = () => { text.textContent = pk('listen'); };
+  said.forEach((s, i) => { const u = new SpeechSynthesisUtterance(s); u.voice = voiceFor(); u.lang = u.voice.lang; u.rate = .95; if (i === said.length - 1) u.onend = end; u.onerror = end; voices.speak(u); });
+}
+async function share(p, link, text) {
+  const url = `${location.origin}/?from=share&pack=${link}#rates`, words = `MantejTech: ${p.name}. ${pk('start')}: ${p.start}.`; hit('share');
+  try { if (navigator.share) return await navigator.share({ title: 'MantejTech', text: words, url }); await navigator.clipboard.writeText(`${words} ${url}`); text.textContent = pk('copied'); setTimeout(() => { text.textContent = pk('share'); }, 2500); } catch { /* they closed it */ }
+}
+askForm.addEventListener('submit', async e => {
+  e.preventDefault(); const who = contactOf($('#ac')); if (!who) return;
+  await sendFrom(askForm, askDone, { kind: 'price', city: place.city || '', need: needText(packed), plan: packed, ...who });
+  askForm.hidden = true; askDone.hidden = false; $('h2', askDone).focus({ preventScroll: true });
+});
+const needText = n => (n === null ? 'Help choosing' : `${PLANS.en[n][0]} (from ${prices.show(n)}${MONTHLY.has(n) ? ' a month' : ''})`);
 
 /* ---------- one box for a WhatsApp number or an email ---------- */
+let me = null; try { me = JSON.parse(store.get('me')); } catch { /* nothing kept */ }
+const contactReady = () => !!(me?.phone || me?.email);
+const mineFor = asMail => { const v = me?.[asMail ? 'email' : 'phone'] || ''; return !asMail && v.startsWith('+' + place.dial) ? v.slice(place.dial.length + 1) : v; };
+// typed once, filled in everywhere after that. It stays on this device.
+function remember(d) {
+  me = { phone: d.phone || me?.phone, email: d.email || me?.email, name: d.name || me?.name, business: d.business || me?.business }; store.set('me', JSON.stringify(me)); knowMe();
+}
+function knowMe() {
+  if (!me) return; const asMail = !me.phone && !!me.email;
+  $$('.contact').forEach(c => { if (!$('input', c).value && asMail) { c.dataset.mode = 'email'; $$('[data-kind]', c).forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === 'email')); } hint(c); });
+  if (!fName.value) fName.value = me.name || ''; if (!fBiz.value) { fBiz.value = me.business || ''; label(); }
+}
 function hint(c) {
   const mail = c.dataset.mode === 'email', i = $('input', c);
+  if (me && (!i.value || i.value === c.mine) && document.activeElement !== i) i.value = c.mine = mineFor(mail);
   $('.dial', c).hidden = mail; i.type = mail ? 'email' : 'tel'; i.inputMode = mail ? 'email' : 'tel';
   i.autocomplete = mail ? 'email' : 'tel-national'; i.placeholder = mail ? 'name@example.com' : place.code === 'IN' ? '98765 43210' : '';
 }
@@ -469,11 +565,11 @@ function letter(d) {
 async function sendFrom(form, box, d) {
   const b = $('[type=submit]:not([hidden])', form.querySelector('.step:not([hidden])') || form), was = b.textContent;
   b.disabled = true; put(b, say('sending'));
-  const ok = await deliver(d); b.disabled = false; b.textContent = was;
+  const ok = await deliver(d); b.disabled = false; b.textContent = was; if (ok) remember(d);
   const [h, p, link] = [$('h2', box), $('.lead', box), $('.wa', box)];
   put(h, say(ok ? (d.kind === 'call' ? 'sentCall' : 'sent') : 'tap')); put(p, ok ? say('sentBody', { n: d.phone || d.email }) : say('tapBody'));
   put(link, say(ok ? 'voice' : 'openWa')); link.hidden = ok && d.kind !== 'order';
-  link.href = wa(ok ? `Hi Mantej, ${d.name || 'I'} here${d.business ? ' from ' + d.business : ''}. I just filled your form.` : letter(d));
+  link.href = wa(ok ? `Hi Mantej${d.name ? `, ${d.name} here` : ''}${d.name && d.business ? ' from ' + d.business : ''}. I just filled your form.` : letter(d));
   return ok;
 }
 
@@ -491,7 +587,7 @@ fCity.addEventListener('input', findCity);
 fBiz.addEventListener('input', () => { label(); if (fBiz.value.trim()) { bizErr.hidden = true; fBiz.removeAttribute('aria-invalid'); } });
 function showNeed() {
   const n = needIndex(need);
-  $$('.tile').forEach(t => t.setAttribute('aria-pressed', !!need && t.dataset.need === need));
+  $$('.tile[data-need]').forEach(t => t.setAttribute('aria-pressed', !!need && t.dataset.need === need));
   put($('#picked'), n === null ? say('helpme') : say('chosen', { b: plan(n)[0], p: prices.show(n) + (MONTHLY.has(n) ? say('mo') : '') }));
 }
 function go(n, focus = true) {
@@ -502,7 +598,7 @@ function go(n, focus = true) {
   if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
 }
 function want(v, focus = false) { need = v; showNeed(); go(2, focus); }
-$$('.tile').forEach(t => t.addEventListener('click', () => want(t.dataset.need, true)));
+$$('.tile[data-need]').forEach(t => t.addEventListener('click', () => want(t.dataset.need, true)));
 panels.forEach(p => p.addEventListener('click', () => want(p.dataset.need)));
 $$('[data-back]').forEach(b => b.addEventListener('click', () => go(step - 1)));
 form.addEventListener('submit', async e => {
@@ -513,7 +609,7 @@ form.addEventListener('submit', async e => {
   }
   const who = step === 3 && contactOf($('#fc')); if (!who) return;
   const n = needIndex(need);
-  await sendFrom(form, $('#orderDone'), { kind: 'order', name: fName.value.trim(), business: fBiz.value.trim(), city: fCity.value.trim(), need: n === null ? 'Help choosing' : `${PLANS.en[n][0]} (from ${prices.show(n)}${MONTHLY.has(n) ? ' a month' : ''})`, note: fNote.value.trim(), website: $('#fSite').value, plan: n, ...who });
+  await sendFrom(form, $('#orderDone'), { kind: 'order', name: fName.value.trim(), business: fBiz.value.trim(), city: fCity.value.trim(), need: needText(n), note: fNote.value.trim(), website: $('#fSite').value, plan: n, ...who });
   $$('.step', form).forEach(s => { s.hidden = s.id !== 'orderDone'; }); dots.hidden = $('#orCall').hidden = true; $('h2', $('#orderDone')).focus({ preventScroll: true });
 });
 
@@ -533,14 +629,20 @@ meeting = createMeet({ $, $$, el, put, say, contactOf, wa, hit, calm: reduce, la
 
 /* ---------- welcome, first visit only ---------- */
 const hello = $('#hello'), helloForm = $('#helloForm'), helloDone = $('#helloDone');
+let asked = '';
 $('#helloSkip').addEventListener('click', () => hello.close());
+const helloStep = two => { $('#helloA').hidden = two; $('#helloB').hidden = !two; helloForm.classList.toggle('asking', two); };
+$$('[data-ask]', hello).forEach(b => b.addEventListener('click', () => {
+  asked = b.dataset.ask; want(asked); put($('#helloAsk'), asked ? say('helloAsk', { b: $('b', b).textContent }) : say('helloAsk0')); helloStep(true); hello.scrollTop = 0; (small.matches ? $('h3', helloForm) : $('#hcIn')).focus();
+}));
+$('#helloBack').addEventListener('click', () => { helloStep(false); $(`[data-ask="${asked}"]`, hello).focus(); });
 $('[data-shut]', hello).addEventListener('click', () => hello.close());
 hello.addEventListener('close', () => {
   store.set('hello', '1'); greet = 0; helloPin.hidden = true; gentle = performance.now() + 2600; root.classList.remove('greet', 'met'); root.classList.add('lit');
 });
 helloForm.addEventListener('submit', async e => {
   e.preventDefault(); const who = contactOf($('#hc')); if (!who) return;
-  await sendFrom(helloForm, helloDone, { kind: 'hello', city: place.city || '', ...who });
+  await sendFrom(helloForm, helloDone, { kind: 'hello', city: place.city || '', need: needText(needIndex(asked)), plan: needIndex(asked), ...who });
   helloForm.hidden = true; helloDone.hidden = false; $('h2', helloDone).focus();
 });
 const saved = COUNTRIES[store.get('land')] ? store.get('land') : null;
@@ -552,12 +654,18 @@ async function welcome() {
   greet = 2; root.classList.add('met'); $('#helloHi').focus({ preventScroll: true });
 }
 if (FONTS[lang]) setLang(lang); else fillLands();
-setPlace(saved ? { code: saved } : place);
+knowMe(); setPlace(saved ? { code: saved } : place);
+const [shT, shN] = (new URLSearchParams(location.search).get('pack') || '').split(':'), shared = GROUPS[shT]?.[shN] != null; // a shared package opens on its own bill
+if (shared) {
+  drawRates(shT, +shN, true); let moved = false; const show = () => { if (!moved) (small.matches ? $('.pk[aria-pressed=true]') : $('#rates')).scrollIntoView({ behavior: 'instant', block: 'start' }); }, keep = (n = 0) => { show(); if (!moved && n < 25) setTimeout(keep, 100, n + 1); }; // the page is still settling: hold the place for a moment
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+  Promise.all([new Promise(ok => { if (document.readyState === 'complete') ok(); else addEventListener('load', ok, { once: true }); }), located]).then(() => keep());
+}
 located.then(setPlace);
 go(1, false);
 settled.then(changed => { if (changed) words(); });
 async function begin() {
-  if (!store.get('hello') && !location.hash && !new URLSearchParams(location.search).has('preview')) { await Promise.race([settled, wait(700)]); if (owner.hello !== false) return welcome(); }
+  if (!store.get('hello') && !shared && !location.hash && !new URLSearchParams(location.search).has('preview')) { await Promise.race([settled, wait(700)]); if (owner.hello !== false) return welcome(); }
   ready.then(() => root.classList.add('lit'));
 }
 begin();

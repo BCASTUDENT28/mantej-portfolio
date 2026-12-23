@@ -5,9 +5,21 @@ import { pushAll, telegram } from './_lib/push.js';
 import { hasStore } from './_lib/store.js';
 import { answer, ipOf, readJson, sameSite, text } from './_lib/web.js';
 
-const TITLES = { order: 'NEW ORDER', call: 'CALL ME BACK', hello: 'NEW VISITOR LEFT A CONTACT' };
-const DID = { order: 'Sent the order form', call: 'Asked for a call', hello: 'Left a contact on the welcome screen' };
+const TITLES = { order: 'NEW ORDER', call: 'CALL ME BACK', hello: 'NEW VISITOR LEFT A CONTACT', price: 'SEND ME THE PRICE' };
+const DID = { order: 'Sent the order form', call: 'Asked for a call', hello: 'Left a contact on the welcome screen', price: 'Asked you to send a price' };
 const LANGS = { en: 'English', hi: 'Hindi', pa: 'Punjabi' };
+
+// The first reply, already written in the client's language. The owner reads it and presses send.
+const FIRST = {
+  en: 'Hi{name}, this is Mantej from MantejTech. {need}: the full price is here {link}\nTell me about your business. A voice note is fine.',
+  hi: 'नमस्ते{name}, मैं MantejTech से मनतेज। {need} का पूरा दाम: {link}\nअपने बिज़नेस के बारे में बताइए।',
+  pa: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ{name}, ਮੈਂ MantejTech ਤੋਂ ਮਨਤੇਜ। {need} ਦਾ ਪੂਰਾ ਰੇਟ: {link}\nਆਪਣੇ ਬਿਜ਼ਨਸ ਬਾਰੇ ਦੱਸੋ।',
+};
+export function firstReply(d, plan) {
+  const need = d.need.replace(/\s*\(.*$/, ''); if (!need || !Number.isInteger(plan) || plan < 0 || plan > 10) return '';
+  const link = `https://mantejtech.com/?pack=${plan < 5 ? 'web:' + plan : plan < 8 ? 'ads:' + (plan - 5) : 'auto:' + (plan - 8)}`;
+  return (FIRST[d.lang] || FIRST.en).replace(/\{(\w+)\}/g, (_, k) => ({ name: d.name && ' ' + d.name.split(' ')[0].slice(0, 20), need, link })[k]);
+}
 
 export function compose(d, seenAt = '') {
   const lines = [TITLES[d.kind]];
@@ -42,8 +54,9 @@ export async function POST(request) {
 
   let lead = null;
   if (hasStore()) try { lead = await keep(raw, d, DID[d.kind]); } catch (e) { console.error('Enquiry not saved:', e.message); }
-  const button = d.phone ? { text: 'Reply on WhatsApp', url: `https://wa.me/${d.phone.replace('+', '')}` } : null;
-  const title = { order: 'New order', call: 'Call me back', hello: 'New contact' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : '');
+  const chat = `https://wa.me/${d.phone.replace('+', '')}`, words = firstReply(d, raw.plan);
+  const button = d.phone ? { text: 'Reply on WhatsApp', url: chat + (words && '?text=' + encodeURIComponent(words)), plain: chat } : null;
+  const title = { order: 'New order', call: 'Call me back', hello: 'New contact', price: 'Send me the price' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : '');
   const [devices, tg, email] = await Promise.all([
     lead ? pushAll({ title, body: [d.need, d.city || d.country, d.when && `Best time: ${d.when}`, d.phone || d.email].filter(Boolean).join('\n'), url: '/admin#leads/' + lead.id, tag: lead.id }).catch(() => 0) : 0,
     telegram(message, button),

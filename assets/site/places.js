@@ -67,9 +67,19 @@ for (const c of 'AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES MC 
 for (const c of 'US PR CH LI NO SE DK IS JP KR HK MO TW IL BN BS BB'.split(' ')) MONEY[c] = 'USD';
 export const SIGN = { INR: '₹', USD: '$', GBP: '£', EUR: '€', CAD: 'C$', AUD: 'A$', NZD: 'NZ$', SGD: 'S$', MYR: 'RM ', ZAR: 'R', NGN: '₦', KES: 'KSh ', PKR: 'Rs ', NPR: 'Rs ', LKR: 'Rs ', BDT: '৳', PHP: '₱' };
 
+// What other companies charge, roughly, in US dollars. Checked on 24 December 2026: a .com address for a year,
+// online store software for a month (Shopify Basic) and a small paid server for a month. India has its own prices.
+const OTHERS = { domain: 12, store: 39, server: 20 }, RUPEES = { domain: 1200, store: 2000, server: 2000 };
+const PER_DOLLAR = { USD: 1, GBP: .782, EUR: .934, CAD: 1.435, AUD: 1.538, NZD: 1.857, SGD: 1.301, AED: 3.673, SAR: 3.75, QAR: 3.64, KWD: .312, BHD: .376, OMR: .384, MYR: 4.176, ZAR: 17.81, NGN: 1398, KES: 130.3, PKR: 276.5, BDT: 125.1, NPR: 148.5, LKR: 333.2, PHP: 64.27 };
+const easy = n => { const p = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.ceil(n / p) * p; }; // 1,502 becomes 1,600
+
 export function pricesFor(code) {
   const money = MONEY[code] || 'USD', key = MONEY[code] ? money : 'USD_LOW', sign = SIGN[money] || money + ' ';
-  return { money, sign: sign.trim(), show: i => sign + now[key][i].toLocaleString(money === 'INR' || money === 'NPR' ? 'en-IN' : 'en-US') };
+  const cash = n => sign + n.toLocaleString(money === 'INR' || money === 'NPR' ? 'en-IN' : 'en-US');
+  return {
+    money, sign: sign.trim(), cash, num: i => now[key][i], show: i => cash(now[key][i]),
+    other: k => (money === 'INR' ? RUPEES[k] : easy(OTHERS[k] * PER_DOLLAR[money])), cut: ['INR', 'GBP', 'EUR', 'AUD'].includes(money) ? '2%' : '3%',
+  };
 }
 
 // Accepts a phone number or an email in one box

@@ -61,13 +61,14 @@ export async function telegramCheck() {
     return c.got ? { ok: true, bot: name, to: c.got.title || c.got.first_name || '' } : { ok: false, why: 'chat', bot: name };
   } catch { return { ok: false, why: 'down' }; } // the reason is not logged: the address holds the token
 }
-export async function telegram(text, buttons) {
+export async function telegram(text, buttons, again = false) {
   const { bot, chat } = telegramKeys(); if (!bot || !chat) return false;
   try {
     const r = await fetch(`https://api.telegram.org/bot${bot}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ chat_id: chat, text, ...(buttons ? { reply_markup: { inline_keyboard: [buttons].flat().map(b => [b]) } } : {}) }),
+      body: JSON.stringify({ chat_id: chat, text, ...(buttons ? { reply_markup: { inline_keyboard: [buttons].flat().map(({ text, url }) => [{ text, url }]) } } : {}) }),
     });
+    if (r.status === 400 && buttons && !again) return telegram(text, [buttons].flat().map(b => ({ text: b.text, url: b.plain || b.url })), true); // a button it did not like must not cost us the alert
     if (!r.ok) throw new Error(`Telegram answered ${r.status}`); return true;
   } catch (e) { console.error('Telegram alert failed:', String(e.message).replaceAll(bot, '***')); return false; }
 }

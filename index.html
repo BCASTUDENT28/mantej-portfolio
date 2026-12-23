@@ -96,6 +96,9 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3.5h3.6l1.7 4.6-2.2 1.7a12.5 12.5 0 0 0 6.1 6.1l1.7-2.2 4.6 1.7V19a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.2 20.8l1.3-4.6a9 9 0 1 1 3.4 3.3l-4.7 1.3z"/><path d="M8.7 7.8c-.8.8-.7 2.4 1 4.4s3.9 3.1 5.2 2.7c.8-.3 1.1-1 1.1-1.6l-2.1-1-1 .9c-1.2-.5-2-1.4-2.5-2.5l.9-1-.9-2.2c-.6-.1-1.2 0-1.7.3z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-work" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8.5 20h7M12 16v4"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></symbol>
+  <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12.500 5v14l-5-4.500H4zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.200a8.500 8.500 0 0 1 0 11.600"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 12.500V20h14v-7.500"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3.5h8.5L21 13l-8 8-10-9.5v-8zM7.6 7.8h.01"/></symbol>
 </svg>
 
@@ -111,18 +114,31 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
       <label class="pickland"><span data-t="wrong">Change country</span><select data-land aria-label="Country"></select></label>
       <div class="langs" role="group" aria-label="Language"></div>
     </div>
-    <p class="lead" data-t="helloLead">Leave your number or email and I’ll send the first message.</p>
-    <div class="contact" id="hc">
-          <div class="either" role="group" aria-label="WhatsApp or email">
-            <button type="button" data-kind="phone" aria-pressed="true" data-t="tabWa">WhatsApp number</button>
-            <button type="button" data-kind="email" aria-pressed="false" data-t="tabMail">Email</button>
-          </div>
-          <div class="field"><span class="dial" aria-hidden="true">+91</span><input id="hcIn" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" aria-label="WhatsApp number or email" aria-describedby="hcErr"></div>
-          <p class="err" id="hcErr" role="alert" hidden></p>
+    <div id="helloA">
+      <p class="lead" data-t="helloQ">What do you need? Tap one.</p>
+      <div class="tiles">
+        <button type="button" class="tile" data-ask="web:0"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg><span><b data-t="k1">Website</b><small data-price="0">From ₹2,999</small></span></button>
+        <button type="button" class="tile" data-ask="web:3"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg><span><b data-t="k2">Online store</b><small data-price="3">From ₹19,999</small></span></button>
+        <button type="button" class="tile" data-ask="ads:0"><svg class="ic" aria-hidden="true"><use href="#i-ads"/></svg><span><b data-t="kMore">More customers</b><small data-t="kMoreP">Ads on Facebook and Instagram</small></span></button>
+        <button type="button" class="tile" data-ask=""><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span><b data-t="k6">Not sure, help me</b><small data-t="k6p">I’ll tell you what fits</small></span></button>
+      </div>
+      <button class="btn white big open" type="button" id="helloSkip"><span data-t="helloOpen">Open the website</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
+    </div>
+    <div id="helloB" hidden>
+      <h3 tabindex="-1" data-t="f3">Where should I message you?</h3>
+      <p class="lead" id="helloAsk"></p>
+      <div class="contact" id="hc">
+        <div class="either" role="group" aria-label="WhatsApp or email">
+          <button type="button" data-kind="phone" aria-pressed="true" data-t="tabWa">WhatsApp number</button>
+          <button type="button" data-kind="email" aria-pressed="false" data-t="tabMail">Email</button>
         </div>
-    <div class="row">
-      <button class="btn hot big" type="submit" data-t="helloGo">Message me</button>
-      <button class="btn ghost big" type="button" id="helloSkip" data-t="helloSkip">Look around first</button>
+        <div class="field"><span class="dial" aria-hidden="true">+91</span><input id="hcIn" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" aria-label="WhatsApp number or email" aria-describedby="hcErr"></div>
+        <p class="err" id="hcErr" role="alert" hidden></p>
+      </div>
+      <div class="row">
+        <button class="btn hot big" type="submit" data-t="helloGo">Message me</button>
+        <button class="btn ghost big" type="button" id="helloBack" data-t="back">Back</button>
+      </div>
     </div>
   </form>
   <div class="hello-in done" id="helloDone" hidden><h2 tabindex="-1"></h2><p class="lead"></p><div class="row"><a class="btn hot big wa" target="_blank" rel="noopener noreferrer" hidden></a><button class="btn ghost big" type="button" data-shut data-say="look">See the website</button></div></div>
@@ -157,14 +173,12 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
   <section class="fly" id="top" aria-label="Introduction">
     <div class="fly-view">
       <div class="intro" id="intro">
-        <p data-t="intro">I’m Mantej Singh. I make websites and online stores for businesses anywhere in the world, and run the ads that bring people to them.</p>
-        <div class="row">
-          <a class="btn hot big" href="#order" data-t="cta">Make my website</a>
-          <a class="btn ghost big" href="#rates" id="heroRate">From ₹2,999</a>
-        </div>
+        <p class="hook"><span><i data-t="hookA">Get</i> <b id="hookWord">orders</b> <i data-t="hookB"></i></span><span data-t="hookC">from people you’ve never met.</span></p>
+        <p class="hook-more"><span data-t="intro">I’m Mantej. Tell me your business name. I’ll make the website, run the ads and show you how to use it.</span> <a href="#rates" id="heroRate">From ₹2,999</a></p>
+        <form class="start" id="start"><label class="sr" for="sName" data-t="lBiz">Business name</label><div class="field"><input id="sName" type="text" maxlength="26" autocomplete="organization" enterkeyhint="go" placeholder="Your business name"><button class="btn hot" type="submit" data-t="seeMine">See my website</button></div></form>
         <button class="nextup" type="button" data-meet><i class="live" aria-hidden="true"></i><span><b data-t="meetFree">Book a free 30-minute meeting</b><small id="nextFree">Pick a time that suits you</small></span><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></button>
       </div>
-      <p class="alt" aria-hidden="true"><b id="alt">6,880</b> km up<span id="altHint">Scroll to land</span></p>
+      <button class="alt" id="land" type="button"><span class="km" aria-hidden="true"><b id="alt">41,410</b> <i data-t="kmUp">km up</i></span><span class="tap" id="altHint"><i data-t="tapLand">Tap to land</i><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></span></button>
       <p class="line" id="lineA">Somewhere down there, someone wants what you sell.</p>
       <div class="drop" id="here" hidden><i></i><b></b></div>
       <div class="found" id="found">
@@ -374,19 +388,58 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
   <section class="rates" id="rates">
     <div class="wrap rates-in">
       <div class="rates-head">
-        <h2 data-t="ratesH">Pick your price</h2>
-        <p data-t="ratesP">These are starting prices. You get the full price in writing before any work begins.</p>
+        <h2 data-t="ratesH">Pick your package</h2>
+        <p data-t="ratesP">Tap any one to see its whole bill: what you pay me, and what you pay other companies.</p>
         <label class="pickland"><span data-t="shown">Prices shown for</span><select data-land aria-label="Country"></select></label>
-        <a class="why" href="what-you-pay-for.html" data-t="payLink">See everything that goes into the price</a>
         <div class="tabs" role="group" aria-label="Choose a service">
           <button type="button" data-tab="web" aria-pressed="true" data-t="tWeb">Websites</button>
           <button type="button" data-tab="ads" aria-pressed="false" data-t="tAds">Meta Ads</button>
           <button type="button" data-tab="auto" aria-pressed="false" data-t="tAuto">Care and AI</button>
         </div>
+        <div class="packs" id="packList" role="group" aria-label="Packages"></div>
       </div>
-      <div class="climb" id="climb"></div>
-      <div class="pick" id="pick" aria-live="polite"></div>
+      <div class="slot" id="packSlot">
+        <article class="pack" id="pack" aria-labelledby="packName">
+          <div id="packBody"></div>
+          <form class="ask" id="askForm" novalidate hidden>
+            <h4 data-t="askH">Where should I send this price?</h4>
+            <div class="contact" id="ac">
+              <div class="either" role="group" aria-label="WhatsApp or email">
+                <button type="button" data-kind="phone" aria-pressed="true" data-t="tabWa">WhatsApp number</button>
+                <button type="button" data-kind="email" aria-pressed="false" data-t="tabMail">Email</button>
+              </div>
+              <div class="field"><span class="dial" aria-hidden="true">+91</span><input id="acIn" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" aria-label="WhatsApp number or email" aria-describedby="acErr"></div>
+              <p class="err" id="acErr" role="alert" hidden></p>
+            </div>
+            <button class="btn dark big" type="submit" data-t="send">Send</button>
+          </form>
+          <div class="ask" id="askDone" hidden><h2 tabindex="-1"></h2><p class="lead"></p><a class="btn dark big wa" target="_blank" rel="noopener noreferrer" hidden></a></div>
+          <div class="pack-foot" id="packFoot"></div>
+        </article>
+      </div>
     </div>
+  </section>
+
+  <!-- what the money is for: the page on top, nine jobs under it -->
+  <section class="inside" id="inside" aria-labelledby="inH">
+    <div class="wrap inside-head">
+      <h2 id="inH" data-t="inH">One website. Nine jobs.</h2>
+      <p class="lead" data-t="inP">Your customer only sees the page. All of this works underneath it, and this is what you pay for.</p>
+    </div>
+    <div class="wrap seen"><p data-t="inSee">What your customer sees</p><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>yourname.com</span></div><div class="face" aria-hidden="true"><b data-biz>Your business</b><em id="inBuy">Order now</em></div></div>
+    <p class="wrap paid" data-t="inPay">What your money pays for</p>
+    <ol class="bands">
+      <li style="--tone:#ff8b3d;--i:0"><button type="button" class="band wrap"><b data-t="L1">Design</b><span><span data-t="L1p">Where the eye goes first, and where the thumb taps.</span></span></button></li>
+      <li style="--tone:#ffd60a;--i:1"><button type="button" class="band wrap"><b data-t="L2">Frontend</b><span><span data-t="L2p">The half of the website you can see and touch.</span></span></button></li>
+      <li style="--tone:#45c9bd;--i:2"><button type="button" class="band wrap"><b data-t="L3">API</b><span><span data-t="L3p">The waiter. It carries the order to the kitchen and brings back the answer.</span></span></button></li>
+      <li style="--tone:#ff9fc6;--i:3"><button type="button" class="band wrap"><b data-t="L4">Login and roles</b><span><span data-t="L4p">The lock. Customers see their own orders. Only you see everyone’s.</span></span></button></li>
+      <li style="--tone:#86b6ff;--i:4"><button type="button" class="band wrap"><b data-t="L5">Database</b><span><span data-t="L5p">The memory. Every product, customer and order, kept in place.</span></span></button></li>
+      <li style="--tone:#7fd88f;--i:5"><button type="button" class="band wrap"><b data-t="L6">Payments</b><span><span data-t="L6p">The till. Money goes from your customer’s bank to yours.</span></span></button></li>
+      <li style="--tone:#c9b6ff;--i:6"><button type="button" class="band wrap"><b data-t="L7">Messages</b><span><span data-t="L7p">The helper who never forgets to tell you about an order.</span></span></button></li>
+      <li style="--tone:#f2ead8;--i:7"><button type="button" class="band wrap"><b data-t="L8">Testing and safety</b><span><span data-t="L8p">Breaking it on purpose, before a stranger does.</span></span></button></li>
+      <li style="--tone:#ff9280;--i:8"><button type="button" class="band wrap"><b data-t="L9">Hosting and launch</b><span><span data-t="L9p">The shop floor. Open all night, in every country.</span></span></button></li>
+    </ol>
+    <div class="wrap inside-end"><a class="btn hot big" href="what-you-pay-for.html" data-t="payLink">See all the work inside</a></div>
   </section>
 
   <section class="talk" id="talk" aria-labelledby="talkH">
@@ -432,7 +485,7 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
         </details>
         <details>
           <summary data-t="q4">What about the domain and hosting?</summary>
-          <p data-t="a4">They cost extra and are bought in your name, so they stay yours. I help you set them up.</p>
+          <p data-t="a4">They cost extra, and every package bill shows how much. They are bought in your name, so they stay yours. I help you set them up.</p>
         </details>
       </div>
     </div>
@@ -516,7 +569,7 @@ if (/^#(hero|campus-hook|hardware-lab|hardware-gallery|engineering-projects|clie
         <div class="langs" role="group" aria-label="Language"></div>
       </footer>
       <p class="giant" aria-hidden="true">MantejTech<sup>™</sup></p>
-      <p class="fine privacy" data-t="privacy">I keep what you write here only to reply to you. Visits are counted without cookies.</p>
+      <p class="fine privacy" data-t="privacy">I keep what you write here only to reply to you. This device remembers your number, so you type it once. Visits are counted without cookies.</p>
       <p class="fine"><span>© 2026 MantejTech. Earth images: NASA. Background films: Mixkit. Maps: Natural Earth, with borders as India shows them.</span> <button type="button" id="films" aria-pressed="false">Pause background videos</button></p>
     </div>
   </section>

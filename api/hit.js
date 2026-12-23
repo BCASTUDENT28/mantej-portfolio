@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { dayOf, hasStore, one, pipe } from './_lib/store.js';
 import { ipOf, readJson, sameSite, text } from './_lib/web.js';
 
-const EVENTS = new Set(['view', 'rates', 'bill', 'try', 'form', 'step2', 'step3', 'sent', 'call', 'wa', 'hello', 'meet', 'meetopen']);
+const EVENTS = new Set(['view', 'rates', 'bill', 'try', 'form', 'step2', 'step3', 'sent', 'call', 'wa', 'hello', 'meet', 'meetopen', 'price', 'share']);
 const PAGES = { '/': 'home', '/index.html': 'home', '/what-you-pay-for.html': 'what-you-pay-for', '/old.html': 'old' };
 const ROBOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|curl|wget|python|site check/i;
 const done = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });

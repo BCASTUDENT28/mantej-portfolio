@@ -47,7 +47,7 @@ async function fill() {
   for (let i = 0; i < 95; i++) {
     const key = `mt:day:${day(-i)}`, people = Math.round((26 - i * .16) * (.65 + rnd() * .7)), n = f => String(Math.round(people * f * (.8 + rnd() * .4)));
     run([['DEL', key], ['DEL', `mt:uv:${day(-i)}`], ['HSET', key, 'v', n(1.7), 'p:home', n(1.3), 'p:what-you-pay-for', n(.4), 's:direct', n(.3), 's:instagram.com', n(.34), 's:google', n(.2), 's:card', n(.08), 'd:phone', n(.72), 'd:computer', n(.22), 'd:tablet', n(.04),
-      'c:IN', n(.5), 'c:CA', n(.14), 'c:GB', n(.1), 'c:US', n(.1), 'c:AE', n(.06), 'c:AU', n(.04), 'c:DE', n(.03), 'e:rates', n(.55), 'e:form', n(.2), 'e:step2', n(.14), 'e:step3', n(.09), 'e:sent', n(.05), 'e:wa', n(.07), 'e:call', n(.03),
+      'c:IN', n(.5), 'c:CA', n(.14), 'c:GB', n(.1), 'c:US', n(.1), 'c:AE', n(.06), 'c:AU', n(.04), 'c:DE', n(.03), 'e:rates', n(.55), 'e:form', n(.2), 'e:step2', n(.14), 'e:step3', n(.09), 'e:sent', n(.05), 'e:wa', n(.07), 'e:call', n(.03), 'e:try', n(.31), 'e:price', n(.05), 'e:meetopen', n(.06), 'e:share', n(.02),
       ...Array.from({ length: 24 }, (_, h) => ['h:' + String(h).padStart(2, '0'), n(.02 + .06 * Math.exp(-(((h - 20) / 4) ** 2)))]).flat()]]);
     for (let k = 0; k < people; k++) run([['PFADD', `mt:uv:${day(-i)}`, String(k)]]);
   }

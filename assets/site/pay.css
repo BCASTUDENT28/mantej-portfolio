@@ -128,7 +128,9 @@
 .others ul{margin:14px 0 16px;font-size:19px;line-height:1.4}
 .others li{padding:11px 0;border-top:1.5px solid #0c111959}
 .others li:last-child{border-bottom:1.5px solid #0c111959}
-.others p{font-weight:600}
+.others li{display:flex;justify-content:space-between;gap:18px}.others li b{text-align:right}
+.others-sum{font-size:20px;font-weight:600}.others-sum b{font:900 34px/1 var(--big);margin-left:8px}.others-sum b:is([lang=hi],[lang=pa]){font-family:inherit;font-weight:700;font-size:25px}
+.others .small{margin-top:14px;font-weight:500}
 .paper{--cut:12px;position:relative;padding:34px 32px 44px;background:#fff;filter:drop-shadow(0 24px 34px #6d3f0059);transform:rotate(1.4deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--cut)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--cut)) 100%}
 .paper-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
 .paper-top b{font:800 24px/1 var(--big)}
