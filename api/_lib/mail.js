@@ -4,7 +4,7 @@
 import crypto from 'node:crypto';
 import { getJson, one, tooOften } from './store.js';
 
-const HOME = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'mantej.vercel.app'}`;
+const HOME = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'mantejtech.com'}`;
 const ADDRESS = /[^\s@<>"',;:=]+@[^\s@<>"',;:=]+\.[a-z]{2,}/i;
 // the values are found with spaces, quotes or "NAME=" around them
 export function mailKeys({ RESEND_API_KEY: k = '', ALERT_EMAIL: t = '', RESEND_FROM: f = '' } = process.env) {
@@ -42,7 +42,7 @@ async function send(mail, once) {
 // An alert to the owner. Pressing "reply" in the inbox writes to the client.
 export async function mailOwner(title, body, { path = '/admin', button = null, reply = '', once = crypto.randomUUID() } = {}) {
   const { key, to, from } = mailKeys(); if (!key || !to) return { ok: false, why: 'none' };
-  const buttons = [button && [button.text, button.url], ['Open in the panel', HOME + path]].filter(Boolean);
+  const buttons = [...[button].flat().map(b => b && [b.text, b.url]), ['Open in the panel', HOME + path]].filter(Boolean);
   return send({
     from: `MantejTech <${from || 'onboarding@resend.dev'}>`, to: [to], subject: title.replace(/\s+/g, ' ').slice(0, 150), html: page(title, body, buttons),
     text: [title, body, ...buttons.map(([label, url]) => `${label}: ${url}`)].join('\n\n'), ...(ADDRESS.test(reply) ? { reply_to: reply } : {}),

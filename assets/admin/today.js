@@ -5,6 +5,7 @@ import { replies, replySheet } from './replies.js';
 import { payDue, paySheet } from './quotes.js';
 import { trouble } from './work.js';
 import { spark } from './charts.js';
+import { coming, HOW, soon, start, timeOf, unsure, who as metWho, outcome } from './meets.js';
 
 const isOpen = l => l.stage !== 'won' && l.stage !== 'lost';
 const reply = name => replies().find(r => r.name === name);
@@ -12,8 +13,12 @@ const reply = name => replies().find(r => r.name === name);
 // every job in one list, most urgent first
 export function jobs() {
   const out = [], today = dayOf(), push = (rank, tone, ic, title, note, href, act) => out.push({ rank, tone, ic, title, note, href, act });
+  const met = coming(), booked = new Set(met.map(m => m.leadId));
+  for (const m of met) if (m.start - Date.now() < 20 * 36e5) push(m.start - Date.now() < 36e5 ? -1 : .2, 'now', 'meets', `Meeting with ${metWho(m)} ${soon(m)}`, [timeOf(m.start), HOW[m.how], landName(m.country), m.note].filter(Boolean).join(', '), '#meets', start(m));
+  for (const m of unsure()) push(2.2, '', 'meets', `Did you meet ${metWho(m)}?`, `${shortDay(dayOf(m.start))}, ${timeOf(m.start)}`, '#meets', [btn('Yes', () => outcome(m, 'done')), btn('No', () => outcome(m, 'missed'))]);
   for (const l of live('leads')) {
-    if (!l.seen) push(l.kind === 'call' ? 0 : 1, 'now', l.kind === 'call' ? 'call' : 'leads', l.kind === 'call' ? `${nameOf(l)} asked for a call` : `${nameOf(l)} is waiting for a reply`, [l.need, l.when && `best time: ${l.when.toLowerCase()}`, landName(l.country), ago(l.edited || l.at)].filter(Boolean).join(', '), '#leads/' + l.id, btn('Message', () => replySheet(l), { icon: l.phone ? 'wa' : 'mail' }));
+    if (!l.seen && l.kind === 'meet' && booked.has(l.id)) push(.4, 'now', 'leads', `${nameOf(l)} booked a meeting`, [l.when && `${l.when} India time`, landName(l.country), ago(l.edited || l.at)].filter(Boolean).join(', '), '#leads/' + l.id, btn('Message', () => replySheet(l), { icon: l.phone ? 'wa' : 'mail' }));
+    else if (!l.seen) push(l.kind === 'call' ? 0 : 1, 'now', l.kind === 'call' ? 'call' : 'leads', l.kind === 'call' ? `${nameOf(l)} asked for a call` : `${nameOf(l)} is waiting for a reply`, [l.need, l.when && `best time: ${l.when.toLowerCase()}`, landName(l.country), ago(l.edited || l.at)].filter(Boolean).join(', '), '#leads/' + l.id, btn('Message', () => replySheet(l), { icon: l.phone ? 'wa' : 'mail' }));
     else if (l.follow && l.follow <= today && isOpen(l)) push(l.follow < today ? 3 : 4, l.follow < today ? 'late' : '', 'clock', `Follow up with ${nameOf(l)}`, [`Due ${nearDay(l.follow)}`, l.need].filter(Boolean).join(', '), '#leads/' + l.id, [btn('Message', () => replySheet(l, l.stage === 'priced' ? reply('Gentle reminder') : undefined), { icon: l.phone ? 'wa' : 'mail' }), btn('Later', () => { change('leads', l.id, x => { x.follow = addDays(2); }); toast(`Moved to ${shortDay(addDays(2))}`); })]);
   }
   for (const q of live('quotes')) {

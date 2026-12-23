@@ -8,7 +8,7 @@ import { dayOf, getJson, hasStore, isLocal, items, note, one, pairs, pipe, setJs
 import { answer, readJson, sameSite, text } from './_lib/web.js';
 import { look } from './_lib/watch.js';
 
-const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost' };
+const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost', meets: 'meeting' };
 const bump = () => ['INCR', 'mt:rev'];
 const alerts = async () => { const ids = items(await one('HGETALL', 'mt:push')).map(s => s.id), t = telegramKeys(), m = mailKeys(); return { devices: ids.length, ids, telegram: !!(t.bot && t.chat), telegramSet: t.any, mail: !!(m.key && m.to), mailSet: m.any }; };
 
@@ -16,7 +16,7 @@ async function everything(session) {
   const got = await pipe([...SETS.map(s => ['HGETALL', `mt:${s}`]), ['HGETALL', 'mt:checks'], ['GET', 'mt:site'], ['GET', 'mt:business'], ['LRANGE', 'mt:log', 0, 149], ['GET', 'mt:rev'], ['GET', 'mt:auth']]);
   const out = {}; SETS.forEach((s, i) => { out[s] = items(got[i]); }); const rest = got.slice(SETS.length), read = v => { try { return JSON.parse(v); } catch { return null; } };
   const checks = pairs(rest[0]); for (const k in checks) checks[k] = read(checks[k]) || [];
-  return { ...out, checks, site: read(rest[1]) || cleanSite({}), business: read(rest[2]) || cleanBusiness({}), log: rest[3].map(read).filter(Boolean), rev: +rest[4] || 0, totp: !!read(rest[5])?.totp, alerts: await alerts(), me: session.id, local: isLocal(), today: dayOf() };
+  return { ...out, checks, site: read(rest[1]) || cleanSite({}), business: cleanBusiness(read(rest[2]) || {}), log: rest[3].map(read).filter(Boolean), rev: +rest[4] || 0, totp: !!read(rest[5])?.totp, alerts: await alerts(), me: session.id, local: isLocal(), today: dayOf() };
 }
 async function stats(days) {
   const list = Array.from({ length: days }, (_, i) => dayOf(Date.now() - (days - 1 - i) * 864e5));

@@ -51,6 +51,10 @@ export const PLANS = {
 
 export const SAY = {
   en: {
+    today: 'Today', tomorrow: 'Tomorrow', nextFree: 'Next free time: {t}', pickAny: 'Pick a time that suits you', yourClock: 'Free, 30 minutes. Times are on your clock ({z}).',
+    timesLoad: 'Finding free times…', timesFail: 'The times did not load. Press Call me back and I’ll call you.', noTimes: 'No free time right now. Press Call me back and I’ll find one.', taken: 'Someone just took that time. Please pick another.',
+    meetMany: 'You already have two meetings booked with me. Message me on WhatsApp to change one.', meetSlow: 'Too many tries. Please message me on WhatsApp.', booked: 'Booked!',
+    bookedWa: 'I’ll call you on WhatsApp at {n}.', bookedPhone: 'I’ll call you at {n}.', bookedVideo: 'I’ll send the video link to {n} before we start.', bookedJoin: 'Open the video link at that time. I’ll be there.', waBefore: 'Message me before that',
     from: 'From {p}', once: 'From {p}, one time', month: 'From {p} a month', mo: '/mo',
     choose: 'Choose this', chosen: 'You chose {b}, from {p}.', helpme: 'You asked me to help you choose.',
     here: 'You are here', yours: 'Your business', finding: 'Finding you on the map',
@@ -65,6 +69,10 @@ export const SAY = {
     clock: 'It’s {t} there and {m} for me.', same: 'It’s {t} for both of us.', ding: '{o} for {b}', now: 'just now', at: 'Find us in {c}',
   },
   hi: {
+    today: 'आज', tomorrow: 'कल', nextFree: 'अगला खाली समय: {t}', pickAny: 'जो समय ठीक लगे वह चुनें', yourClock: 'मुफ़्त, 30 मिनट। समय आपकी घड़ी के हिसाब से है ({z})।',
+    timesLoad: 'खाली समय देख रहा हूँ…', timesFail: 'समय नहीं खुल पाए। “मुझे कॉल करें” दबाएँ, मैं कॉल करूँगा।', noTimes: 'अभी कोई समय खाली नहीं है। “मुझे कॉल करें” दबाएँ, मैं समय निकालूँगा।', taken: 'यह समय अभी किसी ने ले लिया। दूसरा चुनें।',
+    meetMany: 'आपकी दो मीटिंग पहले से बुक हैं। बदलने के लिए WhatsApp पर मैसेज करें।', meetSlow: 'बहुत बार कोशिश हो गई। WhatsApp पर मैसेज करें।', booked: 'बुक हो गया!',
+    bookedWa: 'मैं {n} पर WhatsApp कॉल करूँगा।', bookedPhone: 'मैं {n} पर कॉल करूँगा।', bookedVideo: 'मीटिंग से पहले वीडियो लिंक {n} पर भेजूँगा।', bookedJoin: 'उस समय वीडियो लिंक खोलें। मैं वहीं मिलूँगा।', waBefore: 'उससे पहले मैसेज करें',
     from: '{p} से शुरू', once: '{p} से शुरू, एक बार', month: '{p} से शुरू, हर महीने', mo: '/महीना',
     choose: 'यह चुनें', chosen: 'आपने चुना: {b}, {p} से शुरू।', helpme: 'आपने कहा कि मैं चुनने में मदद करूँ।',
     here: 'आप यहाँ हैं', yours: 'आपका बिज़नेस', finding: 'नक्शे पर आपको ढूँढ रहा हूँ',
@@ -78,6 +86,10 @@ export const SAY = {
     clock: 'वहाँ {t} बजे हैं और मेरे यहाँ {m}।', same: 'हम दोनों के यहाँ {t} बजे हैं।', ding: '{o}: {b}', now: 'अभी-अभी', at: 'पता: {c}',
   },
   pa: {
+    today: 'ਅੱਜ', tomorrow: 'ਕੱਲ੍ਹ', nextFree: 'ਅਗਲਾ ਖਾਲੀ ਸਮਾਂ: {t}', pickAny: 'ਜੋ ਸਮਾਂ ਠੀਕ ਲੱਗੇ ਉਹ ਚੁਣੋ', yourClock: 'ਮੁਫ਼ਤ, 30 ਮਿੰਟ। ਸਮਾਂ ਤੁਹਾਡੀ ਘੜੀ ਦੇ ਹਿਸਾਬ ਨਾਲ ਹੈ ({z})।',
+    timesLoad: 'ਖਾਲੀ ਸਮਾਂ ਦੇਖ ਰਿਹਾ ਹਾਂ…', timesFail: 'ਸਮੇਂ ਨਹੀਂ ਖੁੱਲ੍ਹੇ। “ਮੈਨੂੰ ਕਾਲ ਕਰੋ” ਦਬਾਓ, ਮੈਂ ਕਾਲ ਕਰਾਂਗਾ।', noTimes: 'ਹੁਣ ਕੋਈ ਸਮਾਂ ਖਾਲੀ ਨਹੀਂ। “ਮੈਨੂੰ ਕਾਲ ਕਰੋ” ਦਬਾਓ, ਮੈਂ ਸਮਾਂ ਕੱਢਾਂਗਾ।', taken: 'ਇਹ ਸਮਾਂ ਹੁਣੇ ਕਿਸੇ ਨੇ ਲੈ ਲਿਆ। ਹੋਰ ਚੁਣੋ।',
+    meetMany: 'ਤੁਹਾਡੀਆਂ ਦੋ ਮੀਟਿੰਗਾਂ ਪਹਿਲਾਂ ਹੀ ਬੁੱਕ ਹਨ। ਬਦਲਣ ਲਈ WhatsApp ’ਤੇ ਮੈਸੇਜ ਕਰੋ।', meetSlow: 'ਬਹੁਤ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਹੋ ਗਈ। WhatsApp ’ਤੇ ਮੈਸੇਜ ਕਰੋ।', booked: 'ਬੁੱਕ ਹੋ ਗਿਆ!',
+    bookedWa: 'ਮੈਂ {n} ’ਤੇ WhatsApp ਕਾਲ ਕਰਾਂਗਾ।', bookedPhone: 'ਮੈਂ {n} ’ਤੇ ਕਾਲ ਕਰਾਂਗਾ।', bookedVideo: 'ਮੀਟਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਵੀਡੀਓ ਲਿੰਕ {n} ’ਤੇ ਭੇਜਾਂਗਾ।', bookedJoin: 'ਉਸ ਸਮੇਂ ਵੀਡੀਓ ਲਿੰਕ ਖੋਲ੍ਹੋ। ਮੈਂ ਉੱਥੇ ਮਿਲਾਂਗਾ।', waBefore: 'ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਮੈਸੇਜ ਕਰੋ',
     from: '{p} ਤੋਂ ਸ਼ੁਰੂ', once: '{p} ਤੋਂ ਸ਼ੁਰੂ, ਇੱਕ ਵਾਰ', month: '{p} ਤੋਂ ਸ਼ੁਰੂ, ਹਰ ਮਹੀਨੇ', mo: '/ਮਹੀਨਾ',
     choose: 'ਇਹ ਚੁਣੋ', chosen: 'ਤੁਸੀਂ ਚੁਣਿਆ: {b}, {p} ਤੋਂ ਸ਼ੁਰੂ।', helpme: 'ਤੁਸੀਂ ਕਿਹਾ ਕਿ ਮੈਂ ਚੁਣਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂ।',
     here: 'ਤੁਸੀਂ ਇੱਥੇ ਹੋ', yours: 'ਤੁਹਾਡਾ ਬਿਜ਼ਨਸ', finding: 'ਨਕਸ਼ੇ ’ਤੇ ਤੁਹਾਨੂੰ ਲੱਭ ਰਿਹਾ ਹਾਂ',
@@ -95,6 +107,8 @@ export const SAY = {
 // Text that sits in index.html, matched by data-t
 export const PAGE = {
   hi: {
+    meet: 'मीटिंग बुक करें', meetFree: 'मुफ़्त 30 मिनट की मीटिंग बुक करें', talkH: 'बात करते हैं। समय चुनें।', talkP: 'मेरे साथ 30 मिनट की मुफ़्त मीटिंग, WhatsApp, फोन या वीडियो पर। मैं खाली हूँ तो एक घंटे के अंदर भी हो सकती है।', talkAll: 'सारे खाली समय देखें',
+    mH: 'समय चुनें', mHow: 'बात कैसे करें?', h0: 'WhatsApp कॉल', h1: 'फोन कॉल', h2: 'वीडियो कॉल', mAbout: 'किस बारे में बात करनी है?', mGo: 'यह समय बुक करें', mOther: 'दूसरा समय', mCal: 'मेरे कैलेंडर में डालें', mJoin: 'वीडियो लिंक खोलें',
     work: 'काम', rates: 'दाम', about: 'मेरे बारे में', cta: 'मेरी वेबसाइट बनाओ', call: 'मुझे कॉल करें', wa: 'WhatsApp',
     intro: 'मैं मनतेज सिंह हूँ। मैं दुकानों और बिज़नेस के लिए वेबसाइट और ऑनलाइन दुकान बनाता हूँ, और ग्राहक लाने वाले ads चलाता हूँ।',
     helloLead: 'अपना नंबर या ईमेल छोड़ दें। पहला मैसेज मैं करूँगा।', helloGo: 'मुझे मैसेज करें', helloSkip: 'पहले वेबसाइट देखूँ', wrong: 'देश बदलें',
@@ -128,6 +142,8 @@ export const PAGE = {
     worldH: 'पूरी दुनिया के लिए बना', worldP: 'अपना देश दबाएँ और अपने दाम और समय देखें।', wAll: 'सारे दाम देखें', wWhole: 'पूरी दुनिया',
   },
   pa: {
+    meet: 'ਮੀਟਿੰਗ ਬੁੱਕ ਕਰੋ', meetFree: 'ਮੁਫ਼ਤ 30 ਮਿੰਟ ਦੀ ਮੀਟਿੰਗ ਬੁੱਕ ਕਰੋ', talkH: 'ਗੱਲ ਕਰਦੇ ਹਾਂ। ਸਮਾਂ ਚੁਣੋ।', talkP: 'ਮੇਰੇ ਨਾਲ 30 ਮਿੰਟ ਦੀ ਮੁਫ਼ਤ ਮੀਟਿੰਗ, WhatsApp, ਫੋਨ ਜਾਂ ਵੀਡੀਓ ’ਤੇ। ਮੈਂ ਖਾਲੀ ਹਾਂ ਤਾਂ ਇੱਕ ਘੰਟੇ ਦੇ ਅੰਦਰ ਵੀ ਹੋ ਸਕਦੀ ਹੈ।', talkAll: 'ਸਾਰੇ ਖਾਲੀ ਸਮੇਂ ਦੇਖੋ',
+    mH: 'ਸਮਾਂ ਚੁਣੋ', mHow: 'ਗੱਲ ਕਿਵੇਂ ਕਰੀਏ?', h0: 'WhatsApp ਕਾਲ', h1: 'ਫੋਨ ਕਾਲ', h2: 'ਵੀਡੀਓ ਕਾਲ', mAbout: 'ਕਿਸ ਬਾਰੇ ਗੱਲ ਕਰਨੀ ਹੈ?', mGo: 'ਇਹ ਸਮਾਂ ਬੁੱਕ ਕਰੋ', mOther: 'ਹੋਰ ਸਮਾਂ', mCal: 'ਮੇਰੇ ਕੈਲੰਡਰ ਵਿੱਚ ਪਾਓ', mJoin: 'ਵੀਡੀਓ ਲਿੰਕ ਖੋਲ੍ਹੋ',
     work: 'ਕੰਮ', rates: 'ਰੇਟ', about: 'ਮੇਰੇ ਬਾਰੇ', cta: 'ਮੇਰੀ ਵੈੱਬਸਾਈਟ ਬਣਾਓ', call: 'ਮੈਨੂੰ ਕਾਲ ਕਰੋ', wa: 'WhatsApp',
     intro: 'ਮੈਂ ਮਨਤੇਜ ਸਿੰਘ ਹਾਂ। ਮੈਂ ਦੁਕਾਨਾਂ ਅਤੇ ਬਿਜ਼ਨਸਾਂ ਲਈ ਵੈੱਬਸਾਈਟਾਂ ਅਤੇ ਆਨਲਾਈਨ ਦੁਕਾਨਾਂ ਬਣਾਉਂਦਾ ਹਾਂ, ਅਤੇ ਗਾਹਕ ਲਿਆਉਣ ਵਾਲੇ ads ਚਲਾਉਂਦਾ ਹਾਂ।',
     helloLead: 'ਆਪਣਾ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਛੱਡ ਦਿਓ। ਪਹਿਲਾ ਮੈਸੇਜ ਮੈਂ ਕਰਾਂਗਾ।', helloGo: 'ਮੈਨੂੰ ਮੈਸੇਜ ਕਰੋ', helloSkip: 'ਪਹਿਲਾਂ ਵੈੱਬਸਾਈਟ ਦੇਖਾਂ', wrong: 'ਦੇਸ਼ ਬਦਲੋ',

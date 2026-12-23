@@ -26,7 +26,7 @@
   "bugs": {
     "url": "https://github.com/BCASTUDENT28/mantej-portfolio/issues"
   },
-  "homepage": "https://mantej.vercel.app",
+  "homepage": "https://mantejtech.com",
   "dependencies": {
     "mongodb": "^7.10.1"
   }

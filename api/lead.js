@@ -1,22 +1,13 @@
 // Every form, call request and welcome message: saved in the panel first, then an alert to the owner's phone.
-import crypto from 'node:crypto';
+import { keep, tooMany } from './_lib/keep.js';
 import { mailOwner, mailThanks } from './_lib/mail.js';
 import { pushAll, telegram } from './_lib/push.js';
-import { RECORDS } from './_lib/records.js';
-import { hasStore, items, note, one, pipe, tooOften } from './_lib/store.js';
+import { hasStore } from './_lib/store.js';
 import { answer, ipOf, readJson, sameSite, text } from './_lib/web.js';
 
 const TITLES = { order: 'NEW ORDER', call: 'CALL ME BACK', hello: 'NEW VISITOR LEFT A CONTACT' };
 const DID = { order: 'Sent the order form', call: 'Asked for a call', hello: 'Left a contact on the welcome screen' };
 const LANGS = { en: 'English', hi: 'Hindi', pa: 'Punjabi' };
-const recent = new Map();
-
-function tooMany(ip) {
-  const now = Date.now(), list = (recent.get(ip) || []).filter(t => now - t < 10 * 60e3);
-  list.push(now); recent.set(ip, list);
-  if (recent.size > 2000) recent.clear();
-  return list.length > 6;
-}
 
 export function compose(d, seenAt = '') {
   const lines = [TITLES[d.kind]];
@@ -25,23 +16,6 @@ export function compose(d, seenAt = '') {
   add('WhatsApp or phone', d.phone); add('Email', d.email); add('Best time to call', d.when); add('Their clock', d.clock);
   add('Country', d.country + (seenAt ? ` (address says ${seenAt})` : '')); add('Language', LANGS[d.lang]); add('Note', d.note);
   return lines.join('\n');
-}
-
-// Saves the enquiry. Someone who writes again is added to their own open enquiry, never on top of it.
-async function keep(raw, d) {
-  if (await tooOften('lead:all', 200, 3600)) throw new Error('Too many enquiries in one hour');
-  const now = Date.now(), detail = [d.need && `Needs: ${d.need}`, d.when && `Best time: ${d.when}`, d.note].filter(Boolean).join('\n');
-  const line = { at: now, text: DID[d.kind] + (detail ? `\n${detail}` : '') };
-  const fresh = RECORDS.leads({ ...d, country: raw.code, plan: raw.plan, zone: raw.zone, from: raw.from, stage: 'new', history: [line] });
-  const old = items(await one('HGETALL', 'mt:leads')).filter(l => !l.trash && !['won', 'lost'].includes(l.stage) && ((d.phone && l.phone === d.phone) || (d.email && l.email.toLowerCase() === d.email.toLowerCase()))).sort((a, b) => b.at - a.at)[0];
-  let lead;
-  if (old) {
-    const gaps = Object.fromEntries(Object.entries(fresh).filter(([k, v]) => v && ['name', 'business', 'city', 'country', 'need', 'plan', 'phone', 'email', 'when', 'zone', 'note'].includes(k) && (old[k] === '' || old[k] == null)));
-    lead = { ...old, ...gaps, kind: d.kind === 'hello' ? old.kind : d.kind, seen: false, rev: old.rev + 1, edited: now, history: [...old.history, line].slice(-300) };
-    if (d.kind === 'order' && fresh.need) Object.assign(lead, { need: fresh.need, plan: fresh.plan });
-  } else lead = { ...fresh, id: crypto.randomBytes(9).toString('base64url'), rev: 1, at: now, edited: now };
-  await pipe([['HSET', 'mt:leads', lead.id, JSON.stringify(lead)], ...note(`${old ? 'Wrote again' : 'New enquiry'}: ${lead.business || lead.name || lead.phone || lead.email}`), ['INCR', 'mt:rev']]);
-  return lead;
 }
 
 export async function POST(request) {
@@ -67,7 +41,7 @@ export async function POST(request) {
   if (process.env.LEAD_LOG) console.log(`\n${message}\n`);
 
   let lead = null;
-  if (hasStore()) try { lead = await keep(raw, d); } catch (e) { console.error('Enquiry not saved:', e.message); }
+  if (hasStore()) try { lead = await keep(raw, d, DID[d.kind]); } catch (e) { console.error('Enquiry not saved:', e.message); }
   const button = d.phone ? { text: 'Reply on WhatsApp', url: `https://wa.me/${d.phone.replace('+', '')}` } : null;
   const title = { order: 'New order', call: 'Call me back', hello: 'New contact' }[d.kind] + (d.business || d.name ? `: ${d.business || d.name}` : '');
   const [devices, tg, email] = await Promise.all([

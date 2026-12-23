@@ -1,5 +1,6 @@
 // Once each morning (Vercel starts it): looks at client websites and sends one message with today's work
 import { mailOwner } from './_lib/mail.js';
+import { clock, HOW } from './_lib/meet.js';
 import { pushAll, telegram } from './_lib/push.js';
 import { dayOf, hasStore, items, note, one, pairs, pipe } from './_lib/store.js';
 import { answer } from './_lib/web.js';
@@ -10,11 +11,12 @@ export async function GET(request) {
   if (secret ? request.headers.get('authorization') !== `Bearer ${secret}` : hour < 3 || hour > 4) return answer({ ok: false }, 401);
   if (!hasStore()) return answer({ ok: false }, 503);
   const today = dayOf(); if (!(await one('SET', `mt:morning:${today}`, 1, 'EX', 172800, 'NX'))) return answer({ ok: true, again: true }); // once a day, whoever asks
-  const got = await pipe([['HGETALL', 'mt:leads'], ['HGETALL', 'mt:projects'], ['HGETALL', 'mt:sites'], ['HGETALL', 'mt:checks']]);
+  const got = await pipe([['HGETALL', 'mt:leads'], ['HGETALL', 'mt:projects'], ['HGETALL', 'mt:sites'], ['HGETALL', 'mt:checks'], ['HGETALL', 'mt:meets']]);
   const [leads, projects, sites] = got.slice(0, 3).map(l => items(l).filter(x => !x.trash)), old = pairs(got[3]), lines = [], soon = dayOf(Date.now() + 14 * 864e5);
   const seen = await Promise.all(sites.filter(s => s.watch && s.url).slice(0, 25).map(async s => [s, await look(s.url)]));
   if (seen.length) await one('HSET', 'mt:checks', ...seen.flatMap(([s, c]) => { let had = []; try { had = JSON.parse(old[s.id] || '[]'); } catch { /* start again */ } return [s.id, JSON.stringify([c, ...had].slice(0, 40))]; }));
   const say = (n, one1, many) => { if (n) lines.push(n === 1 ? one1 : many.replace('#', n)); };
+  for (const m of items(got[4]).filter(m => !m.trash && m.state === 'on' && dayOf(m.start) === today && m.start > Date.now()).sort((a, b) => a.start - b.start)) lines.push(`Meeting at ${clock(m.start)}: ${m.name || m.phone || m.email} (${HOW[m.how]})`);
   say(leads.filter(l => !l.seen).length, '1 enquiry is waiting', '# enquiries are waiting');
   say(leads.filter(l => l.follow && l.follow <= today && !['won', 'lost'].includes(l.stage)).length, '1 follow-up today', '# follow-ups today');
   say(projects.filter(p => p.due && p.due <= today && p.stage !== 'live').length, '1 project is due', '# projects are due');

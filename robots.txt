@@ -5,4 +5,4 @@ Disallow: /q
 Disallow: /quote.html
 Disallow: /api/
 
-Sitemap: https://mantej.vercel.app/sitemap.xml
+Sitemap: https://mantejtech.com/sitemap.xml

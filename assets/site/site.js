@@ -1,6 +1,7 @@
 import { createEarth } from './earth.js';
 import { CITIES } from './cities.js';
 import { dress, hit, mail, owner, phone, settled, source, word } from './live.js';
+import { createMeet } from './meet.js';
 import { createBorders, createWorld, loadShapes, outline } from './maps.js';
 import { clockOf, COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
 import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY, TRADES } from './words.js';
@@ -22,7 +23,7 @@ const small = matchMedia('(max-width: 900px)');
 root.classList.add('js');
 
 /* ---------- language ---------- */
-let lang = LANGS[store.get('lang')] ? store.get('lang') : 'en';
+let meeting = null, lang = LANGS[store.get('lang')] ? store.get('lang') : 'en';
 const fill = (s, v = {}) => s.replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
 const say = (k, v) => fill(SAY[lang][k] ?? SAY.en[k], v);
 const put = (n, text) => { n.textContent = text; n.lang = lang; return n; };
@@ -68,7 +69,7 @@ function words() {
   put($('#loadSay'), say('finding')); put($('b', helloPin), place.city ? say('here') : countryName(place.code, lang));
   put($('b', here), place.city ? say('here') : countryName(place.code, lang));
   put($('#films'), say(filmsOff ? 'play' : 'pause'));
-  drawRates(tab, tier, true); showNeed(); label(); tryOut(); clocks();
+  drawRates(tab, tier, true); showNeed(); label(); tryOut(); clocks(); meeting?.draw();
 }
 function setLang(l) {
   lang = l; store.set('lang', l);
@@ -445,12 +446,13 @@ function contactOf(c) {
 }
 
 /* ---------- sending: my phone first, then email, then WhatsApp, so nothing gets lost ---------- */
+const about = () => ({ lang, from: source, code: place.code, zone: zone(), country: countryName(place.code) });
 async function deliver(d) {
-  const body = { ...d, lang, from: source, code: place.code, zone: zone(), country: countryName(place.code), clock: `${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} ${zone()}` };
+  const body = { ...d, ...about(), clock: `${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} ${zone()}` };
   const post = (url, b) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b), signal: AbortSignal.timeout(10000) });
   hit(d.kind === 'order' ? 'sent' : d.kind); let saved = false;
   try { const r = await post('/api/lead', body), j = await r.json(); saved = r.ok && j.ok; if (saved && j.alerted !== false) return true; } catch { /* next way */ }
-  if (location.hostname === 'mantej.vercel.app') { // also when it was saved but no alert reached the phone
+  if (/^(www\.)?mantejtech\.com$|^mantej\.vercel\.app$/.test(location.hostname)) { // also when it was saved but no alert reached the phone
     try { const r = await post(`https://formsubmit.co/ajax/${mail(EMAIL)}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
   }
   return saved;
@@ -526,6 +528,9 @@ callForm.addEventListener('submit', async e => {
   callForm.hidden = true; callDone.hidden = false; $('h2', callDone).focus();
 });
 
+/* ---------- book a meeting ---------- */
+meeting = createMeet({ $, $$, el, put, say, contactOf, wa, hit, calm: reduce, lang: () => lang, place: () => place, body: about });
+
 /* ---------- welcome, first visit only ---------- */
 const hello = $('#hello'), helloForm = $('#helloForm'), helloDone = $('#helloDone');
 $('#helloSkip').addEventListener('click', () => hello.close());
@@ -559,7 +564,8 @@ begin();
 
 /* ---------- menu: mark the current section ---------- */
 const links = $$('.top nav a[href^="#"]:not(.btn)');
-if (new URLSearchParams(location.search).has('call')) $('.top [data-call]').click();
+if (new URLSearchParams(location.search).has('call')) $('[data-call]').click();
+if (new URLSearchParams(location.search).has('meet')) meeting.open();
 if (new URLSearchParams(location.search).get('need')) { const n = new URLSearchParams(location.search).get('need'); if (/^(web:[0-4]|ads:[0-2]|auto:[0-2])$/.test(n)) want(n); }
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
 ['top', 'services', 'work', 'shops', 'try', 'about', 'world', 'rates', 'know', 'order', 'end'].forEach(id => spy.observe($('#' + id)));

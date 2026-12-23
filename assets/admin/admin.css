@@ -183,3 +183,7 @@ dialog{color:inherit}.sheet{width:min(620px,calc(100vw - 24px));max-width:none;m
 @media (prefers-reduced-motion:no-preference){.sheet[open],.palette[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(14px)}}.toasts p{animation:up .22s}}
 @media (forced-colors:active){.pill::before,.fresh,.bars i,.meter i,.day i{forced-color-adjust:none}}
 @media print{body>*{display:none!important}.print{display:block!important}html{background:#fff}@page{margin:16mm}}
+/* meetings */
+.meets{display:grid}.meet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--hair)}.meet:first-child{border-top:0}
+.meet .at{flex:none;width:84px}.meet .at b{display:block;font-size:18px;white-space:nowrap}.meet small{display:block;color:var(--soft)}.meet .who{flex:1 1 180px;min-width:0}.meet .who>a,.meet .who>b{font-weight:600}.meet .who p{margin-top:4px;white-space:pre-line}
+.chips[aria-label=Days]{flex-wrap:wrap;overflow:visible}

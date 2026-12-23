@@ -34,7 +34,7 @@ export async function pushAll(message) {
     try {
       const r = await fetch(s.sub.endpoint, {
         method: 'POST', signal: AbortSignal.timeout(6000), body: encrypt(JSON.stringify(message), s.sub),
-        headers: { TTL: '86400', Urgency: 'high', 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Authorization: `vapid t=${token(s.sub.endpoint, keys, 'https://mantej.vercel.app')}, k=${keys.pub}` },
+        headers: { TTL: '86400', Urgency: 'high', 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Authorization: `vapid t=${token(s.sub.endpoint, keys, 'https://mantejtech.com')}, k=${keys.pub}` },
       });
       if (r.status === 404 || r.status === 410) gone.push(s.id); return r.ok;
     } catch { return false; }
@@ -61,12 +61,12 @@ export async function telegramCheck() {
     return c.got ? { ok: true, bot: name, to: c.got.title || c.got.first_name || '' } : { ok: false, why: 'chat', bot: name };
   } catch { return { ok: false, why: 'down' }; } // the reason is not logged: the address holds the token
 }
-export async function telegram(text, button) {
+export async function telegram(text, buttons) {
   const { bot, chat } = telegramKeys(); if (!bot || !chat) return false;
   try {
     const r = await fetch(`https://api.telegram.org/bot${bot}/sendMessage`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ chat_id: chat, text, ...(button ? { reply_markup: { inline_keyboard: [[button]] } } : {}) }),
+      body: JSON.stringify({ chat_id: chat, text, ...(buttons ? { reply_markup: { inline_keyboard: [buttons].flat().map(b => [b]) } } : {}) }),
     });
     if (!r.ok) throw new Error(`Telegram answered ${r.status}`); return true;
   } catch (e) { console.error('Telegram alert failed:', String(e.message).replaceAll(bot, '***')); return false; }

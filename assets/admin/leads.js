@@ -9,7 +9,7 @@ import { sums } from '../quote/paper.js';
 const V = { stage: 'open', q: '', mode: 'list', sort: 'new', ...store.get('leads'), q: '' };
 const keep = () => store.set('leads', { ...V, q: '' });
 const isOpen = l => l.stage !== 'won' && l.stage !== 'lost';
-const KIND = { order: 'Order form', call: 'Asked for a call', hello: 'Welcome screen', manual: 'Added by you' };
+const KIND = { order: 'Order form', call: 'Asked for a call', hello: 'Welcome screen', meet: 'Booked a meeting', manual: 'Added by you' };
 export const guess = l => l.value || (l.plan != null ? +pricesFor(l.country || 'IN').show(l.plan).replace(/[^\d.]/g, '') : 0);
 const hay = l => [l.name, l.business, l.city, landName(l.country), l.need, l.phone, l.email, l.tags?.join(' '), l.note, l.notes?.map(n => n.text).join(' ')].join(' ').toLowerCase();
 export const waiting = () => live('leads').filter(l => !l.seen).length;
@@ -77,7 +77,7 @@ function detail(id) {
   return [h('header', { class: 'top-line' }, iconBtn('back', 'Back to the list', () => to('leads'), { kind: 'back' }), h('div', { class: 'name' }, h('h2', { tabindex: -1 }, nameOf(l)), h('p', null, [l.business && l.name, l.city, landName(l.country)].filter(Boolean).join(', '))), land,
       iconBtn('more', 'More', e => menu(e.currentTarget, [{ label: 'Save to phone contacts', icon: 'person', run: () => saveFile(`${nameOf(l)}.vcf`, vcard(l), 'text/vcard') }, { label: 'Copy all details', icon: 'copy', run: () => copy([nameOf(l), l.name, l.phone, l.email, [l.city, landName(l.country)].join(' '), l.need, l.note].filter(Boolean).join('\n')) }, l.follow && { label: 'Put follow-up in my calendar', icon: 'cal', run: () => saveFile('follow-up.ics', ics(l), 'text/calendar') }, { label: 'Mark as not read', icon: 'eye', run: () => { to('leads'); change('leads', id, x => { x.seen = false; }); } }, { label: 'Move to bin', icon: 'bin', bad: true, run: () => { to('leads'); toBin('leads', id, nameOf(l)); } }]))),
     h('div', { class: 'row acts' }, (l.phone || l.email) && btn('Send a message', () => replySheet(l), { kind: 'hot', icon: l.phone ? 'wa' : 'mail' }), l.phone && go('Call', 'tel:' + l.phone, { icon: 'call', onclick: () => change('leads', id, x => { history(x, 'Called'); if (x.stage === 'new') x.stage = 'talking'; }) }), btn('Make a quote', () => to('quotes/new/' + id), { icon: 'quotes' })),
-    c && h('p', { class: 'their-time ' + (c.good ? 'good' : '') }, icon('clock'), h('span', null, `It is ${c.text} there. ${c.good ? 'Good time to call.' : c.hour < 9 ? 'Early. Send a message instead.' : 'Late. Send a message instead.'}`, l.when && ` They asked for: ${l.when.toLowerCase()}.`)),
+    c && h('p', { class: 'their-time ' + (c.good ? 'good' : '') }, icon('clock'), h('span', null, `It is ${c.text} there. ${c.good ? 'Good time to call.' : c.hour < 9 ? 'Early. Send a message instead.' : 'Late. Send a message instead.'}`, l.when && (l.kind === 'meet' ? ` Meeting: ${l.when} India time.` : ` They asked for: ${l.when.toLowerCase()}.`))),
     l.example && h('p', { class: 'warn' }, 'This is an example, not a real client.'),
     twins.length > 0 && h('p', { class: 'warn' }, 'Same number or email: ', twins.map(t => h('a', { href: '#leads/' + t.id }, `${nameOf(t)} (${STAGES[t.stage]})`))),
     section('Stage', chips(Object.entries(STAGES), l.stage, v => stageTo(l, v), 'Move to')),

@@ -19,12 +19,13 @@ const line = shape({ at: time, text: long(1500) });
 
 export const STAGES = ['new', 'talking', 'priced', 'won', 'lost'];
 export const RECORDS = {
-  leads: shape({ kind: pick(['order', 'call', 'hello', 'manual'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 10), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
+  leads: shape({ kind: pick(['order', 'call', 'hello', 'manual', 'meet'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 10), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
   quotes: shape({ leadId: id, no: str(30), status: pick(['draft', 'sent', 'accepted', 'declined']), lang, money, name: str(80), business: str(100), phone, email, country: code, title: str(120), intro: long(1200), items: many(shape({ name: str(120), note: long(1200), qty: num(0, 9999, 1), price: num(0, 1e9, 0) }), 40), off: num(0, 1e9, 0), taxName: str(20), tax: num(0, 100, 0), days: str(40), until: day, parts: many(shape({ name: str(60), pct: num(0, 100, 0) }), 8), terms: long(3000), payments: many(shape({ at: day, amount: num(0, 1e9, 0), how: str(40), note: str(120) }), 60), sentAt: time, trash: time, example: yes }),
   projects: shape({ leadId: id, quoteId: id, name: str(120), client: str(100), stage: pick(['next', 'building', 'review', 'live', 'paused']), due: day, share: yes, live: link(300), draft: link(300), note: long(4000), jobs: many(shape({ text: str(160), done: yes }), 80), trash: time, example: yes }),
   sites: shape({ name: str(100), url: link(300), watch: yes, domainEnds: day, careEnds: day, note: long(1000), leadId: id, trash: time, example: yes }),
   replies: shape({ name: str(60), en: long(1500), hi: long(1500), pa: long(1500), order: int(0, 999, 0), trash: time }),
   links: shape({ name: str(60), from: v => text(v, 40).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''), page: pick(['/', '/what-you-pay-for.html']), trash: time }),
+  meets: shape({ leadId: id, start: time, mins: int(5, 240, 30), how: pick(['wa', 'phone', 'video']), state: pick(['on', 'done', 'missed', 'off']), name: str(80), phone, email, country: code, zone: str(60), lang, note: long(1000), trash: time, example: yes }),
   costs: shape({ at: day, name: str(100), amount: num(0, 1e9, 0), money, trash: time, example: yes }),
 };
 
@@ -37,5 +38,10 @@ export const cleanSite = shape({
   prices, texts, offer: shape({ on: yes, text: three(160), until: day }), notice: shape({ on: yes, text: three(300), until: day }),
   whatsapp: v => { const p = text(v, 20).replace(/\D/g, ''); return p.length >= 8 && p.length <= 15 ? p : ''; }, email, hide: v => (Array.isArray(v) ? SECTIONS.filter(s => v.includes(s)) : []), hello: v => v !== false,
 });
+// When people can book a meeting, in India time. "from" and "to" are minutes after midnight, "notice" is the shortest warning.
+export const cleanMeet = shape({
+  on: v => v !== false, days: v => (Array.isArray(v) ? [0, 1, 2, 3, 4, 5, 6].filter(d => v.includes(d)) : [0, 1, 2, 3, 4, 5, 6]), from: int(0, 1425, 600), to: int(15, 1440, 1320),
+  mins: v => ([15, 30, 60].includes(v) ? v : 30), notice: int(0, 10080, 30), ahead: int(1, 60, 14), link: link(300), off: v => (Array.isArray(v) ? [...new Set(v.map(day).filter(Boolean))].sort().slice(-60) : []),
+});
 // Used on quotes and in the panel
-export const cleanBusiness = shape({ name: str(80), owner: str(80), address: long(400), taxId: str(40), upi: v => (/^[\w.-]{2,64}@[a-zA-Z][\w.-]{1,40}$/.test(text(v, 110)) ? text(v, 110) : ''), payOther: long(1200), terms: long(3000), goal: num(0, 1e9), goalMoney: money });
+export const cleanBusiness = shape({ name: str(80), owner: str(80), address: long(400), taxId: str(40), upi: v => (/^[\w.-]{2,64}@[a-zA-Z][\w.-]{1,40}$/.test(text(v, 110)) ? text(v, 110) : ''), payOther: long(1200), terms: long(3000), goal: num(0, 1e9), goalMoney: money, meet: cleanMeet });
