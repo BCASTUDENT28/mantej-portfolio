@@ -1,6 +1,6 @@
 import { createEarth } from './earth.js';
 import { CITIES } from './cities.js';
-import { dress, hit, mail, owner, phone, settled, source, word } from './live.js';
+import { dress, hit, mail, owner, phone, quiet, settled, source, word } from './live.js';
 import { createMeet } from './meet.js';
 import { createBorders, createWorld, loadShapes, outline } from './maps.js';
 import { clockOf, COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
@@ -570,7 +570,7 @@ async function sendFrom(form, box, d) {
   const [h, p, link] = [$('h2', box), $('.lead', box), $('.wa', box)];
   put(h, say(ok ? (d.kind === 'call' ? 'sentCall' : 'sent') : 'tap')); put(p, ok ? say('sentBody', { n: d.phone || d.email }) : say('tapBody'));
   put(link, say(ok ? 'voice' : 'openWa')); link.hidden = ok && d.kind !== 'order';
-  link.href = wa(ok ? `Hi Mantej${d.name ? `, ${d.name} here` : ''}${d.name && d.business ? ' from ' + d.business : ''}. I just filled your form.` : letter(d));
+  quiet(link, wa(ok ? `Hi Mantej${d.name ? `, ${d.name} here` : ''}${d.name && d.business ? ' from ' + d.business : ''}. I just filled your form.` : letter(d)));
   return ok;
 }
 
@@ -626,7 +626,7 @@ callForm.addEventListener('submit', async e => {
 });
 
 /* ---------- book a meeting ---------- */
-meeting = createMeet({ $, $$, el, put, say, contactOf, wa, hit, calm: reduce, lang: () => lang, place: () => place, body: about });
+meeting = createMeet({ $, $$, el, put, say, contactOf, wa, quiet, hit, calm: reduce, lang: () => lang, place: () => place, body: about });
 
 /* ---------- welcome, first visit only ---------- */
 const hello = $('#hello'), helloForm = $('#helloForm'), helloDone = $('#helloDone');

@@ -25,7 +25,7 @@ function send(e) {
 }
 function start(before = []) {
   if (on) return; on = true;
-  document.querySelectorAll('form,dialog,.done,.ask,[data-biz]').forEach(n => n.setAttribute('data-clarity-mask', 'true')); // names and numbers stay out of the recordings
+  document.querySelectorAll('form,dialog,.done,.ask,.drop,[data-biz]').forEach(n => n.setAttribute('data-clarity-mask', 'true')); // names and numbers stay out of the recordings
   if (ids.clarity) {
     window.clarity ||= function () { (window.clarity.q ||= []).push(arguments); };
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); script('https://www.clarity.ms/tag/' + ids.clarity);

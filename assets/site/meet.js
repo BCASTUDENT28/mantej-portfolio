@@ -1,5 +1,5 @@
 // Booking a meeting: the nearest free times on the page, and the window where one is picked. Times are always the visitor's own.
-export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, wa, hit, calm }) {
+export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, wa, quiet, hit, calm }) {
   const box = $('#meet'), form = $('#meetForm'), done = $('#meetDone'), days = $('#mDays'), hours = $('#mTimes'), one = $('#mOne'), two = $('#mTwo'), err = $('#mErr'), none = $('#mNone'), quick = $('#mQuick'), contact = $('#mc');
   let times = null, mins = 30, day = '', start = 0, got = 0, asking = null;
   const locale = () => (lang() === 'en' ? 'en-GB' : lang() + '-IN'), at = t => new Intl.DateTimeFormat(lang() === 'en' ? 'en-US' : lang() + '-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).format(t);
@@ -52,7 +52,7 @@ export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, 
     const ok = !!r?.ok, link = $('.wa', done), join = $('#mJoin'), cal = $('#mCal'), n = who.phone || who.email; if (ok) hit('meet');
     put($('h2', done), say(ok ? 'booked' : 'tap')); put($('#mWhen'), when); put($('.lead', done), ok ? say(how === 'video' ? (r.link ? 'bookedJoin' : 'bookedVideo') : how === 'phone' ? 'bookedPhone' : 'bookedWa', { n }) : say('tapBody'));
     put(link, say(ok ? 'waBefore' : 'openWa')); const mine = new Date(start).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
-    link.href = wa(ok ? `Hi Mantej, ${name ? `I'm ${name}. ` : ''}I booked a meeting for ${mine} (India time).` : `Hi Mantej, ${name ? `I'm ${name}. ` : ''}I want a meeting on ${mine} (India time). My contact: ${n}`);
+    quiet(link, wa(ok ? `Hi Mantej, ${name ? `I'm ${name}. ` : ''}I booked a meeting for ${mine} (India time).` : `Hi Mantej, ${name ? `I'm ${name}. ` : ''}I want a meeting on ${mine} (India time). My contact: ${n}`));
     join.hidden = !(ok && r.link); if (ok && r.link) join.href = r.link; cal.hidden = !ok; cal.href = `/api/meet?file=${start}&mins=${mins}`;
     form.hidden = true; done.hidden = false; box.scrollTop = 0; $('h2', done).focus({ preventScroll: true }); start = 0; got = 0; load(true);
   });

@@ -62,3 +62,5 @@ export function hit(e, more = {}) {
 const device = () => (!matchMedia('(pointer: coarse)').matches ? 'computer' : Math.min(screen.width, screen.height) > 700 ? 'tablet' : 'phone');
 hit('view', { p: location.pathname, first, s: source, d: device() });
 document.addEventListener('click', e => { if (e.target.closest?.('a[href*="wa.me/"]')) hit('wa'); }, true);
+// a link that carries what the visitor wrote: the address on the page stays plain, so no visitor tool can read it, and the full one opens on the tap
+export function quiet(a, url) { a.href = url.split('?')[0]; a.onclick = e => { e.preventDefault(); const w = open(url, '_blank'); if (w) w.opener = null; else location.href = url; }; }
