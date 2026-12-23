@@ -2,7 +2,7 @@
 import { dress, hit, settled, word } from './live.js';
 import { COUNTRIES, countryName, locate, pricesFor } from './places.js';
 import { packOf, packSay } from './packs.js';
-import { LANGS, MONTHLY, PAGE, PLANS } from './words.js';
+import { LANGS, linkOf, MONTHLY, PAGE, PLANS } from './words.js';
 import { BILL, CODE, PAY, PAYPAGE, TAPS } from './pay-words.js';
 import { TOOLS } from './tools.js';
 
@@ -101,7 +101,7 @@ function print(i, still) {
   const p = packOf(i, lang, prices);
   $('#others').replaceChildren(...p.theirs.map(([k, v]) => put(el('li'), k)).map((li, n) => { li.append(el('b', { textContent: p.theirs[n][1] })); return li; }));
   put($('#startSay'), packSay(lang, 'start')); put($('#startSum'), p.start); put($('#laterSum'), p.later ? `${packSay(lang, 'later')}: ${p.later}` : ''); put($('#othersNote'), packSay(lang, 'note'));
-  const need = i < 5 ? `web:${i}` : i < 8 ? `ads:${i - 5}` : `auto:${i - 8}`; $$('[data-order]').forEach(a => { a.href = `./?need=${need}#order`; });
+  const need = linkOf(i); $$('[data-order]').forEach(a => { a.href = `./?need=${need}#order`; });
   if (!still && !reduce) { const p = $('.paper'); p.classList.remove('run'); void p.offsetWidth; p.classList.add('run'); }
 }
 Object.keys(BILL).map(Number).forEach(i => { const b = el('button', { type: 'button' }); b.dataset.plan = i; b.addEventListener('click', () => print(i)); plansBox.append(b); });

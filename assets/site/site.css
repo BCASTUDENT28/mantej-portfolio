@@ -69,7 +69,7 @@ main{position:relative;z-index:3}
 [lang=pa]{font-family:"Mukta Mahee",var(--body)}
 h2[lang=hi],.panel h3[lang=hi]{font-family:"Baloo 2",var(--body);font-weight:800;line-height:1.12;letter-spacing:0;font-size:clamp(38px,5vw,82px)}
 h2[lang=pa],.panel h3[lang=pa]{font-family:"Baloo Paaji 2",var(--body);font-weight:800;line-height:1.12;letter-spacing:0;font-size:clamp(38px,5vw,82px)}
-.panel h3[lang=hi],.panel h3[lang=pa]{font-size:clamp(34px,3.5vw,66px)}
+.panel h3[lang=hi],.panel h3[lang=pa]{font-size:clamp(25px,2.7vw,56px)}
 .btn[lang=hi],.btn[lang=pa],.btn [lang=hi],.btn [lang=pa]{line-height:1.35}
 
 /* top bar: every group keeps its own solid ground, so it reads on any colour below */
@@ -195,7 +195,7 @@ option{background:var(--night);color:#fff}
 .no-earth .pins a{position:static}
 .pins a:hover{background:#fff}
 
-/* services: four films, the one you point at opens */
+/* services: four films and one little town, the one you point at opens */
 .serve{position:relative;display:flex;height:100vh;height:100svh;min-height:620px;background:#000}
 .panel{position:relative;flex:1 1 0;overflow:hidden;color:#fff;text-decoration:none;transition:flex-grow .8s var(--out)}
 .panel.on{flex-grow:2.5}
@@ -203,14 +203,37 @@ option{background:var(--night);color:#fff}
 .panel::before{content:"";position:absolute;z-index:1;inset:0;background:#04060b;opacity:.38;transition:opacity .5s}
 .panel.on::before{opacity:0}
 .panel-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 clamp(20px,2vw,36px) clamp(34px,6vh,64px)}
-.panel h3{font:900 clamp(38px,3.7vw,72px)/.86 var(--big);text-transform:uppercase;text-shadow:0 0 30px #04060b80;transform-origin:0 100%;transition:transform .7s var(--out)}
+.panel h3{font:900 clamp(27px,2.9vw,60px)/.86 var(--big);text-transform:uppercase;text-shadow:0 0 30px #04060b80;transform-origin:0 100%;transition:transform .7s var(--out)}
 .panel.on h3{transform:scale(1.3)}
 .panel .price{margin-top:12px;font-size:20px;font-weight:700;color:var(--lamp)}
 .panel-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--out),opacity .4s}
-.panel-more>div{overflow:hidden;width:min(430px,38vw)}
+.panel-more>div{overflow:hidden;width:min(430px,33vw)}
 .panel-more p{padding:14px 0 20px;font-size:20px;line-height:1.4;font-weight:500}
 .panel.on .panel-more{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .7s var(--out),opacity .6s .2s}
 .panel:focus-visible{outline-offset:-8px;border-radius:0}
+.panel-town::after{background:linear-gradient(#04060b59 0,#04060b00 26%,#04060bb8 76%,#04060bf2)}
+.town{position:absolute;inset:0;overflow:hidden;background:#0c1322;perspective:900px}
+.town::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#0c132200 24%,#0c1322d9 78%)}
+.town-map{position:absolute;left:50%;top:42%;width:1500px;height:1500px;margin:-750px 0 0 -750px;transform:rotateX(50deg) rotateZ(-26deg)}
+.town-map>*{position:absolute;inset:0;width:100%;height:100%}
+.town-map path{fill:none;stroke:var(--lamp);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+.town-pin{position:absolute;z-index:1;left:50%;top:42%;display:grid;justify-items:center;width:0}
+.town-pin svg{position:absolute;bottom:0;width:62px;height:78px;filter:drop-shadow(0 10px 14px #0009)}
+.town-pin b{position:absolute;bottom:90px;max-width:230px;padding:7px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:12px;background:#fff;color:var(--ink);font-size:17px;box-shadow:0 8px 24px #0007}
+.town-pin i{position:absolute;top:-22px;left:-60px;width:120px;height:44px;border:3px solid var(--lamp);border-radius:50%;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .town.go .town-map{animation:town 38s ease-in-out infinite alternate;will-change:transform}
+  .town.go .town-map path{animation:way 3.4s .9s cubic-bezier(.45,0,.2,1) backwards}
+  .town.go .town-pin svg{animation:pin .9s .15s cubic-bezier(.2,1.5,.4,1) backwards}
+  .town.go .town-pin b{animation:tag .5s .8s var(--out) backwards}
+  .town.go .town-pin i{animation:ring 2.8s 1s ease-out infinite}.town.go .town-pin i+i{animation-delay:2.4s}
+  .held .town *{animation-play-state:paused!important}
+}
+@keyframes town{to{transform:rotateX(50deg) rotateZ(22deg) scale(1.18)}}
+@keyframes way{from{stroke-dashoffset:1}}
+@keyframes pin{from{transform:translateY(-190px);opacity:0}}
+@keyframes tag{from{transform:translateY(12px) scale(.9);opacity:0}}
+@keyframes ring{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
 
 /* client work: full-colour cards that slide over each other */
 .work{background:var(--space)}
@@ -473,6 +496,7 @@ option{background:var(--night);color:#fff}
 .dots i{width:54px;height:6px;border-radius:6px;background:#5d6a80}
 .dots .on{background:var(--lamp)}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
 .tile{display:flex;align-items:center;gap:16px;min-height:92px;padding:14px 20px;border:2px solid #4b586f;border-radius:18px;background:#0a0f1af2;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s,transform .35s var(--out)}
 .tile .ic{width:38px;height:38px;stroke-width:1.5;color:var(--lamp)}
 .tile b{display:block;font-size:21px;line-height:1.2}
@@ -676,6 +700,7 @@ option{background:var(--night);color:#fff}
   .tip{display:none}
   .rates{padding:96px 0 70px}
   .rates-in{display:block}
+  .tabs{width:100%;max-width:540px}.tabs button{flex:1 1 auto;padding:4px 9px;line-height:1.2;white-space:normal}
   .pk{min-height:78px;padding:13px 16px;gap:4px 12px;border-radius:16px}
   .pk b{font-size:19px}.pk small{font-size:16px}.pk strong{font-size:29px}
   .pack{padding:24px 18px 42px;margin:-2px 0 8px}
@@ -691,7 +716,6 @@ option{background:var(--night);color:#fff}
   .band.on>span{grid-template-rows:1fr}
   .band.on>span>span{padding:5px 0 3px;min-height:58px}
   .inside-end .btn{width:100%}
-  .tabs button{padding:0 15px}
   .steps-in{padding:96px 0 44px}
   .steps::after{background:linear-gradient(#06263dcc,#06263d40)}
   .steps ol{grid-template-columns:1fr;gap:12px}
@@ -740,6 +764,7 @@ option{background:var(--night);color:#fff}
   .lead{margin-top:18px}
   .tile{min-height:78px}
 }
+@media (max-width:480px){.pk:is([lang=hi],[lang=pa]){grid-template-columns:minmax(0,1fr)}} /* a price by the month is a long word in Hindi and Punjabi, so it goes under the name */
 @media (max-width:380px){
   .meet-top .ic{display:none}.top>.meet-top{padding:0 13px;font-size:15px}.mark{padding:0 12px;font-size:21px}.meet .how{grid-template-columns:1fr}
   .big{padding:0 18px;font-size:17px}
@@ -747,11 +772,14 @@ option{background:var(--night);color:#fff}
   .top nav .btn{padding:0 12px;font-size:16px}
   .t-big{font-size:min(35vw,23.5vh,max(52px,(100vh - 590px)*.6));font-size:min(35vw,23.5vh,max(52px,(100svh - 590px)*.6))}
   .nextup{padding:9px 14px;gap:11px}.nextup b{font-size:17px}.nextup small{font-size:15px}.nextup .ic{width:24px;height:24px}
-  .tabs{width:100%;border-radius:28px}.tabs button{flex:1 1 auto;padding:4px 8px;font-size:15px;line-height:1.2;white-space:normal}
+  .tabs{border-radius:28px}.tabs button{padding:4px 7px;font-size:15px}
+  .town-map,.town-pin{top:31%}.town-pin svg{width:50px;height:63px}.town-pin b{bottom:72px}
   .call .row{flex-wrap:wrap}.call .row .btn{flex:1 1 auto}
   .either button{padding:0 12px;font-size:16px}
 }
 @media (max-width:350px){
+  .town-map,.town-pin{top:36%}.panel h3,.panel.on h3{font-size:50px}.panel h3:is([lang=hi],[lang=pa]){font-size:36px}
+  .pk{grid-template-columns:minmax(0,1fr)}
   .top nav{left:8px;right:8px;padding:4px;gap:0}
   .top nav a:not(.btn):not(.only-big){min-width:44px;padding-inline:3px;font-size:12px}
   .top nav .btn{padding:0 9px;font-size:14px}

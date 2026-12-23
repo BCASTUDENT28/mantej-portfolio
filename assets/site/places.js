@@ -33,35 +33,36 @@ export async function locate() {
 const HELLO = { IN: 'Namaste', NP: 'Namaste', PK: 'Salaam', BD: 'Salaam', LK: 'Ayubowan', AE: 'Marhaba', SA: 'Marhaba', QA: 'Marhaba', KW: 'Marhaba', BH: 'Marhaba', OM: 'Marhaba', EG: 'Marhaba', JO: 'Marhaba', TR: 'Merhaba', ES: 'Hola', MX: 'Hola', AR: 'Hola', CO: 'Hola', PE: 'Hola', CL: 'Hola', FR: 'Bonjour', BE: 'Bonjour', DE: 'Hallo', AT: 'Hallo', NL: 'Hallo', IT: 'Ciao', PT: 'Olá', BR: 'Olá', SE: 'Hej', DK: 'Hej', NO: 'Hei', FI: 'Hei', JP: 'Konnichiwa', KE: 'Jambo', TZ: 'Jambo', ID: 'Halo', MY: 'Hai', PH: 'Kumusta', TH: 'Sawasdee', GR: 'Yassou', PL: 'Cześć', NZ: 'Kia ora', AU: "G'day" };
 export const greeting = p => (p.code === 'IN' && p.region === 'PB' ? 'Sat Sri Akal' : HELLO[p.code] || 'Hello');
 
-// Starting prices. Order: one-page, business, premium, store, custom | ads setup, ads monthly, ads + videos | care, automation, AI assistant
+// Starting prices. Order: one-page, business, premium, store, custom | ads setup, ads monthly, ads + videos | care, automation, AI assistant | Google Maps profile, Google Ads monthly, SEO monthly
 const PRICES = {
-  INR: [2999, 7999, 14999, 19999, 39999, 1499, 3999, 8999, 499, 3999, 7999],
-  USD: [149, 349, 699, 899, 1899, 79, 199, 399, 29, 199, 349],
-  USD_LOW: [89, 199, 399, 549, 1199, 45, 119, 249, 19, 119, 219],
-  GBP: [119, 279, 549, 699, 1490, 59, 159, 319, 25, 159, 279],
-  EUR: [139, 319, 649, 829, 1750, 69, 179, 369, 27, 179, 319],
-  CAD: [199, 469, 949, 1190, 2490, 99, 269, 539, 39, 269, 469],
-  AUD: [219, 519, 1040, 1340, 2790, 119, 299, 599, 45, 299, 519],
-  NZD: [239, 569, 1140, 1460, 3090, 129, 329, 649, 49, 329, 569],
-  SGD: [189, 449, 899, 1150, 2450, 99, 259, 519, 39, 259, 449],
-  AED: [499, 1199, 2399, 2999, 6490, 249, 699, 1399, 99, 699, 1199],
-  KWD: [42, 98, 195, 250, 530, 22, 56, 115, 8, 56, 98],
-  BHD: [52, 120, 240, 310, 660, 27, 69, 139, 10, 69, 120],
-  MYR: [349, 799, 1599, 2190, 4790, 179, 449, 949, 69, 449, 849],
-  ZAR: [1299, 2999, 5999, 7999, 17900, 649, 1699, 3499, 249, 1699, 3299],
-  NGN: [39000, 89000, 169000, 229000, 479000, 19000, 49000, 99000, 7000, 49000, 95000],
-  KES: [3900, 9900, 18900, 25900, 52900, 1900, 5200, 11500, 690, 5200, 10500],
-  PKR: [8900, 22900, 42900, 56900, 114000, 4300, 11500, 25900, 1400, 11500, 22900],
-  BDT: [3500, 9500, 17900, 23900, 47900, 1800, 4800, 10900, 600, 4800, 9500],
-  NPR: [4799, 12799, 23999, 31999, 63999, 2399, 6399, 14399, 799, 6399, 12799],
-  LKR: [9900, 26900, 49900, 66900, 134000, 4900, 13400, 29900, 1700, 13400, 26900],
-  PHP: [2490, 5990, 10990, 14990, 29990, 1190, 2990, 6490, 390, 2990, 5990],
+  INR: [2999, 7999, 14999, 19999, 39999, 1499, 3999, 8999, 499, 3999, 7999, 999, 3999, 4999],
+  USD: [149, 349, 699, 899, 1899, 79, 199, 399, 29, 199, 349, 49, 199, 249],
+  USD_LOW: [89, 199, 399, 549, 1199, 45, 119, 249, 19, 119, 219, 29, 119, 149],
+  GBP: [119, 279, 549, 699, 1490, 59, 159, 319, 25, 159, 279, 39, 159, 199],
+  EUR: [139, 319, 649, 829, 1750, 69, 179, 369, 27, 179, 319, 45, 179, 229],
+  CAD: [199, 469, 949, 1190, 2490, 99, 269, 539, 39, 269, 469, 69, 269, 339],
+  AUD: [219, 519, 1040, 1340, 2790, 119, 299, 599, 45, 299, 519, 79, 299, 379],
+  NZD: [239, 569, 1140, 1460, 3090, 129, 329, 649, 49, 329, 569, 89, 329, 409],
+  SGD: [189, 449, 899, 1150, 2450, 99, 259, 519, 39, 259, 449, 69, 259, 329],
+  AED: [499, 1199, 2399, 2999, 6490, 249, 699, 1399, 99, 699, 1199, 169, 699, 869],
+  KWD: [42, 98, 195, 250, 530, 22, 56, 115, 8, 56, 98, 14, 56, 70],
+  BHD: [52, 120, 240, 310, 660, 27, 69, 139, 10, 69, 120, 18, 69, 86],
+  MYR: [349, 799, 1599, 2190, 4790, 179, 449, 949, 69, 449, 849, 119, 449, 559],
+  ZAR: [1299, 2999, 5999, 7999, 17900, 649, 1699, 3499, 249, 1699, 3299, 429, 1699, 2099],
+  NGN: [39000, 89000, 169000, 229000, 479000, 19000, 49000, 99000, 7000, 49000, 95000, 12900, 49000, 61000],
+  KES: [3900, 9900, 18900, 25900, 52900, 1900, 5200, 11500, 690, 5200, 10500, 1290, 5200, 6500],
+  PKR: [8900, 22900, 42900, 56900, 114000, 4300, 11500, 25900, 1400, 11500, 22900, 2900, 11500, 14500],
+  BDT: [3500, 9500, 17900, 23900, 47900, 1800, 4800, 10900, 600, 4800, 9500, 1200, 4800, 5900],
+  NPR: [4799, 12799, 23999, 31999, 63999, 2399, 6399, 14399, 799, 6399, 12799, 1599, 6399, 7999],
+  LKR: [9900, 26900, 49900, 66900, 134000, 4900, 13400, 29900, 1700, 13400, 26900, 3300, 13400, 16700],
+  PHP: [2490, 5990, 10990, 14990, 29990, 1190, 2990, 6490, 390, 2990, 5990, 790, 2990, 3690],
 };
 PRICES.SAR = PRICES.QAR = PRICES.AED; PRICES.OMR = PRICES.BHD;
 export { PRICES };
 let now = PRICES;
 // the owner's own prices from the panel
-export const usePrices = own => { now = { ...PRICES, ...own }; };
+export const withOwn = own => Object.fromEntries(Object.entries({ ...PRICES, ...own }).map(([k, v]) => [k, [...v, ...(PRICES[k] || []).slice(v.length)]])); // a list saved before a package was added still gets that package’s price
+export const usePrices = own => { now = withOwn(own); };
 export const MONEY = { IN: 'INR', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', SG: 'SGD', AE: 'AED', SA: 'SAR', QA: 'QAR', KW: 'KWD', BH: 'BHD', OM: 'OMR', MY: 'MYR', ZA: 'ZAR', NG: 'NGN', KE: 'KES', PK: 'PKR', BD: 'BDT', NP: 'NPR', LK: 'LKR', PH: 'PHP' };
 for (const c of 'AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES MC AD ME XK BG'.split(' ')) MONEY[c] = 'EUR';
 for (const c of 'US PR CH LI NO SE DK IS JP KR HK MO TW IL BN BS BB'.split(' ')) MONEY[c] = 'USD';

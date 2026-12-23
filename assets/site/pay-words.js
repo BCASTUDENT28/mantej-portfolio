@@ -76,6 +76,7 @@ export const CODE = [
 export const BILL = {
   0: 'd1 d2 d3 p1 p5 l1 l3 l4 l6', 1: 'd1 d2 d3 p2 p5 p6 l1 l2 l3 l4 l6', 2: 'd1 d4 d2 d3 p2 p5 p6 b1 l1 l2 l3 l4 l6',
   3: 'd1 d2 d3 p3 p5 b2 b3 b4 b5 b6 l1 l3 l4 l5 l6', 4: 'd1 d2 d3 p4 b3 b7 b8 l1 l3 l4 l7 l6', 6: 'a1 a2 a3 a4 a5 a6', 10: 'h1 h2 h3 h4 h5',
+  11: 'g1 g2 g3 g4 g5 g6', 12: 'a1 w1 w2 w3 a5 a6', 13: 'e1 e2 e3 e4 e5 a6',
 };
 
 export const PAY = {
@@ -88,6 +89,9 @@ export const PAY = {
     b1: 'Change text and photos yourself', b2: 'Admin panel for products and orders', b3: 'Database with backups', b4: 'Online payments, including failed ones', b5: 'Delivery areas and charges', b6: 'An alert for every order', b7: 'Logins with separate roles', b8: 'Stock, bookings or both',
     l1: 'Domain connected and padlock switched on', l2: 'Basic setup so Google can find you', l3: 'Speed checked on a slow connection', l4: 'Every button and form tried before launch', l5: 'Automatic tests on the checkout', l6: 'Logins handed to you, with a short lesson', l7: 'Automatic tests on the main steps',
     a1: 'Up to 2 campaigns', a2: 'Fresh ad designs', a3: 'Audiences tested against each other', a4: 'Ads that waste money stopped', a5: 'Tracking checked, so the numbers are real', a6: 'A plain report each month',
+    g1: 'Profile made, or your old one claimed', g2: 'Right category, area and hours', g3: 'Photos cropped and added', g4: 'Services written in easy words', g5: 'A link that opens the review box', g6: 'Google’s check, done together with you',
+    w1: 'Words people really type, picked one by one', w2: 'Words that waste money blocked', w3: 'Ads written and tested against each other',
+    e1: 'What people near you search for', e2: 'Page titles and text rewritten', e3: 'New pages for those searches', e4: 'Slow pages and errors fixed', e5: 'Google Search Console set up and watched',
     h1: 'Answers common questions on your site', h2: 'Uses only your own information', h3: 'Says when it doesn’t know, and gives your number', h4: 'Tried with real questions before launch', h5: 'Limits, so strangers can’t run up your cost',
   },
   hi: {
@@ -99,6 +103,9 @@ export const PAY = {
     b1: 'फोटो और लिखाई खुद बदलें', b2: 'सामान और ऑर्डर का पैनल', b3: 'डेटाबेस और बैकअप', b4: 'ऑनलाइन पेमेंट, फेल हुए पेमेंट भी संभले', b5: 'डिलीवरी के इलाके और खर्च', b6: 'हर ऑर्डर की सूचना', b7: 'अलग-अलग लॉगिन और अधिकार', b8: 'स्टॉक, बुकिंग या दोनों',
     l1: 'डोमेन जुड़ा और ताला (HTTPS) चालू', l2: 'Google पर मिलने की शुरुआती सेटिंग', l3: 'धीमे इंटरनेट पर स्पीड की जाँच', l4: 'चालू करने से पहले हर बटन और फॉर्म की जाँच', l5: 'पेमेंट की अपने आप जाँच', l6: 'सारे लॉगिन आपको, साथ में छोटा सा सिखाना', l7: 'मुख्य कामों की अपने आप जाँच',
     a1: '2 कैंपेन तक', a2: 'नए ad डिज़ाइन', a3: 'अलग-अलग ग्राहकों पर परख', a4: 'पैसा बर्बाद करने वाले ads बंद', a5: 'ट्रैकिंग की जाँच, ताकि नंबर असली हों', a6: 'हर महीने सीधी रिपोर्ट',
+    g1: 'नई प्रोफाइल, या पुरानी आपके नाम पर', g2: 'सही कैटेगरी, इलाका और समय', g3: 'फोटो काटकर डाली हुई', g4: 'आपका काम आसान शब्दों में', g5: 'रिव्यू लिखने का सीधा लिंक', g6: 'Google की जाँच, आपके साथ मिलकर',
+    w1: 'लोग सच में जो लिखते हैं, वही शब्द चुने हुए', w2: 'पैसा बर्बाद करने वाले शब्द बंद', w3: 'ads लिखकर एक-दूसरे से परखे हुए',
+    e1: 'आपके आसपास लोग क्या खोजते हैं', e2: 'पेज के शीर्षक और लिखाई सुधारी हुई', e3: 'उन खोजों के लिए नए पेज', e4: 'धीमे पेज और गलतियाँ ठीक', e5: 'Google Search Console लगाकर नज़र रखना',
     h1: 'साइट पर आम सवालों के जवाब', h2: 'सिर्फ आपकी दी हुई जानकारी', h3: 'न पता हो तो साफ बोले और आपका नंबर दे', h4: 'चालू करने से पहले असली सवालों से जाँच', h5: 'सीमा तय, ताकि कोई आपका खर्च न बढ़ाए',
   },
   pa: {
@@ -110,6 +117,9 @@ export const PAY = {
     b1: 'ਫੋਟੋਆਂ ਅਤੇ ਲਿਖਤ ਆਪ ਬਦਲੋ', b2: 'ਸਾਮਾਨ ਅਤੇ ਆਰਡਰਾਂ ਦਾ ਪੈਨਲ', b3: 'ਡਾਟਾਬੇਸ ਅਤੇ ਬੈਕਅੱਪ', b4: 'ਆਨਲਾਈਨ ਪੇਮੈਂਟ, ਫੇਲ੍ਹ ਹੋਏ ਵੀ ਸੰਭਲਣ', b5: 'ਡਿਲੀਵਰੀ ਦੇ ਇਲਾਕੇ ਅਤੇ ਖਰਚਾ', b6: 'ਹਰ ਆਰਡਰ ਦੀ ਸੂਚਨਾ', b7: 'ਵੱਖਰੇ ਲਾਗਇਨ ਅਤੇ ਅਧਿਕਾਰ', b8: 'ਸਟਾਕ, ਬੁਕਿੰਗ ਜਾਂ ਦੋਵੇਂ',
     l1: 'ਡੋਮੇਨ ਜੁੜਿਆ ਅਤੇ ਤਾਲਾ (HTTPS) ਚਾਲੂ', l2: 'Google ’ਤੇ ਲੱਭਣ ਦੀ ਮੁੱਢਲੀ ਸੈਟਿੰਗ', l3: 'ਹੌਲੀ ਇੰਟਰਨੈੱਟ ’ਤੇ ਸਪੀਡ ਦੀ ਜਾਂਚ', l4: 'ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਬਟਨ ਅਤੇ ਫਾਰਮ ਦੀ ਜਾਂਚ', l5: 'ਪੇਮੈਂਟ ਦੀ ਆਪਣੇ ਆਪ ਜਾਂਚ', l6: 'ਸਾਰੇ ਲਾਗਇਨ ਤੁਹਾਨੂੰ, ਨਾਲ ਛੋਟਾ ਜਿਹਾ ਸਿਖਾਉਣਾ', l7: 'ਮੁੱਖ ਕੰਮਾਂ ਦੀ ਆਪਣੇ ਆਪ ਜਾਂਚ',
     a1: '2 ਕੈਂਪੇਨ ਤੱਕ', a2: 'ਨਵੇਂ ad ਡਿਜ਼ਾਈਨ', a3: 'ਵੱਖ-ਵੱਖ ਗਾਹਕਾਂ ’ਤੇ ਪਰਖ', a4: 'ਪੈਸਾ ਖਰਾਬ ਕਰਨ ਵਾਲੇ ads ਬੰਦ', a5: 'ਟਰੈਕਿੰਗ ਦੀ ਜਾਂਚ, ਤਾਂ ਜੋ ਨੰਬਰ ਅਸਲੀ ਹੋਣ', a6: 'ਹਰ ਮਹੀਨੇ ਸਿੱਧੀ ਰਿਪੋਰਟ',
+    g1: 'ਨਵੀਂ ਪ੍ਰੋਫਾਈਲ, ਜਾਂ ਪੁਰਾਣੀ ਤੁਹਾਡੇ ਨਾਂ ’ਤੇ', g2: 'ਸਹੀ ਕੈਟੇਗਰੀ, ਇਲਾਕਾ ਅਤੇ ਸਮਾਂ', g3: 'ਫੋਟੋਆਂ ਕੱਟ ਕੇ ਪਾਈਆਂ', g4: 'ਤੁਹਾਡਾ ਕੰਮ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ', g5: 'ਰਿਵਿਊ ਲਿਖਣ ਦਾ ਸਿੱਧਾ ਲਿੰਕ', g6: 'Google ਦੀ ਜਾਂਚ, ਤੁਹਾਡੇ ਨਾਲ ਮਿਲ ਕੇ',
+    w1: 'ਲੋਕ ਸੱਚਮੁੱਚ ਜੋ ਲਿਖਦੇ ਹਨ, ਉਹੀ ਸ਼ਬਦ ਚੁਣੇ', w2: 'ਪੈਸਾ ਖਰਾਬ ਕਰਨ ਵਾਲੇ ਸ਼ਬਦ ਬੰਦ', w3: 'ads ਲਿਖ ਕੇ ਇੱਕ ਦੂਜੇ ਨਾਲ ਪਰਖੇ',
+    e1: 'ਤੁਹਾਡੇ ਨੇੜੇ ਲੋਕ ਕੀ ਲੱਭਦੇ ਹਨ', e2: 'ਪੇਜ ਦੇ ਸਿਰਲੇਖ ਅਤੇ ਲਿਖਤ ਸੁਧਾਰੀ', e3: 'ਉਨ੍ਹਾਂ ਖੋਜਾਂ ਲਈ ਨਵੇਂ ਪੇਜ', e4: 'ਹੌਲੀ ਪੇਜ ਅਤੇ ਗਲਤੀਆਂ ਠੀਕ', e5: 'Google Search Console ਲਾ ਕੇ ਨਜ਼ਰ ਰੱਖਣਾ',
     h1: 'ਸਾਈਟ ’ਤੇ ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ', h2: 'ਸਿਰਫ਼ ਤੁਹਾਡੀ ਦਿੱਤੀ ਜਾਣਕਾਰੀ', h3: 'ਨਾ ਪਤਾ ਹੋਵੇ ਤਾਂ ਸਾਫ਼ ਦੱਸੇ ਅਤੇ ਤੁਹਾਡਾ ਨੰਬਰ ਦੇਵੇ', h4: 'ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਅਸਲੀ ਸਵਾਲਾਂ ਨਾਲ ਜਾਂਚ', h5: 'ਹੱਦ ਤੈਅ, ਤਾਂ ਜੋ ਕੋਈ ਤੁਹਾਡਾ ਖਰਚਾ ਨਾ ਵਧਾਏ',
   },
 };

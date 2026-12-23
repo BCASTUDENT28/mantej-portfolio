@@ -271,7 +271,7 @@ const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersect
 films.forEach(v => { near.observe(v); seen.observe(v); });
 $('#films').addEventListener('click', e => {
   filmsOff = !filmsOff; films.forEach(v => { if (filmsOff) v.pause(); else if (v.inView) playFilm(v); });
-  e.currentTarget.setAttribute('aria-pressed', filmsOff); put(e.currentTarget, say(filmsOff ? 'play' : 'pause'));
+  document.documentElement.classList.toggle('held', filmsOff); e.currentTarget.setAttribute('aria-pressed', filmsOff); put(e.currentTarget, say(filmsOff ? 'play' : 'pause'));
 });
 if (calm) $('#films').hidden = true;
 
@@ -280,6 +280,7 @@ const panels = $$('.panel');
 const openPanel = p => panels.forEach(q => q.classList.toggle('on', q === p));
 panels.forEach(p => { p.addEventListener('pointerenter', () => openPanel(p)); p.addEventListener('focus', () => openPanel(p)); });
 openPanel(panels[0]);
+new IntersectionObserver(([e]) => e.target.classList.toggle('go', e.isIntersecting), { threshold: .15 }).observe($('.town')); // the little town on the Google Maps panel moves only while it is on screen
 
 /* ---------- client screens: play in view, turn to face you as they arrive ---------- */
 const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
@@ -469,7 +470,7 @@ function choose(i, still) {
     el('div', { className: 'row' }, go, send));
   const hear = el('button', { type: 'button', id: 'hear' }, icon('i-say'), el('span', { textContent: pk('listen') })), tellOn = el('button', { type: 'button' }, icon('i-share'), el('span', { textContent: pk('share') }));
   hear.hidden = !voiceFor(); hear.addEventListener('click', () => readOut(p, hear)); tellOn.addEventListener('click', () => share(p, link, $('span', tellOn)));
-  const full = [0, 1, 2, 3, 4, 6, 10].includes(n); foot.lang = lang;
+  const full = [0, 1, 2, 3, 4, 6, 10, 11, 12, 13].includes(n); foot.lang = lang;
   foot.replaceChildren(el('div', {}, hear, tellOn, ...(full ? [el('a', { href: `what-you-pay-for.html?plan=${n}#bill`, textContent: pk('jobs') })] : [])), el('p', { textContent: pk('note') }));
   if (small.matches) row.after(pack); else $('#packSlot').append(pack); // on phones the bill opens right under the package you tapped
   if (still) return;
@@ -657,8 +658,10 @@ async function welcome() {
 if (FONTS[lang]) setLang(lang); else fillLands();
 knowMe(); setPlace(saved ? { code: saved } : place);
 const [shT, shN] = (new URLSearchParams(location.search).get('pack') || '').split(':'), shared = GROUPS[shT]?.[shN] != null; // a shared package opens on its own bill
-if (shared) {
-  drawRates(shT, +shN, true); let moved = false; const show = () => { if (!moved) (small.matches ? $('.pk[aria-pressed=true]') : $('#rates')).scrollIntoView({ behavior: 'instant', block: 'start' }); }, keep = (n = 0) => { show(); if (!moved && n < 25) setTimeout(keep, 100, n + 1); }; // the page is still settling: hold the place for a moment
+if (shared) drawRates(shT, +shN, true);
+const spot = !shared && performance.getEntriesByType('navigation')[0]?.type === 'navigate' && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (shared || spot) { // a link to one part of the page: hold that place for a moment while the page is still settling, until the visitor moves
+  let moved = false; const keep = (n = 0) => { if (moved) return; (spot || (small.matches ? $('.pk[aria-pressed=true]') : $('#rates'))).scrollIntoView({ behavior: 'instant', block: 'start' }); if (n < 25) setTimeout(keep, 100, n + 1); };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
   Promise.all([new Promise(ok => { if (document.readyState === 'complete') ok(); else addEventListener('load', ok, { once: true }); }), located]).then(() => keep());
 }
@@ -675,7 +678,7 @@ begin();
 const links = $$('.top nav a[href^="#"]:not(.btn)');
 if (new URLSearchParams(location.search).has('call')) $('[data-call]').click();
 if (new URLSearchParams(location.search).has('meet')) meeting.open();
-if (new URLSearchParams(location.search).get('need')) { const n = new URLSearchParams(location.search).get('need'); if (/^(web:[0-4]|ads:[0-2]|auto:[0-2])$/.test(n)) want(n); }
+if (new URLSearchParams(location.search).get('need')) { const n = new URLSearchParams(location.search).get('need'); const [g, x] = n.split(':'); if (Object.hasOwn(GROUPS, g) && GROUPS[g][x] != null) want(n); }
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
 ['top', 'services', 'work', 'shops', 'try', 'about', 'world', 'rates', 'know', 'order', 'end'].forEach(id => spy.observe($('#' + id)));
 const reach = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hit(e.target.id === 'rates' ? 'rates' : 'form'); reach.unobserve(e.target); } }), { rootMargin: '0px 0px -35% 0px' });

@@ -1,6 +1,6 @@
 // Quotes: write the full price, send one link, see when it is opened, take the yes and record payments
 import { add, addDays, ago, ask, bound, btn, change, chips, copy, CURRENCIES, dayOf, empty, field, find, go, h, history, icon, iconBtn, LANDS, live, menu, money, moneyOf, nameOf, on, pick, pill, plural, QUOTE, S, section, sheet, shortDay, to, toast, toBin, waLink, when } from './core.js';
-import { countryName, MONEY, PRICES, SIGN } from '../site/places.js';
+import { countryName, MONEY, SIGN, withOwn } from '../site/places.js';
 import { MONTHLY, PLANS } from '../site/words.js';
 import { paper, sums } from '../quote/paper.js';
 import { fillIn, LANGS, quoteUrl, replies } from './replies.js';
@@ -10,7 +10,7 @@ const V = { stage: 'all' };
 const projectOf = q => live('projects').find(p => p.quoteId === q.id);
 // what should be paid today: the first part after a yes, the rest once the work is live
 export function payDue(q) { if (q.status !== 'accepted') return 0; const t = sums(q); if (!t.next) return 0; return !t.paid || t.parts.length < 2 || projectOf(q)?.stage === 'live' ? t.next : 0; }
-export const ownPrices = () => ({ ...PRICES, ...S.site.prices });
+export const ownPrices = () => withOwn(S.site.prices);
 const priceFor = (i, code) => (ownPrices()[code] || ownPrices().USD)[i];
 const planNote = (i, lang) => PLANS[lang][i].slice(1).join('\n');
 const state = q => (q.status === 'sent' ? (q.until && q.until < dayOf() ? ['lost', 'Ended'] : q.opened ? ['talking', 'Opened'] : ['priced', 'Sent']) : q.status === 'accepted' ? (sums(q).left ? ['won', 'Accepted'] : ['won', 'Paid']) : q.status === 'draft' ? ['draft', 'Draft'] : ['lost', 'Said no']);
