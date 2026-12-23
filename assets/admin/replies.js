@@ -1,5 +1,5 @@
 // Ready messages in three languages. {name} {business} {need} {price} {link} {site} are filled in for each client.
-import { h, btn, find, history, live, money, sheet, S, chips, change, toast, addDays, waLink, copy, nameOf, moneyOf, to } from './core.js';
+import { h, HOME, btn, find, history, live, money, sheet, S, chips, change, toast, addDays, waLink, copy, nameOf, moneyOf, to } from './core.js';
 import { pricesFor } from '../site/places.js';
 import { sums } from '../quote/paper.js';
 import { canMail, mailSheet, noted, signed, subjectFor } from './mail.js';
@@ -19,7 +19,7 @@ export const READY = [
 export const replies = () => { const own = live('replies'); return [...READY.map(r => own.find(o => o.name === r.name) || r), ...own.filter(o => !READY.some(r => r.name === o.name))]; };
 
 const PLAIN = { en: { need: 'your website', business: 'your business' }, hi: { need: 'आपकी वेबसाइट', business: 'आपके बिज़नेस' }, pa: { need: 'ਤੁਹਾਡੀ ਵੈੱਬਸਾਈਟ', business: 'ਤੁਹਾਡੇ ਬਿਜ਼ਨੈਸ' } };
-export const quoteUrl = q => `${location.origin}/q?q=${q.token}`;
+export const quoteUrl = q => `${HOME}/q?q=${q.token}`;
 export function fillIn(text, x, lang) {
   const quotes = live('quotes').filter(q => q.leadId === x.id).sort((a, b) => b.at - a.at), q = quotes.find(q => q.status !== 'declined'), site = live('projects').find(p => p.leadId === x.id && p.live)?.live, due = q && sums(q).next;
   const v = { name: x.name, business: x.business || PLAIN[lang].business, need: (x.need || '').replace(/\s*\(.*\)$/, '').replace(/^Help choosing$/, '') || PLAIN[lang].need, price: due ? money(due, q.money) : x.value ? money(x.value, x.money) : x.plan != null ? pricesFor(x.country || 'IN').show(x.plan) : '', link: q ? quoteUrl(q) : '', site: site || '' };

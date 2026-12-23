@@ -1,12 +1,12 @@
 // Visitors: how many, from where, how far they got, and which link or post brought them
-import { add, api, btn, chips, copy, dayOf, empty, field, h, iconBtn, landName, live, on, pick, s, section, sheet, shortDay, toast, toBin } from './core.js';
+import { add, api, btn, chips, copy, dayOf, empty, field, h, HOME, iconBtn, landName, live, on, pick, s, section, sheet, shortDay, toast, toBin } from './core.js';
 import { bars, chart, columns, line, tipped } from './charts.js';
 import { boxOf, flat, loadShapes } from '../site/maps.js';
 import { qrPng, qrSvg } from './qr.js';
 
 let span = 30, data = {}, err = '', asked = '';
 async function get(days) { const key = days + dayOf(); if (asked === key) return; asked = key; try { data[days] = (await api('stats&days=' + days * 2)).days; err = ''; } catch (e) { err = e.message; asked = ''; } on.draw(); }
-const NAMES = { direct: 'Typed the address or unknown', google: 'Google', whatsapp: 'WhatsApp', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'x.com': 'X', 'linkedin.com': 'LinkedIn', share: 'Shared by a visitor', home: 'Home', 'what-you-pay-for': 'What you pay for', old: 'Old website', phone: 'Phone', computer: 'Computer', tablet: 'Tablet' };
+const NAMES = { direct: 'Typed the address or unknown', google: 'Google', whatsapp: 'WhatsApp', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'x.com': 'X', 'linkedin.com': 'LinkedIn', share: 'Shared by a visitor', 'google-profile': 'Google profile', home: 'Home', 'what-you-pay-for': 'What you pay for', old: 'Old website', phone: 'Phone', computer: 'Computer', tablet: 'Tablet' };
 const nameOf = k => live('links').find(l => l.from === k)?.name || NAMES[k] || k;
 const total = (list, k) => list.reduce((t, d) => t + (d.n[k] || 0), 0);
 const group = (list, p) => { const o = {}; for (const d of list) for (const k in d.n) if (k.startsWith(p)) o[k.slice(p.length)] = (o[k.slice(p.length)] || 0) + d.n[k]; return Object.entries(o).sort((a, b) => b[1] - a[1]); };
@@ -24,7 +24,7 @@ function map(rows) {
 }
 function links() {
   const list = live('links');
-  return section('Your links', h('p', { class: 'soft' }, 'Give each place its own link. Then you know if the visiting card, a reel or an ad brought the client.'), list.length > 0 && h('ul', { class: 'links' }, list.map(l => { const url = `${location.origin}${l.page === '/' ? '/' : l.page}?from=${l.from}`; return h('li', null, h('span', null, h('b', null, l.name), h('small', null, url.replace(/^https?:\/\//, ''))), h('span', null, `${data[span] ? total(data[span].slice(-span), 's:' + l.from) : 0} visits`), iconBtn('copy', 'Copy link', () => copy(url, 'Link copied')), iconBtn('qr', 'QR code', () => sheet(l.name, h('div', { class: 'qr-box' }, qrSvg(url, `QR code for ${url}`), h('p', null, 'Scan it once with your phone before you print it.'), h('a', { class: 'btn hot', href: qrPng(url), download: `qr-${l.from}.png` }, 'Download picture')), { kind: 'small' })), iconBtn('bin', 'Move to bin', () => toBin('links', l.id, l.name))); })), btn('Make a link', linkSheet, { icon: 'plus' }));
+  return section('Your links', h('p', { class: 'soft' }, 'Give each place its own link. Then you know if the visiting card, a reel or an ad brought the client.'), list.length > 0 && h('ul', { class: 'links' }, list.map(l => { const url = `${HOME}${l.page === '/' ? '/' : l.page}?from=${l.from}`; return h('li', null, h('span', null, h('b', null, l.name), h('small', null, url.replace(/^https?:\/\//, ''))), h('span', null, `${data[span] ? total(data[span].slice(-span), 's:' + l.from) : 0} visits`), iconBtn('copy', 'Copy link', () => copy(url, 'Link copied')), iconBtn('qr', 'QR code', () => sheet(l.name, h('div', { class: 'qr-box' }, qrSvg(url, `QR code for ${url}`), h('p', null, 'Scan it once with your phone before you print it.'), h('a', { class: 'btn hot', href: qrPng(url), download: `qr-${l.from}.png` }, 'Download picture')), { kind: 'small' })), iconBtn('bin', 'Move to bin', () => toBin('links', l.id, l.name))); })), btn('Make a link', linkSheet, { icon: 'plus' }));
 }
 function linkSheet() {
   const name = h('input', { type: 'text', placeholder: 'Visiting card' }), page = pick([['/', 'Home page'], ['/what-you-pay-for.html', 'What you pay for']], '/'), e1 = h('p', { class: 'err', role: 'alert', hidden: true });

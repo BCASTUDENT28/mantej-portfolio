@@ -1,0 +1,62 @@
+// Marketing: posts ready to share, people to write to again, and the outside tools that show what works
+import { ago, api, btn, chips, copy, dayOf, field, go, h, heard, HOME, landName, live, nameOf, on, pill, plural, S, section, store, toast } from './core.js';
+import { LANGS, replies, replySheet } from './replies.js';
+import { pricesFor } from '../site/places.js';
+
+/* ---------- posts. {p0} website, {p3} online store and {p5} ads price, {link} your address with the place in it ---------- */
+const POSTS = [
+  { id: 'what', name: 'What you do', to: '/', en: 'I make websites for shops and small businesses.\nPeople find you, see your work and message you.\nFrom {p0}. See prices and real examples: {link}', hi: 'मैं दुकानों और छोटे बिज़नेस की वेबसाइट बनाता हूँ।\nलोग आपको ढूँढें, आपका काम देखें और मैसेज करें।\n{p0} से शुरू। दाम और असली नमूने देखें: {link}', pa: 'ਮੈਂ ਦੁਕਾਨਾਂ ਅਤੇ ਛੋਟੇ ਬਿਜ਼ਨਸ ਦੀ ਵੈੱਬਸਾਈਟ ਬਣਾਉਂਦਾ ਹਾਂ।\nਲੋਕ ਤੁਹਾਨੂੰ ਲੱਭਣ, ਤੁਹਾਡਾ ਕੰਮ ਦੇਖਣ ਅਤੇ ਮੈਸੇਜ ਕਰਨ।\n{p0} ਤੋਂ ਸ਼ੁਰੂ। ਰੇਟ ਅਤੇ ਅਸਲੀ ਨਮੂਨੇ ਦੇਖੋ: {link}' },
+  { id: 'try', name: 'Try your own name', to: '/#try', en: 'Type your business name and see it as a website.\nIt is free, takes 10 seconds, and nothing is saved.\nTry it: {link}', hi: 'अपने बिज़नेस का नाम लिखें और उसे वेबसाइट बनते देखें।\nमुफ़्त है, 10 सेकंड लगते हैं, और कुछ भी सेव नहीं होता।\nयहाँ देखें: {link}', pa: 'ਆਪਣੇ ਬਿਜ਼ਨਸ ਦਾ ਨਾਮ ਲਿਖੋ ਅਤੇ ਉਸਨੂੰ ਵੈੱਬਸਾਈਟ ਬਣਦੇ ਦੇਖੋ।\nਮੁਫ਼ਤ ਹੈ, 10 ਸਕਿੰਟ ਲੱਗਦੇ ਹਨ, ਅਤੇ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।\nਇੱਥੇ ਦੇਖੋ: {link}' },
+  { id: 'night', name: 'Open at night', to: '/', en: 'Your shop closes at night. Your website stays open.\nPeople can see what you sell at any hour and message you.\nSee how it looks: {link}', hi: 'आपकी दुकान रात को बंद होती है। वेबसाइट खुली रहती है।\nलोग किसी भी समय आपका सामान देख सकते हैं और मैसेज कर सकते हैं।\nकैसी दिखती है, देखें: {link}', pa: 'ਤੁਹਾਡੀ ਦੁਕਾਨ ਰਾਤ ਨੂੰ ਬੰਦ ਹੁੰਦੀ ਹੈ। ਵੈੱਬਸਾਈਟ ਖੁੱਲ੍ਹੀ ਰਹਿੰਦੀ ਹੈ।\nਲੋਕ ਕਿਸੇ ਵੀ ਸਮੇਂ ਤੁਹਾਡਾ ਸਾਮਾਨ ਦੇਖ ਸਕਦੇ ਹਨ ਅਤੇ ਮੈਸੇਜ ਕਰ ਸਕਦੇ ਹਨ।\nਕਿਵੇਂ ਦੀ ਲੱਗਦੀ ਹੈ, ਦੇਖੋ: {link}' },
+  { id: 'store', name: 'Online store', to: '/#rates', en: 'Taking orders in chat all day?\nAn online store takes the order, the address and the payment for you.\nFrom {p3}: {link}', hi: 'सारा दिन चैट पर ऑर्डर लिखते हैं?\nऑनलाइन दुकान खुद ऑर्डर, पता और पैसे ले लेती है।\n{p3} से शुरू: {link}', pa: 'ਸਾਰਾ ਦਿਨ ਚੈਟ ’ਤੇ ਆਰਡਰ ਲਿਖਦੇ ਹੋ?\nਆਨਲਾਈਨ ਦੁਕਾਨ ਆਪੇ ਆਰਡਰ, ਪਤਾ ਅਤੇ ਪੈਸੇ ਲੈ ਲੈਂਦੀ ਹੈ।\n{p3} ਤੋਂ ਸ਼ੁਰੂ: {link}' },
+  { id: 'ads', name: 'Facebook and Instagram ads', to: '/#rates', en: 'Pressed “Boost” and nobody called?\nI set up your Facebook and Instagram ads properly and show you the real numbers.\nI never promise sales. From {p5}, plus your ad money: {link}', hi: '“Boost” दबाया और किसी का कॉल नहीं आया?\nमैं आपके Facebook और Instagram ads सही तरीके से लगाता हूँ और असली नंबर दिखाता हूँ।\nबिक्री का झूठा वादा नहीं। {p5} से शुरू, ad का पैसा अलग: {link}', pa: '“Boost” ਦਬਾਇਆ ਅਤੇ ਕਿਸੇ ਦੀ ਕਾਲ ਨਹੀਂ ਆਈ?\nਮੈਂ ਤੁਹਾਡੇ Facebook ਅਤੇ Instagram ads ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਲਗਾਉਂਦਾ ਹਾਂ ਅਤੇ ਅਸਲੀ ਨੰਬਰ ਦਿਖਾਉਂਦਾ ਹਾਂ।\nਵਿਕਰੀ ਦਾ ਝੂਠਾ ਵਾਅਦਾ ਨਹੀਂ। {p5} ਤੋਂ ਸ਼ੁਰੂ, ad ਦਾ ਪੈਸਾ ਵੱਖਰਾ: {link}' },
+  { id: 'work', name: 'Work you can open', to: '/#work', en: 'Websites I built that you can open right now: a chemist, an Ayurveda family business and a clothing brand.\nHave a look, then tell me what you sell: {link}', hi: 'मेरी बनाई वेबसाइटें, जो आप अभी खोल सकते हैं: एक केमिस्ट, एक आयुर्वेद का पारिवारिक बिज़नेस और एक कपड़ों का ब्रांड।\nदेखिए, फिर बताइए आप क्या बेचते हैं: {link}', pa: 'ਮੇਰੀਆਂ ਬਣਾਈਆਂ ਵੈੱਬਸਾਈਟਾਂ, ਜੋ ਤੁਸੀਂ ਹੁਣੇ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ: ਇੱਕ ਕੈਮਿਸਟ, ਇੱਕ ਆਯੁਰਵੇਦ ਦਾ ਪਰਿਵਾਰਕ ਬਿਜ਼ਨਸ ਅਤੇ ਇੱਕ ਕੱਪੜਿਆਂ ਦਾ ਬ੍ਰਾਂਡ।\nਦੇਖੋ, ਫਿਰ ਦੱਸੋ ਤੁਸੀਂ ਕੀ ਵੇਚਦੇ ਹੋ: {link}' },
+  { id: 'meet', name: 'Free meeting', to: '/#talk', en: 'Not sure what your business needs online?\nTalk to me for 30 minutes, free. WhatsApp, phone or video.\nPick a time: {link}', hi: 'समझ नहीं आ रहा कि बिज़नेस को ऑनलाइन क्या चाहिए?\n30 मिनट मुझसे बात करें, मुफ़्त। WhatsApp, फोन या वीडियो पर।\nसमय चुनें: {link}', pa: 'ਸਮਝ ਨਹੀਂ ਆ ਰਿਹਾ ਕਿ ਬਿਜ਼ਨਸ ਨੂੰ ਆਨਲਾਈਨ ਕੀ ਚਾਹੀਦਾ ਹੈ?\n30 ਮਿੰਟ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰੋ, ਮੁਫ਼ਤ। WhatsApp, ਫੋਨ ਜਾਂ ਵੀਡੀਓ ’ਤੇ।\nਸਮਾਂ ਚੁਣੋ: {link}' },
+  { id: 'bill', name: 'What the money is for', to: '/what-you-pay-for.html', en: 'Why does a website cost money, when it is “just a page”?\nI wrote the whole bill online, every part in easy words.\nRead it before you pay anyone: {link}', hi: 'वेबसाइट “बस एक पेज” है, तो पैसे किस बात के?\nमैंने पूरा बिल ऑनलाइन लिख दिया है, हर चीज़ आसान शब्दों में।\nकिसी को भी पैसे देने से पहले पढ़ें: {link}', pa: 'ਵੈੱਬਸਾਈਟ “ਬੱਸ ਇੱਕ ਪੇਜ” ਹੈ, ਤਾਂ ਪੈਸੇ ਕਿਸ ਗੱਲ ਦੇ?\nਮੈਂ ਪੂਰਾ ਬਿੱਲ ਆਨਲਾਈਨ ਲਿਖ ਦਿੱਤਾ ਹੈ, ਹਰ ਚੀਜ਼ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ।\nਕਿਸੇ ਨੂੰ ਵੀ ਪੈਸੇ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹੋ: {link}' },
+];
+const PLACES = [['whatsapp', 'WhatsApp'], ['instagram.com', 'Instagram'], ['facebook.com', 'Facebook'], ['linkedin.com', 'LinkedIn'], ['google-profile', 'Google profile']];
+let lang = store.get('post-lang') || 'en', place = 'whatsapp';
+const linkTo = p => { const [path, spot] = p.to.split('#'); return `${HOME}${path}?from=${place}${spot ? '#' + spot : ''}`; };
+function words(p) {
+  const own = S.site.prices || {}, list = pricesFor('IN'), cost = i => (own.INR ? '₹' + own.INR[i].toLocaleString('en-IN') : list.show(i));
+  return p[lang].replace(/\{p(\d)\}/g, (_, i) => cost(+i)).replace('{link}', linkTo(p));
+}
+const used = p => (store.get('posted') || {})[p.id + place];
+function done(p) { store.set('posted', { ...store.get('posted'), [p.id + place]: Date.now() }); on.draw(); }
+function posts() {
+  const list = [...POSTS].sort((a, b) => (used(a) || 0) - (used(b) || 0));
+  return section('Posts, ready to share', h('p', { class: 'soft' }, 'One a day is enough. Each link remembers the place, so Visitors shows which one worked.'),
+    chips(PLACES, place, v => { place = v; on.draw(); }, 'Where'), chips(Object.entries(LANGS), lang, v => { lang = v; store.set('post-lang', v); on.draw(); }, 'Language'),
+    h('ul', { class: 'posts' }, list.map((p, i) => { const text = words(p), at = used(p); return h('li', null, h('h4', null, p.name, at && h('small', null, `Shared ${ago(at)}`)), h('p', { lang }, text), h('div', { class: 'row' },
+      place === 'whatsapp' ? btn('Open WhatsApp', () => { open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); done(p); }, { kind: i ? '' : 'hot', icon: 'wa' }) : navigator.share && matchMedia('(pointer: coarse)').matches ? btn('Share', async () => { try { await navigator.share({ text }); done(p); } catch { /* closed without sharing */ } }, { kind: i ? '' : 'hot', icon: 'out' }) : null,
+      btn('Copy', async () => { await copy(text, 'Copied. Paste it in your post.'); done(p); }, { icon: 'copy' }))); })),
+    place === 'instagram.com' && h('p', { class: 'soft' }, 'Links in an Instagram caption cannot be tapped. Put the link in a story or in your bio.'));
+}
+
+/* ---------- people who went quiet ---------- */
+function quiet() {
+  const list = live('leads').filter(l => ['new', 'talking', 'priced'].includes(l.stage) && l.seen && (l.phone || l.email) && !(l.follow >= dayOf()) && Date.now() - (l.edited || l.at) > 3 * 864e5).sort((a, b) => (b.edited || b.at) - (a.edited || a.at)).slice(0, 8), say = l => replies().find(r => r.name === (l.stage === 'priced' ? 'Gentle reminder' : 'Ask for a call'));
+  return section('People who went quiet', list.length ? [h('p', { class: 'soft' }, 'They wrote to you, then nothing happened for 3 days. One friendly message often brings them back.'), h('ul', { class: 'links' }, list.map(l => h('li', null, h('a', { href: '#leads/' + l.id }, h('span', null, h('b', null, nameOf(l)), h('small', null, [l.need, landName(l.country), `last ${ago(l.edited || l.at)}`].filter(Boolean).join(', ')))), btn('Message', () => replySheet(l, say(l)), { icon: l.phone ? 'wa' : 'mail' }))))] : h('p', { class: 'soft' }, 'Nobody. Everyone who wrote to you has had an answer in the last 3 days, or has a reminder set.'));
+}
+
+/* ---------- outside tools ---------- */
+const TOOLS = [
+  { k: 'clarity', name: 'Microsoft Clarity', what: 'Watch recordings of real visits, and see where people stop. Free.', open: 'https://clarity.microsoft.com/projects', find: t => /"script",\s*"([a-z0-9]{6,20})"/.exec(t)?.[1] || /(?:projects\/view|clarity\.ms\/tag)\/([a-z0-9]{6,20})/.exec(t)?.[1] || /^[a-z0-9]{6,20}$/.exec(t)?.[0], steps: ['Open Clarity and log in with Google.', 'Add a new project: MantejTech, mantejtech.com.', 'Open Settings, then Setup, then Install manually, and copy the code.', 'Paste the whole code here. The panel finds the ID in it.'] },
+  { k: 'pixel', name: 'Meta Pixel', what: 'Tells Facebook and Instagram which ad brought an enquiry. Useful once you run your own ads.', open: 'https://business.facebook.com/events_manager2', find: t => /fbq\(\s*['"]init['"]\s*,\s*['"](\d{10,20})['"]/.exec(t)?.[1] || /facebook\.com\/tr\?id=(\d{10,20})/.exec(t)?.[1] || /^\d{10,20}$/.exec(t)?.[0], steps: ['Open Events Manager and log in with Facebook.', 'Connect a new data source and choose Web.', 'Copy the ID of the pixel, or its whole code.', 'Paste it here.'] },
+  { k: 'google', name: 'Google Analytics and Ads', what: 'Google’s own count of visits, and which Google ad brought an enquiry.', open: 'https://analytics.google.com/', find: t => /\b(?:G|GT|AW|GTM)-[A-Z0-9]{4,20}\b/.exec(t)?.[0], steps: ['Open Google Analytics and make an account for MantejTech.', 'Add a web stream for https://mantejtech.com.', 'Copy the ID that starts with G-, or the whole tag.', 'Paste it here.'] },
+];
+let checked = {}, asking = false;
+async function check() { if (asking) return; asking = true; try { checked = (await api('tag-check', {})).check; } catch { checked = {}; } asking = false; on.draw(); }
+async function put(t, id) {
+  try { const got = await api('site', { site: { ...S.site, tags: { ...S.site.tags, [t.k]: id } } }); S.site = got.site; heard(got); checked = {}; on.draw(); toast(id ? `${t.name} is on. It starts within a minute.` : `${t.name} is off`); if (id && t.k === 'clarity') check(); } catch (e) { toast(e.message, null, true); }
+}
+function tool(t) {
+  const id = S.site.tags?.[t.k], head = h('header', null, h('div', null, h('h4', null, t.name), h('p', null, t.what)), pill(id ? 'won' : 'draft', id ? 'On' : 'Off'));
+  if (id) return h('li', null, head, checked[t.k] === false && h('p', { class: 'warn bad' }, h('span', null, `${t.name} does not know this ID. Copy it again.`)), h('p', { class: 'soft' }, `ID ${id}. It counts only visitors who say yes to cookies.`), h('div', { class: 'row' }, go('Open', t.open, { icon: 'out' }), btn('Switch off', () => put(t, ''))));
+  const box = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'data-f': 'tag-' + t.k }), err = h('p', { class: 'err', role: 'alert', hidden: true });
+  return h('li', null, head, h('details', null, h('summary', null, 'Set it up'), h('div', { class: 'stack' }, h('ol', null, t.steps.map(s => h('li', null, s))), go('Open ' + t.name, t.open, { icon: 'out' }), h('form', { class: 'form', novalidate: true, onsubmit: e => { e.preventDefault(); const got = t.find(box.value.trim()); if (!got) { err.textContent = 'There is no ID in this. Copy the ID or the whole code again.'; err.hidden = false; box.focus(); return; } put(t, got); } }, field('ID or code', box), err, h('div', { class: 'row' }, h('button', { type: 'submit', class: 'btn' }, 'Switch on'))))));
+}
+const tools = () => section('Tools that show what works', h('p', { class: 'soft' }, 'When one is on, your website asks visitors about cookies first. Nothing loads for people who say no, and your own Visitors page keeps counting everyone.'), h('ul', { class: 'tools-on' }, TOOLS.map(tool)));
+const spots = () => section('Your other places', h('ul', { class: 'links' }, [['Google Business Profile', 'Photos, reviews and your spot on Google Maps', 'https://business.google.com/locations'], ['Google Search Console', 'What people search before they find you', 'https://search.google.com/search-console'], ['Meta Ads Manager', 'Your own Facebook and Instagram ads', 'https://adsmanager.facebook.com/']].map(([n, t, u]) => h('li', null, h('span', null, h('b', null, n), h('small', null, t)), go('Open', u, { icon: 'out' })))));
+
+export default { name: 'Marketing', full: true, enter: () => { checked = {}; if (S.site.tags?.clarity) check(); }, list: () => [posts(), h('div', { class: 'halves' }, h('div', { class: 'stack' }, quiet(), spots()), tools())], sub: () => { const n = TOOLS.filter(t => S.site.tags?.[t.k]).length; return n ? `${plural(n, 'tool')} on` : 'Bring people to your website'; } };

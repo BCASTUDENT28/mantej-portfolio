@@ -18,7 +18,7 @@ async function onLead(q, line, change = {}) {
   await one('HSET', 'mt:leads', lead.id, JSON.stringify(lead));
 }
 
-const pay = b => ({ upi: b?.upi, payOther: b?.payOther }); // sent only after they say yes
+const pay = b => ({ upi: b?.upi, payOther: b?.payOther, payLink: b?.payLink }); // sent only after they say yes
 export async function GET(request) {
   if (!hasStore()) return answer({ error: 'missing' }, 404);
   try {

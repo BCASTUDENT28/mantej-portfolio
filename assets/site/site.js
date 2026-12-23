@@ -9,7 +9,8 @@ import { GROUPS, LANGS, MONTHLY, PAGE, PLANS, SAY, TRADES } from './words.js';
 
 // Prices live in places.js, plan names and translations in words.js.
 const WHATSAPP = '918054100076';
-const EMAIL = 'hustlesmith.co@gmail.com';
+const EMAIL = 'hello@mantejtech.com';
+const SPARE = 'hustlesmith.co@gmail.com'; // where the form goes when our own server is down: FormSubmit already knows this inbox
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -549,7 +550,7 @@ async function deliver(d) {
   hit(d.kind === 'order' ? 'sent' : d.kind); let saved = false;
   try { const r = await post('/api/lead', body), j = await r.json(); saved = r.ok && j.ok; if (saved && j.alerted !== false) return true; } catch { /* next way */ }
   if (/^(www\.)?mantejtech\.com$|^mantej\.vercel\.app$/.test(location.hostname)) { // also when it was saved but no alert reached the phone
-    try { const r = await post(`https://formsubmit.co/ajax/${mail(EMAIL)}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
+    try { const r = await post(`https://formsubmit.co/ajax/${mail(SPARE)}`, { ...body, _subject: `Website: ${d.kind === 'call' ? 'call me back' : d.business || 'new message'}`, _template: 'table', _captcha: 'false' }); if (r.ok && String((await r.json()).success) === 'true') return true; } catch { /* next way */ }
   }
   return saved;
 }

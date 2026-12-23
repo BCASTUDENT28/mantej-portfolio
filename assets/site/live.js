@@ -20,6 +20,7 @@ async function refresh() {
 export const settled = draft ? Promise.resolve(false) : refresh();
 
 export const word = (key, lang) => owner.texts?.[lang]?.[key];
+let tools = null;
 const running = x => x?.on && (!x.until || x.until >= today());
 const inLang = (x, lang) => x.text?.[lang] || x.text?.en || '';
 export const phone = fallback => owner.whatsapp || fallback;
@@ -28,7 +29,7 @@ export const mail = fallback => owner.email || fallback;
 // puts the owner's contact, offer and message on the page. Safe to call again.
 export function dress(lang, was) {
   document.querySelectorAll('a[href^="https://wa.me/"]:not(.wa)').forEach(a => { a.href = `https://wa.me/${phone(was.phone)}`; });
-  document.querySelectorAll('a[href^="mailto:"]').forEach(a => { a.href = `mailto:${mail(was.mail)}`; });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => { a.href = `mailto:${mail(was.mail)}`; if ('mail' in a.dataset) a.textContent = mail(was.mail); });
   for (const id of ['shops', 'try', 'world', 'know']) {
     const off = !!owner.hide?.includes(id), part = document.getElementById(id); if (part) part.hidden = off;
     document.querySelectorAll(`.top nav a[href$="#${id}"]`).forEach(a => { a.hidden = off; });
@@ -37,6 +38,7 @@ export function dress(lang, was) {
   if (offer) { offer.hidden = !text || get(sessionStorage, 'mt.offer') === text; offer.querySelector('a').textContent = text; offer.lang = lang; }
   const notice = document.getElementById('notice'), say = running(owner.notice) ? inLang(owner.notice, lang) : '';
   if (notice) { notice.hidden = !say; notice.textContent = say; notice.lang = lang; }
+  if (!params.has('preview')) settled.then(() => { const list = owner.tags || {}; if (tools || Object.values(list).some(Boolean)) (tools ||= import('./tags.js')).then(m => m.tags(list, lang, [...sent])).catch(() => {}); }); // Clarity, Meta and Google, only if the owner uses them
 }
 document.querySelector('#offer button')?.addEventListener('click', e => { const o = e.currentTarget.parentElement; o.hidden = true; set(sessionStorage, 'mt.offer', o.querySelector('a').textContent); });
 { const bar = document.getElementById('offer'), look = () => bar.classList.toggle('away', scrollY > innerHeight * .7); if (bar) { addEventListener('scroll', look, { passive: true }); look(); } } // seen once, then out of the way
@@ -54,7 +56,7 @@ function cameFrom() {
 const first = !get(sessionStorage, 'mt.from'); export const source = get(sessionStorage, 'mt.from') || cameFrom(); if (first) set(sessionStorage, 'mt.from', source);
 const sent = new Set();
 export function hit(e, more = {}) {
-  if (params.has('preview') || sent.has(e)) return; sent.add(e);
+  if (params.has('preview') || sent.has(e)) return; sent.add(e); document.dispatchEvent(new CustomEvent('mt:hit', { detail: e }));
   fetch('/api/hit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e, ...more }) }).catch(() => {});
 }
 const device = () => (!matchMedia('(pointer: coarse)').matches ? 'computer' : Math.min(screen.width, screen.height) > 700 ? 'tablet' : 'phone');

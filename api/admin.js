@@ -85,6 +85,11 @@ const WORK = {
     return answer({ devices, telegram: tg, mail: m.ok, mailCheck: !m.ok && mailKeys().any ? (m.why === 'none' ? await mailCheck() : m) : null, check: check?.ok ? { ...check, ok: false, why: 'blocked' } : check, alerts: await alerts() });
   },
   async 'telegram-check'() { if (await tooOften('telegram', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await telegramCheck() }); },
+  async 'tag-check'() { // Clarity answers with an empty page when it does not know the ID. Meta and Google do not tell
+    if (await tooOften('tag-check', 40, 600)) return answer({ error: 'slow-down' }, 429); const id = (await getJson('mt:site'))?.tags?.clarity; let clarity = null;
+    if (id) try { const r = await fetch('https://www.clarity.ms/tag/' + encodeURIComponent(id), { signal: AbortSignal.timeout(6000) }); clarity = r.status === 200 ? true : r.status === 204 || r.status === 404 ? false : null; } catch { /* no answer, so nothing to say */ }
+    return answer({ check: { clarity } });
+  },
   async 'mail-check'() { if (await tooOften('mail-check', 40, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await mailCheck() }); },
   // an email the owner wrote in the panel, to one person
   async mail({ to, subject, text: words, once }) {

@@ -44,8 +44,9 @@ function form() {
 function payBox(q, from, t) {
   const box = el('section', 'card', el('h2', '', w('pay', { m: cash(t.next, q.money) }))), upi = from.upi && q.money === 'INR';
   if (upi) { const u = upiLink(from.upi, from.name || 'MantejTech', t.next, q.no); box.append(el('p', '', w('upi')), qrSvg(u, w('upi')), el('p', 'id', from.upi), link(w('upiGo'), u, 'hot upi')); }
+  if (from.payLink) box.append(...(upi ? [el('h3', '', w('card'))] : []), el('p', '', w('cardP', { m: cash(t.next, q.money), n: q.no })), link(w('cardGo'), from.payLink, upi ? '' : 'hot'));
   if (from.payOther) box.append(el('h3', '', w('other')), el('p', 'lines', from.payOther));
-  box.append(el('p', 'soft', w(upi || from.payOther ? 'note' : 'how'))); return box;
+  box.append(el('p', 'soft', w(upi || from.payOther || from.payLink ? 'note' : 'how'))); return box;
 }
 function work(p) {
   const n = p.jobs.filter(j => j.done).length, bar = el('div', 'meter', el('i')); bar.firstChild.style.width = (p.jobs.length ? n / p.jobs.length * 100 : 0) + '%';

@@ -32,11 +32,14 @@ export const RECORDS = {
 const three = max => shape({ en: long(max), hi: long(max), pa: long(max) });
 const texts = v => { const o = {}; for (const l of ['en', 'hi', 'pa']) { o[l] = {}; for (const [k, t] of Object.entries(v?.[l] || {}).slice(0, 300)) if (/^\w{1,30}$/.test(k) && typeof t === 'string' && t.trim()) o[l][k] = block(t, 1200); } return o; };
 const prices = v => { const o = {}; for (const [k, list] of Object.entries(v || {}).slice(0, 60)) if (/^[A-Z]{3}(_LOW)?$/.test(k) && Array.isArray(list) && list.length === 11) { const row = list.map(num(0, 1e9)); if (row.every(n => n !== null && n > 0)) o[k] = row; } return o; };
+// public ids of the marketing tools. They are not secrets, every website that uses these tools shows its own.
+const like = re => v => { const t = text(v, 40); return re.test(t) ? t : ''; };
+export const cleanTags = shape({ clarity: like(/^[a-z0-9]{6,20}$/), pixel: like(/^\d{10,20}$/), google: like(/^(G|GT|AW|GTM)-[A-Z0-9]{4,20}$/) });
 export const SECTIONS = ['shops', 'try', 'world', 'know'];
 // Shown to everyone on the website
 export const cleanSite = shape({
   prices, texts, offer: shape({ on: yes, text: three(160), until: day }), notice: shape({ on: yes, text: three(300), until: day }),
-  whatsapp: v => { const p = text(v, 20).replace(/\D/g, ''); return p.length >= 8 && p.length <= 15 ? p : ''; }, email, hide: v => (Array.isArray(v) ? SECTIONS.filter(s => v.includes(s)) : []), hello: v => v !== false,
+  whatsapp: v => { const p = text(v, 20).replace(/\D/g, ''); return p.length >= 8 && p.length <= 15 ? p : ''; }, email, hide: v => (Array.isArray(v) ? SECTIONS.filter(s => v.includes(s)) : []), hello: v => v !== false, tags: cleanTags,
 });
 // When people can book a meeting, in India time. "from" and "to" are minutes after midnight, "notice" is the shortest warning.
 export const cleanMeet = shape({
@@ -44,4 +47,4 @@ export const cleanMeet = shape({
   mins: v => ([15, 30, 60].includes(v) ? v : 30), notice: int(0, 10080, 30), ahead: int(1, 60, 14), link: link(300), off: v => (Array.isArray(v) ? [...new Set(v.map(day).filter(Boolean))].sort().slice(-60) : []),
 });
 // Used on quotes and in the panel
-export const cleanBusiness = shape({ name: str(80), owner: str(80), address: long(400), taxId: str(40), upi: v => (/^[\w.-]{2,64}@[a-zA-Z][\w.-]{1,40}$/.test(text(v, 110)) ? text(v, 110) : ''), payOther: long(1200), terms: long(3000), goal: num(0, 1e9), goalMoney: money, meet: cleanMeet });
+export const cleanBusiness = shape({ name: str(80), owner: str(80), address: long(400), taxId: str(40), upi: v => (/^[\w.-]{2,64}@[a-zA-Z][\w.-]{1,40}$/.test(text(v, 110)) ? text(v, 110) : ''), payOther: long(1200), payLink: v => { const u = link(300)(v); return u.startsWith('https://') ? u : ''; }, terms: long(3000), goal: num(0, 1e9), goalMoney: money, meet: cleanMeet });

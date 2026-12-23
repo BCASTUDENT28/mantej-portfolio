@@ -17,7 +17,7 @@ const touched = () => { bar.hidden = !dirty(); };
 const put = fn => { fn(mine); touched(); };
 async function save(e) {
   const b = e.currentTarget; b.disabled = true;
-  try { const got = await api('site', { site: mine }); S.site = got.site; heard(got); mine = null; sync(); on.draw(); toast('Done. Visitors see it within a minute.', { label: 'Open website', run: () => open('/', '_blank', 'noopener') }); } catch (x) { b.disabled = false; toast(x.message, null, true); }
+  try { const got = await api('site', { site: { ...mine, tags: S.site.tags } }); S.site = got.site; heard(got); mine = null; sync(); on.draw(); toast('Done. Visitors see it within a minute.', { label: 'Open website', run: () => open('/', '_blank', 'noopener') }); } catch (x) { b.disabled = false; toast(x.message, null, true); }
 }
 function preview() {
   try { sessionStorage.setItem('mt.draft', JSON.stringify(mine)); } catch { toast('This browser does not allow a preview here.', null, true); return; }
@@ -60,7 +60,7 @@ function texts() {
   return section('Words on the website', h('div', { class: 'tools' }, h('input', { type: 'search', placeholder: 'Search a line you see on the website', 'aria-label': 'Search words', value: q, 'data-f': 'word-q', oninput: e => { q = e.target.value; draw(); } })), chips(Object.entries(LANGS), lang, v => { lang = v; on.draw(); }, 'Language'), box);
 }
 const PARTS = [['shops', 'Shops film', 'The full-screen film that says who you build for'], ['try', 'Type your name', 'Where visitors see their own business as a website'], ['world', 'World map', 'The map with their country and your time'], ['know', 'Questions', 'Common questions and answers']];
-const contact = () => [section('Contact', h('div', { class: 'two' }, field('WhatsApp number', h('input', { type: 'tel', value: mine.whatsapp, placeholder: '918054100076', 'data-f': 'site-wa', oninput: e => put(m => { m.whatsapp = e.target.value.replace(/\D/g, ''); }) }), 'With the country code, without +. Empty means the first number.'), field('Email', h('input', { type: 'email', value: mine.email, placeholder: 'hustlesmith.co@gmail.com', 'data-f': 'site-mail', oninput: e => put(m => { m.email = e.target.value.trim(); }) }), 'If you change it, the new address must confirm the form emails once.'))),
+const contact = () => [section('Contact', h('div', { class: 'two' }, field('WhatsApp number', h('input', { type: 'tel', value: mine.whatsapp, placeholder: '918054100076', 'data-f': 'site-wa', oninput: e => put(m => { m.whatsapp = e.target.value.replace(/\D/g, ''); }) }), 'With the country code, without +. Empty means the first number.'), field('Email', h('input', { type: 'email', value: mine.email, placeholder: 'hello@mantejtech.com', 'data-f': 'site-mail', oninput: e => put(m => { m.email = e.target.value.trim(); }) }), 'If you change it, the new address must confirm the form emails once.'))),
   section('Welcome screen', h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: mine.hello, onchange: e => put(m => { m.hello = e.target.checked; }) }), h('span', null, h('b', null, 'Greet first-time visitors'), h('small', null, 'It finds their country on the Earth and asks for a number or email.')))),
   section('Parts of the home page', PARTS.map(([k, t, about]) => h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: !mine.hide.includes(k), onchange: e => put(m => { m.hide = e.target.checked ? m.hide.filter(x => x !== k) : [...m.hide, k]; }) }), h('span', null, h('b', null, t), h('small', null, about)))))];
 

@@ -113,7 +113,7 @@ function words() {
   const names = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
   lands.forEach(s => { s.replaceChildren(...names.map(([c, n]) => el('option', { value: c, textContent: `${pricesFor(c).sign} ${SHORT[c] || n}` }))); s.value = land; });
   $$('[data-t]').forEach(n => put(n, word(n.dataset.t, lang) ?? PAYPAGE[lang]?.[n.dataset.t] ?? PAGE[lang]?.[n.dataset.t] ?? n.en));
-  dress(lang, { phone: '918054100076', mail: 'hustlesmith.co@gmail.com' });
+  dress(lang, { phone: '918054100076', mail: 'hello@mantejtech.com' });
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
   $$('button', plansBox).forEach(b => put(b, PLANS[lang][b.dataset.plan][0]));
   $('#total').textContent = prices.show(8); if (!pay.disabled) put(pay, say('buy', { p: prices.show(8) })); if (endLine.classList.contains('on')) put(endLine, PAY[lang].ends[scene]);

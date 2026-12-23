@@ -187,3 +187,8 @@ dialog{color:inherit}.sheet{width:min(620px,calc(100vw - 24px));max-width:none;m
 .meets{display:grid}.meet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--hair)}.meet:first-child{border-top:0}
 .meet .at{flex:none;width:84px}.meet .at b{display:block;font-size:18px;white-space:nowrap}.meet small{display:block;color:var(--soft)}.meet .who{flex:1 1 180px;min-width:0}.meet .who>a,.meet .who>b{font-weight:600}.meet .who p{margin-top:4px;white-space:pre-line}
 .chips[aria-label=Days]{flex-wrap:wrap;overflow:visible}
+/* marketing */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}.posts li{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:14px 15px;border:1px solid var(--hair);border-radius:var(--r);background:var(--raise)}
+.box :is(.posts,.tools-on) h4{margin:0}.posts h4{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:16px}.posts small{color:var(--soft);font-weight:400;font-size:14px}.posts p{white-space:pre-line;overflow-wrap:anywhere}
+.tools-on>li{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--hair)}.tools-on>li:first-child{border-top:0;padding-top:0}.tools-on h4{font-size:16px}.tools-on header .pill{align-self:start}
+.tools-on summary{display:flex;align-items:center;min-height:var(--tap);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.tools-on ol{display:grid;gap:4px;padding-left:20px;list-style:decimal}
