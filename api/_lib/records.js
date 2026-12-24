@@ -19,7 +19,7 @@ const line = shape({ at: time, text: long(1500) });
 
 export const STAGES = ['new', 'talking', 'priced', 'won', 'lost'];
 export const RECORDS = {
-  leads: shape({ kind: pick(['order', 'call', 'hello', 'manual', 'meet', 'price'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 13), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
+  leads: shape({ kind: pick(['order', 'call', 'hello', 'manual', 'meet', 'price'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 18), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
   quotes: shape({ leadId: id, no: str(30), status: pick(['draft', 'sent', 'accepted', 'declined']), lang, money, name: str(80), business: str(100), phone, email, country: code, title: str(120), intro: long(1200), items: many(shape({ name: str(120), note: long(1200), qty: num(0, 9999, 1), price: num(0, 1e9, 0) }), 40), off: num(0, 1e9, 0), taxName: str(20), tax: num(0, 100, 0), days: str(40), until: day, parts: many(shape({ name: str(60), pct: num(0, 100, 0) }), 8), terms: long(3000), payments: many(shape({ at: day, amount: num(0, 1e9, 0), how: str(40), note: str(120) }), 60), sentAt: time, trash: time, example: yes }),
   projects: shape({ leadId: id, quoteId: id, name: str(120), client: str(100), stage: pick(['next', 'building', 'review', 'live', 'paused']), due: day, share: yes, live: link(300), draft: link(300), note: long(4000), jobs: many(shape({ text: str(160), done: yes }), 80), trash: time, example: yes }),
   sites: shape({ name: str(100), url: link(300), watch: yes, domainEnds: day, careEnds: day, note: long(1000), leadId: id, trash: time, example: yes }),
@@ -31,7 +31,7 @@ export const RECORDS = {
 
 const three = max => shape({ en: long(max), hi: long(max), pa: long(max) });
 const texts = v => { const o = {}; for (const l of ['en', 'hi', 'pa']) { o[l] = {}; for (const [k, t] of Object.entries(v?.[l] || {}).slice(0, 300)) if (/^\w{1,30}$/.test(k) && typeof t === 'string' && t.trim()) o[l][k] = block(t, 1200); } return o; };
-const prices = v => { const o = {}; for (const [k, list] of Object.entries(v || {}).slice(0, 60)) if (/^[A-Z]{3}(_LOW)?$/.test(k) && Array.isArray(list) && list.length >= 11 && list.length <= 14) { const row = list.map(num(0, 1e9)); if (row.every(n => n !== null && n > 0)) o[k] = row; } return o; };
+const prices = v => { const o = {}; for (const [k, list] of Object.entries(v || {}).slice(0, 60)) if (/^[A-Z]{3}(_LOW)?$/.test(k) && Array.isArray(list) && list.length >= 11 && list.length <= 19) { const row = list.map(num(0, 1e9)); if (row.every(n => n !== null && n > 0)) o[k] = row; } return o; };
 // public ids of the marketing tools. They are not secrets, every website that uses these tools shows its own.
 const like = re => v => { const t = text(v, 40); return re.test(t) ? t : ''; };
 export const cleanTags = shape({ clarity: like(/^[a-z0-9]{6,20}$/), pixel: like(/^\d{10,20}$/), google: like(/^(G|GT|AW|GTM)-[A-Z0-9]{4,20}$/) });

@@ -1,5 +1,5 @@
 // what-you-pay-for.html: the layers, one tap in slow motion, languages, tools and the bill
-import { dress, hit, settled, word } from './live.js';
+import { dress, gently, hit, settled, textsIn, word } from './live.js';
 import { COUNTRIES, countryName, locate, pricesFor } from './places.js';
 import { packOf, packSay } from './packs.js';
 import { LANGS, linkOf, MONTHLY, PAGE, PLANS } from './words.js';
@@ -95,7 +95,7 @@ const about = t => { tellName.textContent = t[1]; tellWhat.textContent = t[2]; t
 const bill = $('#bill'), list = $('#billList'), plansBox = $('#plans'), asked = Number(new URLSearchParams(location.search).get('plan') ?? 1); let plan = BILL[asked] ? asked : 1;
 function print(i, still) {
   plan = i; const keys = BILL[i].split(' ');
-  pressed($$('button', plansBox), $(`[data-plan="${i}"]`, plansBox));
+  const mine = $(`[data-plan="${i}"]`, plansBox); pressed($$('button', plansBox), mine); plansBox.scrollBy({ left: mine.getBoundingClientRect().left - plansBox.getBoundingClientRect().left - 40, behavior: still || reduce ? 'instant' : 'smooth' });
   put($('#billName'), PLANS[lang][i][0]); put($('#billCount'), say('count', { n: keys.length })); put($('#billPrice'), price(i));
   list.replaceChildren(...keys.map((k, n) => { const li = put(el('li'), say(k)); li.style.setProperty('--d', n * 55 + 'ms'); return li; }));
   const p = packOf(i, lang, prices);
@@ -109,24 +109,29 @@ Object.keys(BILL).map(Number).forEach(i => { const b = el('button', { type: 'but
 /* ---------- country and language ---------- */
 const lands = $$('[data-land]');
 $$('[data-t]').forEach(n => { n.en = n.textContent; });
-function words() {
-  const names = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
-  lands.forEach(s => { s.replaceChildren(...names.map(([c, n]) => el('option', { value: c, textContent: `${pricesFor(c).sign} ${SHORT[c] || n}` }))); s.value = land; });
-  $$('[data-t]').forEach(n => put(n, word(n.dataset.t, lang) ?? PAYPAGE[lang]?.[n.dataset.t] ?? PAGE[lang]?.[n.dataset.t] ?? n.en));
+const TEXTS = textsIn('[data-t]');
+const rewrite = () => [...TEXTS.map(([box, list]) => [box, () => list.forEach(n => put(n, word(n.dataset.t, lang) ?? PAYPAGE[lang]?.[n.dataset.t] ?? PAGE[lang]?.[n.dataset.t] ?? n.en))]), [bill, odds], ...lands.map(s => [s, () => fillLands([s])])];
+const words = () => rewrite().forEach(([, work]) => work());
+function fillLands(some) {
+  const order = new Intl.Collator(lang), names = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => order.compare(a[1], b[1]));
+  some.forEach(s => { s.replaceChildren(...names.map(([c, n]) => el('option', { value: c, textContent: `${pricesFor(c).sign} ${SHORT[c] || n}` }))); s.value = land; });
+}
+function odds() {
   dress(lang, { phone: '918054100076', mail: 'hello@mantejtech.com' });
   $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
   $$('button', plansBox).forEach(b => put(b, PLANS[lang][b.dataset.plan][0]));
   $('#total').textContent = prices.show(8); if (!pay.disabled) put(pay, say('buy', { p: prices.show(8) })); if (endLine.classList.contains('on')) put(endLine, PAY[lang].ends[scene]);
   print(plan, true); put(uses, fill(PAY[lang].uses[job], { n: TOOLS.filter(t => t[4].includes(job)).length }));
 }
-function setLang(l) {
+function setLang(l, pressed) {
   lang = l; store.set('lang', l);
   if (FONTS[l] && !$(`#font-${l}`)) document.head.append(el('link', { id: 'font-' + l, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${FONTS[l]}&display=swap` }));
-  words();
+  if (!pressed) return words();
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === l)); gently(pressed, rewrite());
 }
-$$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { const b = el('button', { type: 'button', textContent: n, lang: l }); b.addEventListener('click', () => setLang(l)); return b; })));
-const setLand = c => { land = c; prices = pricesFor(c); words(); };
-lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setLand(s.value); }));
+$$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { const b = el('button', { type: 'button', textContent: n, lang: l }); b.addEventListener('click', () => setLang(l, b)); return b; })));
+const setLand = (c, pressed) => { land = c; prices = pricesFor(c); if (pressed) gently(pressed, rewrite()); else words(); };
+lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setLand(s.value, s); }));
 
 setLang(lang);
 settled.then(changed => { if (changed) setLand(land); });

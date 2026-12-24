@@ -5,7 +5,7 @@ export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, 
   const locale = () => (lang() === 'en' ? 'en-GB' : lang() + '-IN'), at = t => new Intl.DateTimeFormat(lang() === 'en' ? 'en-US' : lang() + '-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).format(t);
   // most browsers do not know Punjabi months and days
   const PA = { m: ['ਜਨ', 'ਫ਼ਰ', 'ਮਾਰਚ', 'ਅਪ੍ਰੈ', 'ਮਈ', 'ਜੂਨ', 'ਜੁਲਾ', 'ਅਗ', 'ਸਤੰ', 'ਅਕਤੂ', 'ਨਵੰ', 'ਦਸੰ'], d: ['ਐਤ', 'ਸੋਮ', 'ਮੰਗਲ', 'ਬੁੱਧ', 'ਵੀਰ', 'ਸ਼ੁੱਕਰ', 'ਸ਼ਨੀ'] };
-  const keyOf = t => new Intl.DateTimeFormat('en-CA').format(t), date = t => lang() === 'pa' ? `${new Date(t).getDate()} ${PA.m[new Date(t).getMonth()]}` : new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(t);
+  const keys = new Intl.DateTimeFormat('en-CA'), keyOf = t => keys.format(t), date = t => lang() === 'pa' ? `${new Date(t).getDate()} ${PA.m[new Date(t).getMonth()]}` : new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(t);
   const near = t => (keyOf(t) === keyOf(Date.now()) ? say('today') : keyOf(t) === keyOf(Date.now() + 864e5) ? say('tomorrow') : lang() === 'pa' ? PA.d[new Date(t).getDay()] : new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(t));
   const full = t => `${near(t)}, ${date(t)}, ${at(t)}`;
 
@@ -21,6 +21,7 @@ export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, 
     const list = fresh();
     put($('#nextFree'), list.length ? say('nextFree', { t: `${near(list[0])}, ${at(list[0])}` }) : say('pickAny'));
     quick.replaceChildren(...list.slice(0, 5).map((t, i) => { const b = el('button', { type: 'button', className: i ? '' : 'soon' }, put(el('small'), near(t)), put(el('b'), at(t))); b.addEventListener('click', () => open(t)); return b; }));
+    if (!box.open && !start) return; // the window draws the rest when it opens
     if (!times) { days.replaceChildren(); hours.replaceChildren(); none.hidden = false; put(none, say(failed ? 'timesFail' : 'timesLoad')); return; }
     const groups = new Map(); list.forEach(t => { const k = keyOf(t); groups.set(k, [...(groups.get(k) || []), t]); });
     if (!groups.has(day)) day = groups.keys().next().value || '';
@@ -34,8 +35,8 @@ export function createMeet({ $, $$, el, put, say, lang, place, contactOf, body, 
   function choose(t) { start = t; put($('#mPicked'), full(t)); err.hidden = true; one.hidden = true; two.hidden = false; box.scrollTop = 0; $('h2', two).focus({ preventScroll: true }); }
   function back(focus = true) { start = 0; two.hidden = true; one.hidden = false; if (focus) $('h2', one).focus({ preventScroll: true }); }
   function open(t = 0) {
-    form.hidden = false; done.hidden = true; err.hidden = true; if (t) choose(t); else back(false); draw(); hit('meetopen');
-    if (!box.open) box.showModal(); if (!t) { $('h2', one).focus({ preventScroll: true }); load(); }
+    form.hidden = false; done.hidden = true; err.hidden = true; if (t) choose(t); else back(false); if (!box.open) box.showModal(); draw(); hit('meetopen');
+    if (!t) { $('h2', one).focus({ preventScroll: true }); load(); }
   }
   $$('[data-meet]').forEach(b => b.addEventListener('click', () => open()));
   $$('[data-shut]', box).forEach(b => b.addEventListener('click', () => box.close())); box.addEventListener('click', e => { if (e.target === box) box.close(); });

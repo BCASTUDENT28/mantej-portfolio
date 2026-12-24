@@ -16,8 +16,8 @@ const FIRST = {
   pa: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ{name}, ਮੈਂ MantejTech ਤੋਂ ਮਨਤੇਜ। {need} ਦਾ ਪੂਰਾ ਰੇਟ: {link}\nਆਪਣੇ ਬਿਜ਼ਨਸ ਬਾਰੇ ਦੱਸੋ।',
 };
 export function firstReply(d, plan) {
-  const need = d.need.replace(/\s*\(.*$/, ''); if (!need || !Number.isInteger(plan) || plan < 0 || plan > 13) return '';
-  const link = `https://mantejtech.com/?pack=${plan < 5 ? 'web:' + plan : plan < 8 ? 'ads:' + (plan - 5) : plan < 11 ? 'auto:' + (plan - 8) : 'google:' + (plan - 11)}`;
+  const need = d.need.replace(/\s*\(.*$/, ''); if (!need || !Number.isInteger(plan) || plan < 0 || plan > 18) return '';
+  const link = `https://mantejtech.com/?pack=${plan < 5 ? 'web:' + plan : plan < 8 ? 'ads:' + (plan - 5) : plan < 11 ? 'auto:' + (plan - 8) : plan < 14 ? 'google:' + (plan - 11) : 'social:' + (plan - 14)}`;
   return (FIRST[d.lang] || FIRST.en).replace(/\{(\w+)\}/g, (_, k) => ({ name: d.name && ' ' + d.name.split(' ')[0].slice(0, 20), need, link })[k]);
 }
 

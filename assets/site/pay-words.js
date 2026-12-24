@@ -77,6 +77,7 @@ export const BILL = {
   0: 'd1 d2 d3 p1 p5 l1 l3 l4 l6', 1: 'd1 d2 d3 p2 p5 p6 l1 l2 l3 l4 l6', 2: 'd1 d4 d2 d3 p2 p5 p6 b1 l1 l2 l3 l4 l6',
   3: 'd1 d2 d3 p3 p5 b2 b3 b4 b5 b6 l1 l3 l4 l5 l6', 4: 'd1 d2 d3 p4 b3 b7 b8 l1 l3 l4 l7 l6', 6: 'a1 a2 a3 a4 a5 a6', 10: 'h1 h2 h3 h4 h5',
   11: 'g1 g2 g3 g4 g5 g6', 12: 'a1 w1 w2 w3 a5 a6', 13: 'e1 e2 e3 e4 e5 a6',
+  14: 'i1 i2 i3 i4 a6', 15: 'v1 v2 v3 v4 v5', 16: 'o1 o2 o3 o4 o5', 17: 'c1 c2 c3 c4 c5', 18: 'q1 q2 d2 q3 q4',
 };
 
 export const PAY = {
@@ -92,6 +93,11 @@ export const PAY = {
     g1: 'Profile made, or your old one claimed', g2: 'Right category, area and hours', g3: 'Photos cropped and added', g4: 'Services written in easy words', g5: 'A link that opens the review box', g6: 'Google’s check, done together with you',
     w1: 'Words people really type, picked one by one', w2: 'Words that waste money blocked', w3: 'Ads written and tested against each other',
     e1: 'What people near you search for', e2: 'Page titles and text rewritten', e3: 'New pages for those searches', e4: 'Slow pages and errors fixed', e5: 'Google Search Console set up and watched',
+    i1: 'A plan for the month, agreed with you', i2: '12 posts designed in your colours', i3: 'Captions written and posted on time', i4: 'Bio, highlights and shop link tidied up',
+    v1: 'Your clips sorted, the best parts picked', v2: 'Cut, colour and sound cleaned up', v3: 'Words on screen, so it works without sound', v4: 'Music you are allowed to use', v5: 'A cover picture for each reel',
+    o1: 'Three ideas drawn, not copied', o2: 'The one you like finished with you', o3: 'Colours and lettering picked to match', o4: 'Checked very small and very big', o5: 'Files for print, board, website and Instagram',
+    c1: 'Business profile, address and hours', c2: 'Your items with photos and prices', c3: 'Ready replies for common questions', c4: 'A hello message and an away message', c5: 'A chat link and a QR code to print',
+    q1: 'Your items, photos and prices put in order', q2: 'A page that opens in a moment', q3: 'QR code tested on different phones', q4: 'Print file for tables, counter or card',
     h1: 'Answers common questions on your site', h2: 'Uses only your own information', h3: 'Says when it doesn’t know, and gives your number', h4: 'Tried with real questions before launch', h5: 'Limits, so strangers can’t run up your cost',
   },
   hi: {
@@ -106,6 +112,11 @@ export const PAY = {
     g1: 'नई प्रोफाइल, या पुरानी आपके नाम पर', g2: 'सही कैटेगरी, इलाका और समय', g3: 'फोटो काटकर डाली हुई', g4: 'आपका काम आसान शब्दों में', g5: 'रिव्यू लिखने का सीधा लिंक', g6: 'Google की जाँच, आपके साथ मिलकर',
     w1: 'लोग सच में जो लिखते हैं, वही शब्द चुने हुए', w2: 'पैसा बर्बाद करने वाले शब्द बंद', w3: 'ads लिखकर एक-दूसरे से परखे हुए',
     e1: 'आपके आसपास लोग क्या खोजते हैं', e2: 'पेज के शीर्षक और लिखाई सुधारी हुई', e3: 'उन खोजों के लिए नए पेज', e4: 'धीमे पेज और गलतियाँ ठीक', e5: 'Google Search Console लगाकर नज़र रखना',
+    i1: 'महीने का प्लान, आपसे पूछकर', i2: '12 पोस्ट आपके रंगों में', i3: 'लिखाई के साथ, समय पर पोस्ट', i4: 'Bio, highlights और दुकान का लिंक साफ',
+    v1: 'आपके वीडियो में से सबसे अच्छे हिस्से चुनना', v2: 'कटिंग, रंग और आवाज़ ठीक', v3: 'स्क्रीन पर लिखाई, बिना आवाज़ भी समझ आए', v4: 'वही म्यूज़िक जिसकी इजाज़त हो', v5: 'हर reel के लिए कवर फोटो',
+    o1: 'तीन आइडिया, कहीं से कॉपी नहीं', o2: 'जो पसंद आए, आपके साथ पूरा', o3: 'उसी से मिलते रंग और लिखाई', o4: 'बहुत छोटा और बहुत बड़ा करके जाँचा', o5: 'प्रिंट, बोर्ड, वेबसाइट और Instagram की फाइलें',
+    c1: 'प्रोफाइल, पता और समय', c2: 'आपका सामान, फोटो और दाम के साथ', c3: 'आम सवालों के तैयार जवाब', c4: 'नमस्ते का मैसेज और छुट्टी का मैसेज', c5: 'चैट का लिंक और छापने का QR कोड',
+    q1: 'सामान, फोटो और दाम सही क्रम में', q2: 'पल भर में खुलने वाला पेज', q3: 'QR कोड अलग-अलग फोन पर जाँचा', q4: 'टेबल, काउंटर या कार्ड के लिए प्रिंट फाइल',
     h1: 'साइट पर आम सवालों के जवाब', h2: 'सिर्फ आपकी दी हुई जानकारी', h3: 'न पता हो तो साफ बोले और आपका नंबर दे', h4: 'चालू करने से पहले असली सवालों से जाँच', h5: 'सीमा तय, ताकि कोई आपका खर्च न बढ़ाए',
   },
   pa: {
@@ -120,6 +131,11 @@ export const PAY = {
     g1: 'ਨਵੀਂ ਪ੍ਰੋਫਾਈਲ, ਜਾਂ ਪੁਰਾਣੀ ਤੁਹਾਡੇ ਨਾਂ ’ਤੇ', g2: 'ਸਹੀ ਕੈਟੇਗਰੀ, ਇਲਾਕਾ ਅਤੇ ਸਮਾਂ', g3: 'ਫੋਟੋਆਂ ਕੱਟ ਕੇ ਪਾਈਆਂ', g4: 'ਤੁਹਾਡਾ ਕੰਮ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ', g5: 'ਰਿਵਿਊ ਲਿਖਣ ਦਾ ਸਿੱਧਾ ਲਿੰਕ', g6: 'Google ਦੀ ਜਾਂਚ, ਤੁਹਾਡੇ ਨਾਲ ਮਿਲ ਕੇ',
     w1: 'ਲੋਕ ਸੱਚਮੁੱਚ ਜੋ ਲਿਖਦੇ ਹਨ, ਉਹੀ ਸ਼ਬਦ ਚੁਣੇ', w2: 'ਪੈਸਾ ਖਰਾਬ ਕਰਨ ਵਾਲੇ ਸ਼ਬਦ ਬੰਦ', w3: 'ads ਲਿਖ ਕੇ ਇੱਕ ਦੂਜੇ ਨਾਲ ਪਰਖੇ',
     e1: 'ਤੁਹਾਡੇ ਨੇੜੇ ਲੋਕ ਕੀ ਲੱਭਦੇ ਹਨ', e2: 'ਪੇਜ ਦੇ ਸਿਰਲੇਖ ਅਤੇ ਲਿਖਤ ਸੁਧਾਰੀ', e3: 'ਉਨ੍ਹਾਂ ਖੋਜਾਂ ਲਈ ਨਵੇਂ ਪੇਜ', e4: 'ਹੌਲੀ ਪੇਜ ਅਤੇ ਗਲਤੀਆਂ ਠੀਕ', e5: 'Google Search Console ਲਾ ਕੇ ਨਜ਼ਰ ਰੱਖਣਾ',
+    i1: 'ਮਹੀਨੇ ਦਾ ਪਲਾਨ, ਤੁਹਾਨੂੰ ਪੁੱਛ ਕੇ', i2: '12 ਪੋਸਟਾਂ ਤੁਹਾਡੇ ਰੰਗਾਂ ਵਿੱਚ', i3: 'ਲਿਖਤ ਨਾਲ, ਸਮੇਂ ਸਿਰ ਪੋਸਟ', i4: 'Bio, highlights ਅਤੇ ਦੁਕਾਨ ਦਾ ਲਿੰਕ ਸਾਫ਼',
+    v1: 'ਤੁਹਾਡੇ ਵੀਡੀਓ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵਧੀਆ ਹਿੱਸੇ ਚੁਣਨਾ', v2: 'ਕਟਿੰਗ, ਰੰਗ ਅਤੇ ਆਵਾਜ਼ ਠੀਕ', v3: 'ਸਕ੍ਰੀਨ ’ਤੇ ਲਿਖਤ, ਬਿਨਾਂ ਆਵਾਜ਼ ਵੀ ਸਮਝ ਆਵੇ', v4: 'ਉਹੀ ਮਿਊਜ਼ਿਕ ਜਿਸ ਦੀ ਇਜਾਜ਼ਤ ਹੋਵੇ', v5: 'ਹਰ reel ਲਈ ਕਵਰ ਫੋਟੋ',
+    o1: 'ਤਿੰਨ ਆਈਡੀਆ, ਕਿਤੋਂ ਕਾਪੀ ਨਹੀਂ', o2: 'ਜੋ ਪਸੰਦ ਆਵੇ, ਤੁਹਾਡੇ ਨਾਲ ਪੂਰਾ', o3: 'ਉਸੇ ਨਾਲ ਮਿਲਦੇ ਰੰਗ ਅਤੇ ਲਿਖਤ', o4: 'ਬਹੁਤ ਛੋਟਾ ਅਤੇ ਬਹੁਤ ਵੱਡਾ ਕਰਕੇ ਪਰਖਿਆ', o5: 'ਪ੍ਰਿੰਟ, ਬੋਰਡ, ਵੈੱਬਸਾਈਟ ਅਤੇ Instagram ਦੀਆਂ ਫਾਈਲਾਂ',
+    c1: 'ਪ੍ਰੋਫਾਈਲ, ਪਤਾ ਅਤੇ ਸਮਾਂ', c2: 'ਤੁਹਾਡਾ ਸਾਮਾਨ, ਫੋਟੋਆਂ ਅਤੇ ਰੇਟ ਨਾਲ', c3: 'ਆਮ ਸਵਾਲਾਂ ਦੇ ਤਿਆਰ ਜਵਾਬ', c4: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦਾ ਮੈਸੇਜ ਅਤੇ ਛੁੱਟੀ ਦਾ ਮੈਸੇਜ', c5: 'ਚੈਟ ਦਾ ਲਿੰਕ ਅਤੇ ਛਾਪਣ ਲਈ QR ਕੋਡ',
+    q1: 'ਸਾਮਾਨ, ਫੋਟੋਆਂ ਅਤੇ ਰੇਟ ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ', q2: 'ਪਲ ਵਿੱਚ ਖੁੱਲ੍ਹਣ ਵਾਲਾ ਪੇਜ', q3: 'QR ਕੋਡ ਵੱਖ-ਵੱਖ ਫੋਨਾਂ ’ਤੇ ਪਰਖਿਆ', q4: 'ਮੇਜ਼, ਕਾਊਂਟਰ ਜਾਂ ਕਾਰਡ ਲਈ ਪ੍ਰਿੰਟ ਫਾਈਲ',
     h1: 'ਸਾਈਟ ’ਤੇ ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ', h2: 'ਸਿਰਫ਼ ਤੁਹਾਡੀ ਦਿੱਤੀ ਜਾਣਕਾਰੀ', h3: 'ਨਾ ਪਤਾ ਹੋਵੇ ਤਾਂ ਸਾਫ਼ ਦੱਸੇ ਅਤੇ ਤੁਹਾਡਾ ਨੰਬਰ ਦੇਵੇ', h4: 'ਚਾਲੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਅਸਲੀ ਸਵਾਲਾਂ ਨਾਲ ਜਾਂਚ', h5: 'ਹੱਦ ਤੈਅ, ਤਾਂ ਜੋ ਕੋਈ ਤੁਹਾਡਾ ਖਰਚਾ ਨਾ ਵਧਾਏ',
   },
 };

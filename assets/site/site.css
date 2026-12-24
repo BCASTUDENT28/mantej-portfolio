@@ -236,6 +236,16 @@ option{background:var(--night);color:#fff}
 @keyframes ring{from{transform:scale(.2);opacity:.9}to{transform:scale(1.5);opacity:0}}
 
 /* client work: full-colour cards that slide over each other */
+/* the smaller jobs: five doors, each opens its own bill */
+.extra{padding:clamp(56px,8vh,96px) var(--pad) clamp(70px,10vh,120px);background:#000}
+.extra h2{font-size:clamp(38px,4.2vw,72px)}
+.extra ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.extra a{display:flex;flex-direction:column;height:100%;min-height:210px;padding:22px;border-radius:20px;background:#0c1322;box-shadow:inset 0 0 0 1px #2c374b;color:#fff;text-decoration:none;transition:background-color .25s,color .25s,transform .4s var(--out)}
+.extra .ic{width:44px;height:44px;margin-bottom:auto;stroke-width:1.500;color:var(--lamp);transition:color .25s,transform .4s var(--out)}
+.extra b{margin-top:22px;font-size:22px;line-height:1.2}
+.extra small{margin-top:4px;font-size:17px;font-weight:600;color:var(--lamp);transition:color .25s}
+@media (hover:hover){.extra a:hover{background:var(--lamp);color:var(--ink);transform:translateY(-6px)}.extra a:hover .ic{color:var(--ink);transform:scale(1.12) rotate(-4deg)}.extra a:hover small{color:var(--ink)}}
+.extra a:active{background:var(--lamp);color:var(--ink)}.extra a:active .ic,.extra a:active small{color:var(--ink)}
 .work{background:var(--space)}
 .job{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:clip;background:var(--c);color:var(--t);border-radius:36px 36px 0 0}
 .job-in{width:100%;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:center;gap:clamp(24px,4vw,72px);padding:110px 0 64px var(--pad)}
@@ -613,7 +623,7 @@ option{background:var(--night);color:#fff}
   .top>.btn{padding:0 16px;font-size:16px}
 }
 @media (min-width:901px) and (max-width:1240px){.top nav .about-link{display:none}}
-@media (min-width:901px) and (max-width:1240px){.rates-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:4px 8px;line-height:1.2;white-space:normal}}
+@media (min-width:901px) and (max-width:1240px){.rates-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.tabs{width:100%;flex-wrap:wrap;border-radius:28px}.tabs button{flex:1 1 auto;padding:0 12px}.extra ul{gap:8px}.extra a{padding:16px}.extra b{font-size:19px}.extra small{font-size:16px}}
 @media (min-width:901px) and (max-width:1080px){.top nav .only-big{display:none}.world-in{grid-template-columns:minmax(0,370px)}}
 @media (max-width:900px){
   .only-big{display:none!important}
@@ -701,7 +711,10 @@ option{background:var(--night);color:#fff}
   .tip{display:none}
   .rates{padding:96px 0 70px}
   .rates-in{display:block}
-  .tabs{width:100%;max-width:540px}.tabs button{flex:1 1 auto;padding:4px 9px;line-height:1.2;white-space:normal}
+  .tabs{width:100%;max-width:640px;flex-wrap:wrap;border-radius:28px}.tabs button{flex:1 1 auto;padding:0 12px}
+  .extra ul{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:22px}
+  .extra a{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:0 14px;min-height:70px;padding:12px 16px;border-radius:16px}
+  .extra .ic{grid-row:1/3;width:32px;height:32px;margin:0}.extra b{margin:0;font-size:19px}.extra small{margin:0;font-size:16.5px}
   .pk{min-height:78px;padding:13px 16px;gap:4px 12px;border-radius:16px}
   .pk b{font-size:19px}.pk small{font-size:16px}.pk strong{font-size:29px}
   .pack{padding:24px 18px 42px;margin:-2px 0 8px}
@@ -773,7 +786,7 @@ option{background:var(--night);color:#fff}
   .top nav .btn{padding:0 12px;font-size:16px}
   .t-big{font-size:min(35vw,23.5vh,max(52px,(100vh - 590px)*.6));font-size:min(35vw,23.5vh,max(52px,(100svh - 590px)*.6))}
   .nextup{padding:9px 14px;gap:11px}.nextup b{font-size:17px}.nextup small{font-size:15px}.nextup .ic{width:24px;height:24px}
-  .tabs{border-radius:28px}.tabs button{padding:4px 7px;font-size:15px}
+  .tabs button{padding:0 9px;font-size:16px}
   .town-map,.town-pin{top:31%}.town-pin svg{width:50px;height:63px}.town-pin b{bottom:72px}
   .call .row{flex-wrap:wrap}.call .row .btn{flex:1 1 auto}
   .either button{padding:0 12px;font-size:16px}

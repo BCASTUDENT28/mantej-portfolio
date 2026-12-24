@@ -19,6 +19,26 @@ async function refresh() {
 }
 export const settled = draft ? Promise.resolve(false) : refresh();
 
+// Redraw a long page in small pieces, what is on screen first: a tap answers at once, and the place being read stays where it is.
+// steps: [box, work] pairs. pressed: the button or list the visitor used.
+let round = 0;
+export async function gently(pressed, steps) {
+  const mine = ++round, page = document.documentElement, hold = !pressed.closest('dialog, .top'), top = () => pressed.getBoundingClientRect().top;
+  const seen = box => { const r = box?.getBoundingClientRect(); return !!r?.height && r.bottom > 0 && r.top < innerHeight; };
+  await new Promise(ok => { requestAnimationFrame(() => setTimeout(ok)); setTimeout(ok, 120); });
+  if (hold) page.style.overflowAnchor = 'none'; // the browser would correct the same shift a second time
+  for (const [, work] of steps.map(([box, work]) => [seen(box), work]).sort((a, b) => b[0] - a[0])) {
+    if (mine !== round) return; const was = hold && top(); work();
+    if (hold) { const by = top() - was; if (Math.abs(by) > .5) scrollBy({ top: by, behavior: 'instant' }); }
+    await new Promise(ok => setTimeout(ok));
+  }
+  if (mine === round) page.style.overflowAnchor = '';
+}
+// every text on the page, grouped by the part of the page it is in
+export function textsIn(selector) {
+  const all = new Map(); document.querySelectorAll(selector).forEach(n => { const box = n.closest('main > *') || n.closest('body > *'); all.set(box, [...(all.get(box) || []), n]); }); return [...all];
+}
+
 export const word = (key, lang) => owner.texts?.[lang]?.[key];
 let tools = null;
 const running = x => x?.on && (!x.until || x.until >= today());

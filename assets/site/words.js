@@ -4,9 +4,9 @@
 export const LANGS = { en: 'English', hi: 'हिंदी', pa: 'ਪੰਜਾਬੀ' };
 
 // Same order as the price lists in places.js
-export const GROUPS = { web: [0, 1, 2, 3, 4], ads: [5, 6, 7], auto: [8, 9, 10], google: [11, 12, 13] };
+export const GROUPS = { web: [0, 1, 2, 3, 4], ads: [5, 6, 7], auto: [8, 9, 10], google: [11, 12, 13], social: [14, 15, 16, 17, 18] };
 export const linkOf = i => { for (const [g, l] of Object.entries(GROUPS)) if (l.includes(i)) return `${g}:${l.indexOf(i)}`; return ''; };
-export const MONTHLY = new Set([6, 7, 8, 12, 13]);
+export const MONTHLY = new Set([6, 7, 8, 12, 13, 14]);
 
 export const PLANS = {
   en: [
@@ -24,6 +24,11 @@ export const PLANS = {
     ['Google Maps profile', 'Your business on Google Maps and Search', 'Photos, hours, phone and services filled in', 'A link that makes it easy to ask for reviews'],
     ['Google Ads every month', 'Your ad when people search for what you sell', 'Up to 2 campaigns', 'A plain report each month'],
     ['Google search work (SEO)', 'Pages for what people search near you', 'Slow pages and errors fixed', 'A plain report each month'],
+    ['Instagram page every month', '12 posts a month, designed and written', 'Bio, highlights and shop link set up', 'A plain report each month'],
+    ['Reels and short videos', '4 reels, edited from your clips', 'Captions, music and a cover for each', 'Ready for Instagram, YouTube and Facebook'],
+    ['Logo and brand look', '3 ideas, and the one you like finished', 'Colours and lettering to match', 'Files for print, your shop board and Instagram'],
+    ['WhatsApp Business setup', 'Business profile, hours and your items', 'Ready replies and an away message', 'A link and QR code that start a chat'],
+    ['QR menu or digital card', 'Opens on any phone, no app needed', 'Your items, photos and prices', 'A QR code ready to print'],
   ],
   hi: [
     ['एक पेज की वेबसाइट', 'आपका काम, फोटो और नक्शा', 'कॉल और WhatsApp बटन', 'हर फोन पर अच्छी चलती है'],
@@ -40,6 +45,11 @@ export const PLANS = {
     ['Google Maps पर दुकान', 'Google Maps और Search पर आपका बिज़नेस', 'फोटो, समय, फोन और काम भरकर', 'रिव्यू माँगने का आसान लिंक'],
     ['हर महीने Google Ads', 'लोग आपका सामान खोजें, तब आपका ad दिखे', '2 कैंपेन तक', 'हर महीने सीधी रिपोर्ट'],
     ['Google पर ऊपर लाने का काम (SEO)', 'पास के लोग जो खोजते हैं, उसके पेज', 'धीमे पेज और गलतियाँ ठीक', 'हर महीने सीधी रिपोर्ट'],
+    ['हर महीने Instagram पेज', 'महीने में 12 पोस्ट, डिज़ाइन और लिखाई के साथ', 'Bio, highlights और दुकान का लिंक ठीक', 'हर महीने सीधी रिपोर्ट'],
+    ['Reels और छोटे वीडियो', '4 reels, आपके वीडियो से बनी हुई', 'हर एक में लिखाई, म्यूज़िक और कवर', 'Instagram, YouTube और Facebook के लिए तैयार'],
+    ['लोगो और ब्रांड का लुक', '3 आइडिया, जो पसंद आए वह पूरा', 'उसी से मिलते रंग और लिखाई', 'प्रिंट, दुकान के बोर्ड और Instagram की फाइलें'],
+    ['WhatsApp Business की सेटिंग', 'प्रोफाइल, समय और आपका सामान', 'तैयार जवाब और छुट्टी का मैसेज', 'चैट शुरू करने का लिंक और QR कोड'],
+    ['QR मेन्यू या डिजिटल कार्ड', 'हर फोन पर खुले, ऐप नहीं चाहिए', 'आपका सामान, फोटो और दाम', 'छापने के लिए तैयार QR कोड'],
   ],
   pa: [
     ['ਇੱਕ ਪੇਜ ਦੀ ਵੈੱਬਸਾਈਟ', 'ਤੁਹਾਡਾ ਕੰਮ, ਫੋਟੋਆਂ ਅਤੇ ਨਕਸ਼ਾ', 'ਕਾਲ ਅਤੇ WhatsApp ਬਟਨ', 'ਹਰ ਫੋਨ ’ਤੇ ਵਧੀਆ ਚੱਲਦੀ ਹੈ'],
@@ -56,6 +66,11 @@ export const PLANS = {
     ['Google Maps ’ਤੇ ਦੁਕਾਨ', 'Google Maps ਅਤੇ Search ’ਤੇ ਤੁਹਾਡਾ ਬਿਜ਼ਨਸ', 'ਫੋਟੋਆਂ, ਸਮਾਂ, ਫੋਨ ਅਤੇ ਕੰਮ ਭਰ ਕੇ', 'ਰਿਵਿਊ ਮੰਗਣ ਦਾ ਸੌਖਾ ਲਿੰਕ'],
     ['ਹਰ ਮਹੀਨੇ Google Ads', 'ਲੋਕ ਤੁਹਾਡਾ ਸਾਮਾਨ ਲੱਭਣ, ਤਾਂ ਤੁਹਾਡਾ ad ਦਿਸੇ', '2 ਕੈਂਪੇਨ ਤੱਕ', 'ਹਰ ਮਹੀਨੇ ਸਿੱਧੀ ਰਿਪੋਰਟ'],
     ['Google ’ਤੇ ਉੱਪਰ ਲਿਆਉਣ ਦਾ ਕੰਮ (SEO)', 'ਨੇੜੇ ਦੇ ਲੋਕ ਜੋ ਲੱਭਦੇ ਹਨ, ਉਸ ਦੇ ਪੇਜ', 'ਹੌਲੀ ਪੇਜ ਅਤੇ ਗਲਤੀਆਂ ਠੀਕ', 'ਹਰ ਮਹੀਨੇ ਸਿੱਧੀ ਰਿਪੋਰਟ'],
+    ['ਹਰ ਮਹੀਨੇ Instagram ਪੇਜ', 'ਮਹੀਨੇ ਵਿੱਚ 12 ਪੋਸਟਾਂ, ਡਿਜ਼ਾਈਨ ਅਤੇ ਲਿਖਤ ਨਾਲ', 'Bio, highlights ਅਤੇ ਦੁਕਾਨ ਦਾ ਲਿੰਕ ਠੀਕ', 'ਹਰ ਮਹੀਨੇ ਸਿੱਧੀ ਰਿਪੋਰਟ'],
+    ['Reels ਅਤੇ ਛੋਟੇ ਵੀਡੀਓ', '4 reels, ਤੁਹਾਡੇ ਵੀਡੀਓ ਤੋਂ ਬਣੀਆਂ', 'ਹਰ ਇੱਕ ਵਿੱਚ ਲਿਖਤ, ਮਿਊਜ਼ਿਕ ਅਤੇ ਕਵਰ', 'Instagram, YouTube ਅਤੇ Facebook ਲਈ ਤਿਆਰ'],
+    ['ਲੋਗੋ ਅਤੇ ਬ੍ਰਾਂਡ ਦੀ ਦਿੱਖ', '3 ਆਈਡੀਆ, ਜੋ ਪਸੰਦ ਆਵੇ ਉਹ ਪੂਰਾ', 'ਉਸੇ ਨਾਲ ਮਿਲਦੇ ਰੰਗ ਅਤੇ ਲਿਖਤ', 'ਪ੍ਰਿੰਟ, ਦੁਕਾਨ ਦੇ ਬੋਰਡ ਅਤੇ Instagram ਦੀਆਂ ਫਾਈਲਾਂ'],
+    ['WhatsApp Business ਦੀ ਸੈਟਿੰਗ', 'ਪ੍ਰੋਫਾਈਲ, ਸਮਾਂ ਅਤੇ ਤੁਹਾਡਾ ਸਾਮਾਨ', 'ਤਿਆਰ ਜਵਾਬ ਅਤੇ ਛੁੱਟੀ ਦਾ ਮੈਸੇਜ', 'ਚੈਟ ਸ਼ੁਰੂ ਕਰਨ ਦਾ ਲਿੰਕ ਅਤੇ QR ਕੋਡ'],
+    ['QR ਮੀਨੂ ਜਾਂ ਡਿਜੀਟਲ ਕਾਰਡ', 'ਹਰ ਫੋਨ ’ਤੇ ਖੁੱਲ੍ਹੇ, ਐਪ ਨਹੀਂ ਚਾਹੀਦੀ', 'ਤੁਹਾਡਾ ਸਾਮਾਨ, ਫੋਟੋਆਂ ਅਤੇ ਰੇਟ', 'ਛਾਪਣ ਲਈ ਤਿਆਰ QR ਕੋਡ'],
   ],
 };
 
@@ -137,6 +152,7 @@ export const PAGE = {
     s5: 'Google Maps', s5p: 'पास के लोग खोजें तो आपकी दुकान दिखे, कॉल करें और रास्ता पाएँ।',
     s4: 'AI सहायक', s4p: 'आप चाय पीजिए, आपकी वेबसाइट ग्राहक के आम सवालों के जवाब देगी।', sGo: 'यह चाहिए',
     ratesH: 'अपना पैकेज चुनें', ratesP: 'किसी पर भी दबाएँ और पूरा बिल देखें: मेरे काम के पैसे भी, दूसरी कंपनियों के भी।',
+    exH: 'यह काम भी करता हूँ', x0: 'Instagram पेज', x1: 'Reels और वीडियो', x2: 'लोगो', x3: 'WhatsApp Business', x4: 'QR मेन्यू या कार्ड', tSocial: 'Reels, लोगो और भी', k8: 'Reels और वीडियो',
     tWeb: 'वेबसाइट', tGoogle: 'Google', tAds: 'Meta Ads', tAuto: 'देखभाल और AI', shown: 'दाम यहाँ के हैं',
     stepsH: 'मैसेज के बाद क्या होगा',
     st1: 'मैं जवाब देकर कुछ सवाल पूछूँगा।', st1p: 'पूरा दाम लिखकर मिलेगा। आपकी हाँ के बिना कुछ शुरू नहीं होगा।',
@@ -179,6 +195,7 @@ export const PAGE = {
     s5: 'Google Maps', s5p: 'ਨੇੜੇ ਦੇ ਲੋਕ ਲੱਭਣ ਤਾਂ ਤੁਹਾਡੀ ਦੁਕਾਨ ਦਿਸੇ, ਕਾਲ ਕਰਨ ਅਤੇ ਰਸਤਾ ਪਾਉਣ।',
     s4: 'AI ਸਹਾਇਕ', s4p: 'ਤੁਸੀਂ ਚਾਹ ਪੀਓ, ਤੁਹਾਡੀ ਵੈੱਬਸਾਈਟ ਗਾਹਕ ਦੇ ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇਵੇਗੀ।', sGo: 'ਇਹ ਚਾਹੀਦਾ ਹੈ',
     ratesH: 'ਆਪਣਾ ਪੈਕੇਜ ਚੁਣੋ', ratesP: 'ਕਿਸੇ ’ਤੇ ਵੀ ਦਬਾਓ ਅਤੇ ਪੂਰਾ ਬਿੱਲ ਦੇਖੋ: ਮੇਰੇ ਕੰਮ ਦੇ ਪੈਸੇ ਵੀ, ਦੂਜੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਵੀ।',
+    exH: 'ਇਹ ਕੰਮ ਵੀ ਕਰਦਾ ਹਾਂ', x0: 'Instagram ਪੇਜ', x1: 'Reels ਅਤੇ ਵੀਡੀਓ', x2: 'ਲੋਗੋ', x3: 'WhatsApp Business', x4: 'QR ਮੀਨੂ ਜਾਂ ਕਾਰਡ', tSocial: 'Reels, ਲੋਗੋ ਤੇ ਹੋਰ', k8: 'Reels ਅਤੇ ਵੀਡੀਓ',
     tWeb: 'ਵੈੱਬਸਾਈਟ', tGoogle: 'Google', tAds: 'Meta Ads', tAuto: 'ਸੰਭਾਲ ਅਤੇ AI', shown: 'ਰੇਟ ਇੱਥੋਂ ਦੇ ਹਨ',
     stepsH: 'ਮੈਸੇਜ ਤੋਂ ਬਾਅਦ ਕੀ ਹੋਵੇਗਾ',
     st1: 'ਮੈਂ ਜਵਾਬ ਦੇ ਕੇ ਕੁਝ ਸਵਾਲ ਪੁੱਛਾਂਗਾ।', st1p: 'ਪੂਰਾ ਰੇਟ ਲਿਖ ਕੇ ਮਿਲੇਗਾ। ਤੁਹਾਡੀ ਹਾਂ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਵੇਗਾ।',

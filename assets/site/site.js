@@ -1,6 +1,6 @@
 import { createEarth } from './earth.js';
 import { CITIES } from './cities.js';
-import { dress, hit, mail, owner, phone, quiet, settled, source, word } from './live.js';
+import { dress, gently, hit, mail, owner, phone, quiet, settled, source, textsIn, word } from './live.js';
 import { createMeet } from './meet.js';
 import { createBorders, createWorld, loadShapes, outline } from './maps.js';
 import { clockOf, COUNTRIES, countryName, greeting, locate, pricesFor, readContact, zone } from './places.js';
@@ -41,28 +41,30 @@ const moneyName = () => { if (lang === 'pa') return prices.money === 'INR' ? 'ри
 const THE = new Set(['US', 'GB', 'AE', 'PH', 'NL', 'BS', 'GM', 'MV', 'CF', 'DO', 'KM', 'SC']);
 const inLand = () => (lang === 'en' && THE.has(place.code) ? 'the ' : '') + countryName(place.code, lang);
 const lands = $$('[data-land]'), SHORT = { US: 'USA', GB: 'UK', AE: 'UAE' };
-lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setPlace({ code: s.value }); }));
+lands.forEach(s => s.addEventListener('change', () => { store.set('land', s.value); setPlace({ code: s.value }, s); }));
 
-function fillLands() {
-  const list = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
-  lands.forEach(s => {
+function fillLands(some = lands) {
+  const order = new Intl.Collator(lang), list = Object.keys(COUNTRIES).map(c => [c, countryName(c, lang)]).sort((a, b) => order.compare(a[1], b[1]));
+  some.forEach(s => {
     const signs = !!s.closest('.land');
     s.replaceChildren(...list.map(([c, n]) => el('option', { value: c, textContent: signs ? `${pricesFor(c).sign} ${SHORT[c] || n}` : n })));
     s.value = place.code; s.lang = lang;
   });
 }
-function setPlace(p) {
+function setPlace(p, pressed) {
   const old = place.city; place = { ...COUNTRIES[p.code], ...p };
   if (place.lat == null || place.lon == null) { place.lat = COUNTRIES[p.code].lat; place.lon = COUNTRIES[p.code].lon; }
   prices = pricesFor(place.code);
   if (!fCity.value || fCity.value === old) fCity.value = place.city || '';
-  drawn = 0; plotFlight(); lands.forEach(s => { s.value = place.code; }); words(); findCity(); showLand();
+  drawn = 0; plotFlight(); lands.forEach(s => { s.value = place.code; });
+  if (pressed) gently(pressed, [...rewrite(), [null, findCity], [$('#world'), showLand]]); else { words(); findCity(); showLand(); }
 }
-function words() {
-  $$('[data-t]').forEach(n => put(n, word(n.dataset.t, lang) ?? PAGE[lang]?.[n.dataset.t] ?? n.en));
+const TEXTS = textsIn('[data-t], [data-say], [data-price]');
+const write = n => { const { t, say: s, price } = n.dataset; put(n, t ? word(t, lang) ?? PAGE[lang]?.[t] ?? n.en : s ? say(s) : say(MONTHLY.has(+price) ? 'month' : 'from', { p: prices.show(+price) })); };
+const rewrite = () => [...TEXTS.map(([box, list]) => [box, () => list.forEach(write)]), [$('#fly'), odds], [$('#rates'), () => drawRates(tab, tier, true)], [$('#order'), () => { showNeed(); label(); }], [$('#try'), tryOut], [$('#world'), clocks], [$('#talk'), () => meeting?.draw()]];
+const words = () => rewrite().forEach(([, work]) => work());
+function odds() {
   dress(lang, { phone: WHATSAPP, mail: EMAIL });
-  $$('[data-say]').forEach(n => put(n, say(n.dataset.say)));
-  $$('[data-price]').forEach(n => put(n, say(MONTHLY.has(+n.dataset.price) ? 'month' : 'from', { p: prices.show(+n.dataset.price) })));
   put($('#heroRate'), say('from', { p: prices.show(0) }));
   $$('.dial').forEach(n => { n.textContent = '+' + place.dial; });
   $$('.contact').forEach(c => hint(c)); requestAnimationFrame(fitHero);
@@ -73,14 +75,14 @@ function words() {
   put($('b', here), place.city ? say('here') : countryName(place.code, lang));
   put($('#films'), say(filmsOff ? 'play' : 'pause'));
   $('#sName').placeholder = say('bizHold'); hook(0, true);
-  drawRates(tab, tier, true); showNeed(); label(); tryOut(); clocks(); meeting?.draw();
 }
-function setLang(l) {
+function setLang(l, pressed) {
   lang = l; store.set('lang', l);
   if (FONTS[l] && !$(`#font-${l}`)) document.head.append(el('link', { id: 'font-' + l, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${FONTS[l]}&display=swap` }));
-  fillLands(); words();
+  if (!pressed) { fillLands(); words(); return; }
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', b.lang === l)); gently(pressed, [...rewrite(), [$('#world'), strip], ...lands.map(s => [s, () => fillLands([s])])]);
 }
-$$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { const b = el('button', { type: 'button', textContent: n, lang: l }); b.addEventListener('click', () => setLang(l)); return b; })));
+$$('.langs').forEach(g => g.append(...Object.entries(LANGS).map(([l, n]) => { const b = el('button', { type: 'button', textContent: n, lang: l }); b.addEventListener('click', () => setLang(l, b)); return b; })));
 
 /* ---------- stars ---------- */
 const stars = $('#stars');
@@ -280,6 +282,8 @@ const panels = $$('.panel');
 const openPanel = p => panels.forEach(q => q.classList.toggle('on', q === p));
 panels.forEach(p => { p.addEventListener('pointerenter', () => openPanel(p)); p.addEventListener('focus', () => openPanel(p)); });
 openPanel(panels[0]);
+// the smaller jobs under it: each one opens its own bill
+$$('[data-pack]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const [g, i] = a.dataset.pack.split(':'); drawRates(g, +i, true); (small.matches ? $('.pk[aria-pressed=true]') : $('#rates')).scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }));
 new IntersectionObserver(([e]) => e.target.classList.toggle('go', e.isIntersecting), { threshold: .15 }).observe($('.town')); // the little town on the Google Maps panel moves only while it is on screen
 
 /* ---------- client screens: play in view, turn to face you as they arrive ---------- */
@@ -354,7 +358,7 @@ light(0);
 /* ---------- the world map ---------- */
 const PUNJAB = [31.224, 75.77], atlas = $('#atlas'), maps = $('#maps'), wMe = $('#wMe'), wTip = $('#wTip'), wWhole = $('#wWhole');
 const SHOWN = ['IN', 'US', 'GB', 'CA', 'AU', 'AE', 'DE', 'FR', 'IT', 'NZ', 'SG', 'SA', 'ZA', 'NG', 'KE', 'PK', 'BD', 'NP', 'JP', 'BR'];
-const choose1 = code => { if (!COUNTRIES[code]) return; store.set('land', code); atlasView.whole(false); wWhole.setAttribute('aria-pressed', false); setPlace({ code }); };
+const choose1 = code => { if (!COUNTRIES[code]) return; store.set('land', code); atlasView.whole(false); wWhole.setAttribute('aria-pressed', false); setPlace({ code }, maps); };
 const atlasView = createWorld(atlas, {
   home: PUNJAB, calm: reduce, onPick: choose1,
   onHover(code, e) { wTip.hidden = !COUNTRIES[code]; if (!wTip.hidden) { const r = atlas.getBoundingClientRect(); put(wTip, countryName(code, lang)); wTip.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`; } },
@@ -370,7 +374,9 @@ function clocks() {
 }
 setInterval(clocks, 15000);
 function showLand() {
-  atlasView.pick(place.code, place.city ? [place.lat, place.lon] : [COUNTRIES[place.code].lat, COUNTRIES[place.code].lon]);
+  atlasView.pick(place.code, place.city ? [place.lat, place.lon] : [COUNTRIES[place.code].lat, COUNTRIES[place.code].lon]); strip();
+}
+function strip() { // the row of country maps
   loadShapes().then(sh => {
     const code = place.code; if (sh[code]) $('#tMap path').setAttribute('d', outline(code));
     const list = SHOWN.includes(code) || !sh[code] ? SHOWN : [code, ...SHOWN];
@@ -451,7 +457,7 @@ function drawRates(t, first, still) {
   choose(first, still);
 }
 function choose(i, still) {
-  const n = GROUPS[tab][i], p = packOf(n, lang, prices), rows = $$('.pk', packList), row = rows[i], was = row.getBoundingClientRect().top, link = `${tab}:${i}`; tier = i;
+  const n = GROUPS[tab][i], p = packOf(n, lang, prices), rows = $$('.pk', packList), row = rows[i], was = still ? 0 : row.getBoundingClientRect().top, link = `${tab}:${i}`; tier = i;
   rows.forEach(b => b.setAttribute('aria-pressed', b === row));
   if (n !== packed) { packed = n; askForm.hidden = askDone.hidden = true; }
   voices?.cancel(); let d = 0; const late = x => { x.style.setProperty('--d', (d += 45) + 'ms'); return x; };
@@ -470,7 +476,7 @@ function choose(i, still) {
     el('div', { className: 'row' }, go, send));
   const hear = el('button', { type: 'button', id: 'hear' }, icon('i-say'), el('span', { textContent: pk('listen') })), tellOn = el('button', { type: 'button' }, icon('i-share'), el('span', { textContent: pk('share') }));
   hear.hidden = !voiceFor(); hear.addEventListener('click', () => readOut(p, hear)); tellOn.addEventListener('click', () => share(p, link, $('span', tellOn)));
-  const full = [0, 1, 2, 3, 4, 6, 10, 11, 12, 13].includes(n); foot.lang = lang;
+  const full = [0, 1, 2, 3, 4, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18].includes(n); foot.lang = lang;
   foot.replaceChildren(el('div', {}, hear, tellOn, ...(full ? [el('a', { href: `what-you-pay-for.html?plan=${n}#bill`, textContent: pk('jobs') })] : [])), el('p', { textContent: pk('note') }));
   if (small.matches) row.after(pack); else $('#packSlot').append(pack); // on phones the bill opens right under the package you tapped
   if (still) return;
