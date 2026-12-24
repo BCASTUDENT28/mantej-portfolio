@@ -1,0 +1,77 @@
+/* Shared layout styles for MantejTech local & service SEO landing pages. Reuses tokens & buttons from site.css */
+.seo-page{background:var(--space);color:var(--text)}
+.seo-page .top nav a.on{background:#1c2536}
+.seo-page .top .btn .ic{margin-right:8px}
+
+/* Hero */
+.seo-hero{position:relative;padding:clamp(112px,14vh,156px) 0 clamp(60px,8vh,96px);background:radial-gradient(90% 80% at 80% 10%,#10203d 0%,var(--space) 65%);overflow:clip}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;font-size:15px;font-weight:600;color:var(--mute)}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--lamp)}
+.seo-hero h1{font:900 clamp(44px,6vw,92px)/.98 var(--big);letter-spacing:-.014em;text-wrap:balance;max-width:15ch}
+.seo-hero h1 em{font-style:normal;color:var(--lamp)}
+.seo-lead{margin-top:22px;max-width:44em;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:#dbe4f0}
+.seo-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.seo-pills span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#11192b;border:1px solid #2c374b;font-size:14.5px;font-weight:600;color:#e7eef8}
+.seo-hero .row{margin-top:30px}
+
+/* Light & Dark Bands */
+.seo-light{background:#eef5f9;color:var(--ink);padding:clamp(64px,8vw,112px) 0}
+.seo-light :focus-visible{outline-color:var(--ink)}
+.seo-dark{background:var(--night);color:var(--text);padding:clamp(64px,8vw,112px) 0}
+.seo-lamp{background:var(--lamp);color:var(--ink);padding:clamp(64px,8vw,112px) 0}
+.seo-lamp :focus-visible{outline-color:var(--ink)}
+.seo-sub{margin-top:14px;max-width:46em;font-size:clamp(17px,1.35vw,20px);line-height:1.5;opacity:.9}
+
+/* Cards Grids */
+.seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px;margin-top:34px}
+.seo-card{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;border-radius:20px;background:#fff;color:var(--ink);border:1.5px solid #cfd9e6}
+.seo-dark .seo-card{background:#121a2b;color:var(--text);border-color:#2a3446}
+.seo-card .kicker{font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0b6b2c}
+.seo-dark .seo-card .kicker{color:var(--lamp)}
+.seo-card h3{font:800 clamp(28px,2.5vw,38px)/.98 var(--big)}
+.seo-card p{font-size:16.5px;line-height:1.48;opacity:.92}
+.seo-card ul{margin-top:auto;padding-top:10px;display:grid;gap:6px;font-size:15.5px;border-top:1px solid #0c111922}
+.seo-dark .seo-card ul{border-top-color:#ffffff1f}
+.seo-card li{position:relative;padding-left:18px}
+.seo-card li::before{content:"→";position:absolute;left:0;color:#0b6b2c;font-weight:700}
+.seo-dark .seo-card li::before{color:var(--lamp)}
+
+/* Proof Cards */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:34px}
+.proof-card{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#101828;border:1px solid #2a3446}
+.proof-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a0f1a}
+.proof-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proof-body h3{font:800 32px/.98 var(--big);color:#fff}
+.proof-body p{font-size:16px;line-height:1.45;color:#cbd5e1}
+.proof-body .btn{margin-top:auto;align-self:flex-start}
+
+/* Pricing Table Cards */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.price-card{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:22px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.price-card.hot-card{background:var(--ink);color:#fff}
+.price-card h3{font:800 34px/.98 var(--big)}
+.price-tag{font:900 clamp(34px,3.2vw,46px)/.95 var(--big);color:#0b6b2c}
+.price-card.hot-card .price-tag{color:var(--lamp)}
+.price-card ul{display:grid;gap:7px;font-size:16px;margin-bottom:10px}
+.price-card li{padding-left:18px;position:relative}
+.price-card li::before{content:"✓";position:absolute;left:0;font-weight:700}
+.price-card .btn{margin-top:auto}
+
+/* Process / Checklist */
+.seo-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px;counter-reset:step}
+.seo-steps li{counter-increment:step;padding:22px;border-radius:18px;background:#101828;border:1px solid #2a3446}
+.seo-steps li::before{content:"0" counter(step);display:block;font:900 44px/.9 var(--big);color:var(--lamp);margin-bottom:10px}
+.seo-steps b{display:block;font-size:19px;margin-bottom:6px;color:#fff}
+.seo-steps span{display:block;font-size:15.5px;line-height:1.45;color:#cbd5e1}
+
+/* Footer band */
+.seo-end{background:var(--space);color:var(--text);padding:clamp(64px,8vw,110px) 0 28px}
+.seo-end .row{margin-top:26px}
+.seo-end .foot{padding-top:46px}
+
+@media (max-width:900px){
+  .seo-hero{padding-top:88px}
+  .seo-end{padding-bottom:96px}
+  .seo-hero .row .btn,.seo-end .row .btn{flex:1 1 100%}
+}
