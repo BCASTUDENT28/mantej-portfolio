@@ -6,7 +6,7 @@ import { qrPng, qrSvg } from './qr.js';
 
 let span = 30, data = {}, err = '', asked = '';
 async function get(days) { const key = days + dayOf(); if (asked === key) return; asked = key; try { data[days] = (await api('stats&days=' + days * 2)).days; err = ''; } catch (e) { err = e.message; asked = ''; } on.draw(); }
-const NAMES = { direct: 'Typed the address or unknown', google: 'Google', whatsapp: 'WhatsApp', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'x.com': 'X', 'linkedin.com': 'LinkedIn', share: 'Shared by a visitor', 'google-profile': 'Google profile', home: 'Home', 'what-you-pay-for': 'What you pay for', old: 'Old website', phone: 'Phone', computer: 'Computer', tablet: 'Tablet' };
+const NAMES = { direct: 'Typed the address or unknown', google: 'Google', whatsapp: 'WhatsApp', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'x.com': 'X', 'linkedin.com': 'LinkedIn', 'pinterest.com': 'Pinterest', 'behance.net': 'Behance', share: 'Shared by a visitor', 'google-profile': 'Google profile', home: 'Home', 'what-you-pay-for': 'What you pay for', old: 'Old website', phone: 'Phone', computer: 'Computer', tablet: 'Tablet' };
 const nameOf = k => live('links').find(l => l.from === k)?.name || NAMES[k] || k;
 const total = (list, k) => list.reduce((t, d) => t + (d.n[k] || 0), 0);
 const group = (list, p) => { const o = {}; for (const d of list) for (const k in d.n) if (k.startsWith(p)) o[k.slice(p.length)] = (o[k.slice(p.length)] || 0) + d.n[k]; return Object.entries(o).sort((a, b) => b[1] - a[1]); };

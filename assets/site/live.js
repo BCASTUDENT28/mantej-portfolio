@@ -64,7 +64,7 @@ document.querySelector('#offer button')?.addEventListener('click', e => { const 
 { const bar = document.getElementById('offer'), look = () => bar.classList.toggle('away', scrollY > innerHeight * .7); if (bar) { addEventListener('scroll', look, { passive: true }); look(); } } // seen once, then out of the way
 
 /* ---------- visits: which page, from where, how far. No name, no cookie, no tracking between days ---------- */
-const SITES = { 'instagram.com': ['instagram.com'], 'facebook.com': ['facebook.com', 'fb.me'], 'youtube.com': ['youtube.com', 'youtu.be'], 'x.com': ['x.com', 'twitter.com', 't.co'], 'linkedin.com': ['linkedin.com', 'lnkd.in'], whatsapp: ['whatsapp.com', 'wa.me'] };
+const SITES = { 'instagram.com': ['instagram.com'], 'facebook.com': ['facebook.com', 'fb.me'], 'youtube.com': ['youtube.com', 'youtu.be'], 'x.com': ['x.com', 'twitter.com', 't.co'], 'linkedin.com': ['linkedin.com', 'lnkd.in'], 'pinterest.com': ['pinterest.com', 'pin.it'], 'behance.net': ['behance.net'], whatsapp: ['whatsapp.com', 'wa.me'] };
 function cameFrom() {
   const link = (params.get('from') || params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]+/g, '-').slice(0, 40); if (link) return link;
   try {
