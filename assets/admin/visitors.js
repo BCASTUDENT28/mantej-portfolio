@@ -1,5 +1,5 @@
 // Visitors: how many, from where, how far they got, and which link or post brought them
-import { add, api, btn, chips, copy, dayOf, empty, field, h, HOME, iconBtn, landName, live, on, pick, s, section, sheet, shortDay, toast, toBin } from './core.js';
+import { add, adName, api, btn, chips, copy, dayOf, empty, field, h, HOME, iconBtn, landName, live, on, pick, s, section, sheet, shortDay, toast, toBin } from './core.js';
 import { bars, chart, columns, line, tipped } from './charts.js';
 import { boxOf, flat, loadShapes } from '../site/maps.js';
 import { qrPng, qrSvg } from './qr.js';
@@ -7,7 +7,7 @@ import { qrPng, qrSvg } from './qr.js';
 let span = 30, data = {}, err = '', asked = '';
 async function get(days) { const key = days + dayOf(); if (asked === key) return; asked = key; try { data[days] = (await api('stats&days=' + days * 2)).days; err = ''; } catch (e) { err = e.message; asked = ''; } on.draw(); }
 const NAMES = { direct: 'Typed the address or unknown', google: 'Google', whatsapp: 'WhatsApp', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'x.com': 'X', 'linkedin.com': 'LinkedIn', 'pinterest.com': 'Pinterest', 'behance.net': 'Behance', share: 'Shared by a visitor', 'google-profile': 'Google profile', home: 'Home', 'what-you-pay-for': 'What you pay for', old: 'Old website', phone: 'Phone', computer: 'Computer', tablet: 'Tablet' };
-const nameOf = k => live('links').find(l => l.from === k)?.name || NAMES[k] || k;
+const nameOf = k => live('links').find(l => l.from === k)?.name || NAMES[k] || adName(k) || k;
 const total = (list, k) => list.reduce((t, d) => t + (d.n[k] || 0), 0);
 const group = (list, p) => { const o = {}; for (const d of list) for (const k in d.n) if (k.startsWith(p)) o[k.slice(p.length)] = (o[k.slice(p.length)] || 0) + d.n[k]; return Object.entries(o).sort((a, b) => b[1] - a[1]); };
 

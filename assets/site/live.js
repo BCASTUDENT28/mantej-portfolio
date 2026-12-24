@@ -66,7 +66,9 @@ document.querySelector('#offer button')?.addEventListener('click', e => { const 
 /* ---------- visits: which page, from where, how far. No name, no cookie, no tracking between days ---------- */
 const SITES = { 'instagram.com': ['instagram.com'], 'facebook.com': ['facebook.com', 'fb.me'], 'youtube.com': ['youtube.com', 'youtu.be'], 'x.com': ['x.com', 'twitter.com', 't.co'], 'linkedin.com': ['linkedin.com', 'lnkd.in'], 'pinterest.com': ['pinterest.com', 'pin.it'], 'behance.net': ['behance.net'], whatsapp: ['whatsapp.com', 'wa.me'] };
 function cameFrom() {
-  const link = (params.get('from') || params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]+/g, '-').slice(0, 40); if (link) return link;
+  const link = (params.get('from') || params.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]+/g, '-').slice(0, 40);
+  const ad = /^(google|meta)-ads$/.test(link) && /^[a-z]\d{1,3}$/i.exec(params.get('c') || ''); // an ad also says its campaign: ?from=google-ads&c=g1
+  if (link) return ad ? `${link}-${ad[0].toLowerCase()}` : link;
   try {
     const h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h === location.hostname) return 'direct';
     if (h.split('.').includes('google')) return 'google';

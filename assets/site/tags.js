@@ -62,7 +62,7 @@ function draw(lang) {
 }
 // the first screens stay clear: it asks once the visitor has reached the work, or a little earlier when an ad brought them
 function wait() {
-  if (asked) return; asked = true; const paid = /[?&](fbclid|gclid)=/.test(location.search), work = document.getElementById('work');
+  if (asked) return; asked = true; const paid = /[?&](fbclid|gclid|gbraid|wbraid)=/.test(location.search), work = document.getElementById('work');
   const look = () => {
     if (root.matches('.greet,.first:not(.lit),.ordering') || document.querySelector('dialog[open]')) return;
     if (!paid && work ? work.getBoundingClientRect().top > innerHeight * .5 : scrollY < innerHeight * (paid ? .1 : .8)) return;

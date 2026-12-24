@@ -68,6 +68,9 @@ export function clockAt(zone) {
 export const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-IN')} ${n === 1 ? one : many}`;
 export const HOME = location.hostname === 'mantej.vercel.app' ? 'https://mantejtech.com' : location.origin; // links for clients always carry the real address
 export const nameOf = x => x.business || x.name || x.phone || x.email || 'No name yet';
+// the ads, by the campaign number in their link
+const ADS = { g1: 'Websites, Jalandhar and Phagwara', g2: 'Maps, WhatsApp and QR menu', g3: 'Online stores, India', g4: 'Ads and Google search work', g5: 'Worldwide, English', g6: 'Automation and AI, India', g7: 'Logo and Instagram page', g8: 'MantejTech name', m1: 'Website, Jalandhar and Phagwara', m2: 'Google Maps and WhatsApp', m3: 'Cafes and restaurants', m4: 'Online stores, India', m5: 'Meet Mantej', m6: 'Worldwide, English', m7: 'Saini Medical Store', m8: 'People who came before' };
+export const adName = from => { const [, who, n] = /^(google|meta)-ads(?:-([a-z]\d{1,3}))?$/.exec(from || '') || []; return who && `${who === 'google' ? 'Google' : 'Meta'} ad${n ? ` ${n.toUpperCase()}${ADS[n] ? `: ${ADS[n]}` : ''}` : 's'}`; };
 export const waLink = (phone, text = '') => `https://wa.me/${phone.replace(/\D/g, '')}${text ? '?text=' + encodeURIComponent(text) : ''}`;
 
 export const STAGES = { new: 'New', talking: 'Talking', priced: 'Price sent', won: 'Won', lost: 'Lost' };
