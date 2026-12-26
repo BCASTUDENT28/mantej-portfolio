@@ -35,7 +35,7 @@ export const greeting = p => (p.code === 'IN' && p.region === 'PB' ? 'Sat Sri Ak
 
 // Starting prices. Order: one-page, business, premium, store, custom | ads setup, ads monthly, ads + videos | care, automation, AI assistant | Google Maps profile, Google Ads monthly, SEO monthly | Instagram page monthly, 4 reels, logo, WhatsApp Business, QR menu
 const PRICES = {
-  INR: [2999, 7999, 14999, 19999, 39999, 1499, 3999, 8999, 499, 3999, 7999, 999, 3999, 4999, 3499, 1999, 1499, 799, 1299],
+  INR: [2999, 7999, 14999, 19999, 99999, 1499, 9999, 14999, 899, 3999, 7999, 1699, 3999, 4999, 3499, 1999, 1499, 4999, 1299],
   USD: [149, 349, 699, 899, 1899, 79, 199, 399, 29, 199, 349, 49, 199, 249, 179, 99, 79, 39, 59],
   USD_LOW: [89, 199, 399, 549, 1199, 45, 119, 249, 19, 119, 219, 29, 119, 149, 109, 59, 45, 25, 39],
   GBP: [119, 279, 549, 699, 1490, 59, 159, 319, 25, 159, 279, 39, 159, 199, 139, 79, 59, 29, 45],
