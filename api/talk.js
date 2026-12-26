@@ -22,3 +22,15 @@ export async function POST(request) {
     return answer({ ok: false, why, code: e.statusCode || 0 }, 503);
   }
 }
+
+// Says in plain words whether the AI side works. No key, no address and no id leaves this function.
+export async function GET(request) {
+  if (tooMany('talk-check:' + ipOf(request), 6)) return answer({ ok: false }, 429);
+  const tidy = m => String(m).replace(/https?:\/\/\S+/g, '(link)').replace(/\b(team|prj|user|vcst|vck)_\w+/g, '(id)').slice(0, 220), out = {}, pass = request.headers.get('x-vercel-oidc-token'), base = 'https://ai-gateway.vercel.sh/v1';
+  out.pass = !!pass;
+  await Promise.all(MODELS.map(model => gateway.experimental_realtime.getToken({ model }).then(() => { out[model] = 'works'; }, e => { out[model] = `${e.statusCode || ''} ${tidy(e.message)}`; })));
+  for (const [k, path, body] of [['text', '/chat/completions', { model: 'google/gemini-2.5-flash-lite', max_tokens: 5, messages: [{ role: 'user', content: 'Say hi' }] }]]) {
+    try { const r = await fetch(base + path, { method: 'POST', headers: { authorization: `Bearer ${pass}`, 'content-type': 'application/json' }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); out[k] = `${r.status} ${r.ok ? 'works' : `${j.error?.type || ''} ${tidy(j.error?.message || '')}`}`; } catch (e) { out[k] = tidy(e.message); }
+  }
+  return answer(out);
+}
