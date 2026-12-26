@@ -3,7 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = process.cwd();
-const pages = ['index.html', 'website-developer-india.html', 'web-design-punjab.html', 'ecommerce-store-punjab.html', 'meta-ads-seo-punjab.html', 'what-you-pay-for.html', 'old.html', 'admin.html', 'quote.html'];
+const pages = ['index.html', 'website-developer-india.html', 'web-design-punjab.html', 'ecommerce-store-punjab.html', 'meta-ads-seo-punjab.html', 'what-you-pay-for.html', 'old.html', 'admin.html', 'quote.html', 'calling-demo.html'];
 
 const errors = [];
 const warnings = [];
