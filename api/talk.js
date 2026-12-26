@@ -18,6 +18,7 @@ export async function POST(request) {
     return answer({ ok: true, token, url, model });
   } catch (e) {
     console.error('Talk:', e.statusCode || '', e.type || e.name, e.message);
-    return answer({ ok: false, why: 'ai', code: e.statusCode || 0, kind: String(e.type || e.name || '').slice(0, 60) }, 503);
+    const m = String(e.message), why = /card|payment method|verif/i.test(m) ? 'card' : /free tier|free-tier/i.test(m) ? 'free-tier' : /credit|balance|quota/i.test(m) ? 'credit' : /restrict|allowlist|not allowed/i.test(m) ? 'team' : 'ai';
+    return answer({ ok: false, why, code: e.statusCode || 0 }, 503);
   }
 }
