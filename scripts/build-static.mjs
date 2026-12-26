@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'public');
-const include = ['index.html', 'web-design-punjab.html', 'ecommerce-store-punjab.html', 'meta-ads-seo-punjab.html', 'what-you-pay-for.html', 'old.html', 'admin.html', 'admin-sw.js', 'quote.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'brand-logo.jpg', 'assets', 'images', 'img'];
+const include = ['index.html', 'website-developer-india.html', 'web-design-punjab.html', 'ecommerce-store-punjab.html', 'meta-ads-seo-punjab.html', 'what-you-pay-for.html', 'old.html', 'admin.html', 'admin-sw.js', 'quote.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'favicon.svg', 'brand-logo.jpg', 'assets', 'images', 'img'];
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
