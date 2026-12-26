@@ -18,6 +18,7 @@ const id = v => (typeof v === 'string' && /^[\w-]{4,40}$/.test(v) ? v : ''), lan
 const line = shape({ at: time, text: long(1500) });
 
 export const STAGES = ['new', 'talking', 'priced', 'won', 'lost'];
+export const LETTER = ['draft', 'sent', 'no', 'unsure'];
 export const RECORDS = {
   leads: shape({ kind: pick(['order', 'call', 'hello', 'manual', 'meet', 'price'], 'manual'), name: str(80), business: str(100), city: str(80), country: code, need: str(160), plan: int(0, 18), phone, email, when: str(40), zone: str(60), lang, note: long(2000), from: str(40), stage: pick(STAGES), value: num(0, 1e9), money, follow: day, tags: many(str(24), 12), notes: many(line, 200), history: many(line, 300), seen: yes, trash: time, example: yes }),
   quotes: shape({ leadId: id, no: str(30), status: pick(['draft', 'sent', 'accepted', 'declined']), lang, money, name: str(80), business: str(100), phone, email, country: code, title: str(120), intro: long(1200), items: many(shape({ name: str(120), note: long(1200), qty: num(0, 9999, 1), price: num(0, 1e9, 0) }), 40), off: num(0, 1e9, 0), taxName: str(20), tax: num(0, 100, 0), days: str(40), until: day, parts: many(shape({ name: str(60), pct: num(0, 100, 0) }), 8), terms: long(3000), payments: many(shape({ at: day, amount: num(0, 1e9, 0), how: str(40), note: str(120) }), 60), sentAt: time, trash: time, example: yes }),
@@ -26,6 +27,8 @@ export const RECORDS = {
   replies: shape({ name: str(60), en: long(1500), hi: long(1500), pa: long(1500), order: int(0, 999, 0), trash: time }),
   links: shape({ name: str(60), from: v => text(v, 40).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''), page: pick(['/', '/what-you-pay-for.html']), trash: time }),
   meets: shape({ leadId: id, start: time, mins: int(5, 240, 30), how: pick(['wa', 'phone', 'video']), state: pick(['on', 'done', 'missed', 'off']), name: str(80), phone, email, country: code, zone: str(60), lang, note: long(1000), trash: time, example: yes }),
+  // a first letter to a business that has not written yet. It waits as a draft until the owner says yes
+  letters: shape({ key: str(80), email, business: str(100), city: str(80), why: long(600), source: link(300), subject: str(150), body: long(6000), status: pick(LETTER), fault: str(20), by: pick(['', 'box', 'hand']), sentAt: time, trash: time, example: yes }),
   costs: shape({ at: day, name: str(100), amount: num(0, 1e9, 0), money, trash: time, example: yes }),
 };
 

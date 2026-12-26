@@ -28,6 +28,7 @@
   },
   "homepage": "https://mantejtech.com",
   "dependencies": {
-    "mongodb": "^7.10.1"
+    "mongodb": "^7.10.1",
+    "nodemailer": "^11.3.1"
   }
 }

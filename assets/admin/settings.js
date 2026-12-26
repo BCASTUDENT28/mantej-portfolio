@@ -115,7 +115,7 @@ function safety() {
 }
 
 /* ---------- backup, bin, activity ---------- */
-const SETS = ['leads', 'quotes', 'projects', 'sites', 'replies', 'links', 'costs', 'meets'], KIND = { meets: 'Meeting', leads: 'Enquiry', quotes: 'Quote', projects: 'Project', sites: 'Website', replies: 'Message', links: 'Link', costs: 'Cost' };
+const SETS = ['leads', 'quotes', 'projects', 'sites', 'replies', 'links', 'costs', 'meets', 'letters'], KIND = { meets: 'Meeting', leads: 'Enquiry', quotes: 'Quote', projects: 'Project', sites: 'Website', replies: 'Message', links: 'Link', costs: 'Cost', letters: 'Email' };
 function backup() {
   const file = h('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Backup file' }), last = (() => { try { return +localStorage.getItem('mt.panel.backup'); } catch { return 0; } })();
   return [top('Backup', 'A copy on your own computer or phone'),

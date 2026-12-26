@@ -42,6 +42,13 @@ async function fill() {
   ]);
   put('sites', [{ id: 'ex-site-1', name: 'Example Salon', url: 'https://example.com/', watch: true, domainEnds: day(11), careEnds: day(160) }]);
   put('costs', [{ at: day(-8), name: 'Domain name', amount: 899, money: 'INR' }, { at: day(-3), name: 'Stock photos', amount: 650, money: 'INR' }]);
+  const letter = (business, city, email, why, subject, ask) => ({ key: 'ex:' + email, business, city, email, why, source: 'https://example.com/', subject, body: `Hello,\n\n${why}\n\nI'm Mantej Singh, a full-stack developer and founder of MantejTech.\n\nOur starting rates:\n- Website: from ₹2,999\n- Online store: from ₹19,999\n\n${ask}\n\nIf this is not useful, reply "no" and we will not write again.\n\nMantej Singh\nFounder, MantejTech` });
+  put('letters', [
+    { ...letter('Example Gym', 'Gurugram', 'gym@example.com', 'The website on the map does not open any more.', 'Your website is not opening', 'Shall I make a small sample, free to look at?'), at: now - 9e5 },
+    { ...letter('Example Cafe', 'Rishikesh', 'cafe@example.com', 'Travellers look for your menu online and find a dead link.', 'The link on your map entry is dead', 'Would you like to see a sample page first?'), at: now - 8e5 },
+    { ...letter('Example Clinic', 'Panchkula', 'clinic@example.com', 'The contact form shows raw code to visitors.', 'A small fix on your contact page', 'Would a 30-minute chat be useful?'), at: now - 7e5 },
+    { ...letter('Example Boutique', 'Ludhiana', 'boutique@example.com', 'The Shop Now button leaves your website.', 'Your Shop Now button', 'Can I send a short plan?'), status: 'sent', by: 'box', sentAt: now - DAY, at: now - 1.2 * DAY },
+  ]);
   put('links', [{ name: 'Visiting card', from: 'card', page: '/' }, { name: 'Instagram bio', from: 'insta-bio', page: '/' }]); put('replies', []);
   run([['SET', 'mt:business', JSON.stringify(cleanBusiness({ name: 'MantejTech', owner: 'Mantej Singh', upi: 'example@upi', goal: 50000, goalMoney: 'INR' }))], ['DEL', 'mt:site'], ['DEL', 'mt:log'], ['DEL', 'mt:checks'], ['INCR', 'mt:rev']]);
   for (let i = 0; i < 95; i++) {

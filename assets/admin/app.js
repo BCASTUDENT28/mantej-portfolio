@@ -8,13 +8,14 @@ import meets, { coming } from './meets.js';
 import moneyView from './money.js';
 import visitors from './visitors.js';
 import marketing from './marketing.js';
+import outbox, { queue } from './outbox.js';
 import website, { unsaved } from './website.js';
 import settings from './settings.js';
 import { canMail, mailSheet } from './mail.js';
 import { hideTip } from './charts.js';
 
 quotes.make = async a => 'quotes/' + (await newQuote(a)).id;
-const VIEWS = { today, leads, meets, quotes, projects, money: moneyView, marketing, visitors, website, sites, settings }, KEYS = { today: 't', leads: 'e', meets: 'b', quotes: 'q', projects: 'p', money: 'm', marketing: 'r', visitors: 'v', website: 'w', sites: 'c', settings: 's' };
+const VIEWS = { today, leads, outbox, meets, quotes, projects, money: moneyView, marketing, visitors, website, sites, settings }, KEYS = { today: 't', leads: 'e', outbox: 'o', meets: 'b', quotes: 'q', projects: 'p', money: 'm', marketing: 'r', visitors: 'v', website: 'w', sites: 'c', settings: 's' };
 const root = $('#app'), touch = matchMedia('(pointer: coarse)').matches;
 const theme = v => { if (v) store.set('theme', v); const t = v || store.get('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
 theme();
@@ -43,8 +44,8 @@ let body, listBox, detailBox, titleBox, where = { view: 'today', id: '' };
 const link = (k, label) => h('a', { href: '#' + k, 'data-nav': k }, icon(k), h('span', null, label || VIEWS[k].name), h('i', { class: 'count', hidden: true }));
 function frame() {
   const side = h('nav', { class: 'side-nav', 'aria-label': 'Panel' }, h('a', { class: 'mark', href: '#today' }, 'MantejTech', h('sup', null, '™')), h('button', { type: 'button', class: 'find', onclick: palette }, icon('search'), h('span', null, 'Search or do'), h('kbd', null, navigator.platform.startsWith('Mac') ? '⌘K' : 'Ctrl K')),
-    ['today', 'leads', 'meets', 'quotes', 'projects', 'money'].map(k => link(k)), h('hr'), ['marketing', 'visitors', 'website', 'sites'].map(k => link(k)), h('span', { class: 'grow' }), link('settings'), h('button', { type: 'button', class: 'me', onclick: e => menu(e.currentTarget, own()) }, icon('person'), h('span', null, 'Mantej'), icon('more')));
-  const low = h('nav', { class: 'low-nav', 'aria-label': 'Panel' }, link('today'), link('leads'), link('quotes'), link('projects'), h('button', { type: 'button', 'data-nav': 'more', onclick: e => menu(e.currentTarget, [...['meets', 'money', 'marketing', 'visitors', 'website', 'sites', 'settings'].map(k => ({ label: VIEWS[k].name, icon: k, run: () => to(k) })), ...own()]) }, icon('more'), h('span', null, 'More'), h('i', { class: 'count', hidden: true })));
+    ['today', 'leads', 'outbox', 'meets', 'quotes', 'projects', 'money'].map(k => link(k)), h('hr'), ['marketing', 'visitors', 'website', 'sites'].map(k => link(k)), h('span', { class: 'grow' }), link('settings'), h('button', { type: 'button', class: 'me', onclick: e => menu(e.currentTarget, own()) }, icon('person'), h('span', null, 'Mantej'), icon('more')));
+  const low = h('nav', { class: 'low-nav', 'aria-label': 'Panel' }, link('today'), link('leads'), link('quotes'), link('projects'), h('button', { type: 'button', 'data-nav': 'more', onclick: e => menu(e.currentTarget, [...['outbox', 'meets', 'money', 'marketing', 'visitors', 'website', 'sites', 'settings'].map(k => ({ label: VIEWS[k].name, icon: k, run: () => to(k) })), ...own()]) }, icon('more'), h('span', null, 'More'), h('i', { class: 'count', hidden: true })));
   titleBox = h('header', { class: 'head' }); listBox = h('div', { class: 'pane list' }); detailBox = h('div', { class: 'pane detail', hidden: true }); body = h('div', { class: 'panes' }, listBox, detailBox);
   root.replaceChildren(h('a', { class: 'skip', href: '#main', onclick: e => { e.preventDefault(); $('#main').focus(); } }, 'Skip to the page'), side, h('main', { id: 'main', tabindex: -1 }, S.local && h('p', { class: 'local' }, 'Practice copy on this computer, with made-up clients. Your real panel starts empty.'), titleBox, body), low);
 }
@@ -69,8 +70,8 @@ function draw(only) {
   }); marks();
 }
 function marks() {
-  const n = { today: jobs().length, leads: waiting(), meets: coming().length, sites: live('sites').filter(s => trouble(s).some(t => t.bad)).length }; n.more = n.sites + n.meets;
-  $$('[data-nav]').forEach(a => { const k = a.dataset.nav, c = $('.count', a), cur = k === where.view || (k === 'more' && ['meets', 'money', 'marketing', 'visitors', 'website', 'sites', 'settings'].includes(where.view)); if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); c.hidden = !n[k]; c.textContent = n[k] || ''; });
+  const n = { today: jobs().length, leads: waiting(), outbox: queue().length, meets: coming().length, sites: live('sites').filter(s => trouble(s).some(t => t.bad)).length }; n.more = n.sites + n.meets + n.outbox;
+  $$('[data-nav]').forEach(a => { const k = a.dataset.nav, c = $('.count', a), cur = k === where.view || (k === 'more' && ['outbox', 'meets', 'money', 'marketing', 'visitors', 'website', 'sites', 'settings'].includes(where.view)); if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); c.hidden = !n[k]; c.textContent = n[k] || ''; });
   document.title = `${n.leads ? `(${n.leads}) ` : ''}${VIEWS[where.view].name} | MantejTech`; try { n.leads ? navigator.setAppBadge?.(n.leads) : navigator.clearAppBadge?.(); } catch { /* not installed */ }
 }
 on.draw = draw;
@@ -85,7 +86,7 @@ async function route() {
 /* ---------- search and shortcuts ---------- */
 function palette() {
   if ($('.palette')) return; const box = h('input', { type: 'search', placeholder: 'A name, number, city, or what you want to do', 'aria-label': 'Search or do', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'found' }), out = h('div', { id: 'found', role: 'listbox' }); let at = 0, rows = [];
-  const acts = [['Add an enquiry', 'plus', () => leads.add()], ['Write a quote', 'plus', () => quotes.add()], ...(canMail() ? [['Write an email', 'mail', () => mailSheet()]] : []), ['Start a project', 'plus', () => projects.add()], ['Add a cost', 'plus', () => moneyView.add()], ['Make a tracked link or QR code', 'qr', () => { to('visitors'); visitors.add(); }], ['Share a ready post', 'marketing', () => to('marketing')], ['Change when people can book', 'meets', () => to('meets')], ['Change my prices', 'website', () => to('website')], ['Send a test alert', 'bell', () => to('settings/alerts')], ['Download a backup', 'get', () => to('settings/backup')], ['Open my website', 'out', () => open('/', '_blank', 'noopener')], ...Object.keys(VIEWS).map(k => [VIEWS[k].name, k, () => to(k)])];
+  const acts = [['Add an enquiry', 'plus', () => leads.add()], ['Write a quote', 'plus', () => quotes.add()], ...(canMail() ? [['Write an email', 'mail', () => mailSheet()]] : []), ['Read the emails that wait for your yes', 'outbox', () => to('outbox')], ['Start a project', 'plus', () => projects.add()], ['Add a cost', 'plus', () => moneyView.add()], ['Make a tracked link or QR code', 'qr', () => { to('visitors'); visitors.add(); }], ['Share a ready post', 'marketing', () => to('marketing')], ['Change when people can book', 'meets', () => to('meets')], ['Change my prices', 'website', () => to('website')], ['Send a test alert', 'bell', () => to('settings/alerts')], ['Download a backup', 'get', () => to('settings/backup')], ['Open my website', 'out', () => open('/', '_blank', 'noopener')], ...Object.keys(VIEWS).map(k => [VIEWS[k].name, k, () => to(k)])];
   const search = () => {
     const w = box.value.toLowerCase().split(/\s+/).filter(Boolean), ok = t => w.every(x => t.toLowerCase().includes(x)), num = box.value.replace(/\D/g, ''), hit = [];
     if (w.length) {

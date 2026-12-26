@@ -2,21 +2,23 @@
 import crypto from 'node:crypto';
 import * as auth from './_lib/auth.js';
 import { mailCheck, mailClient, mailKeys, mailOwner } from './_lib/mail.js';
+import { boxCheck, boxKeys, codeOf, faults, LIMIT, mark, post, sentToday } from './_lib/post.js';
 import { endpointOk, idOf, pushAll, telegram, telegramCheck, telegramKeys, vapid } from './_lib/push.js';
 import { cleanBusiness, cleanSite, RECORDS } from './_lib/records.js';
 import { dayOf, getJson, hasStore, isLocal, items, note, one, pairs, pipe, setJson, tooOften } from './_lib/store.js';
 import { answer, block, readJson, sameSite, text } from './_lib/web.js';
 import { look } from './_lib/watch.js';
 
-const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost', meets: 'meeting' };
+const SETS = Object.keys(RECORDS), LABEL = { leads: 'enquiry', quotes: 'quote', projects: 'project', sites: 'website', replies: 'quick reply', links: 'link', costs: 'cost', meets: 'meeting', letters: 'email' };
 const bump = () => ['INCR', 'mt:rev'];
 const alerts = async () => { const ids = items(await one('HGETALL', 'mt:push')).map(s => s.id), t = telegramKeys(), m = mailKeys(); return { devices: ids.length, ids, telegram: !!(t.bot && t.chat), telegramSet: t.any, mail: !!(m.key && m.to), mailSet: m.any, from: m.key ? m.from : '' }; };
+const outreach = async () => { const [asks, open, c, sent] = await Promise.all([one('HGETALL', 'mt:company:asks'), one('GET', 'mt:company:open'), getJson('mt:company'), sentToday()]), k = boxKeys(); return { ready: k.ready, set: k.any, from: k.ready ? k.from : '', user: k.user, sent, limit: LIMIT, open: !!open, asks: items(asks).map(a => ({ ...a, code: codeOf(a.id) })), company: c && { name: c.name, at: c.at, seen: c.seen } }; };
 
 async function everything(session) {
   const got = await pipe([...SETS.map(s => ['HGETALL', `mt:${s}`]), ['HGETALL', 'mt:checks'], ['GET', 'mt:site'], ['GET', 'mt:business'], ['LRANGE', 'mt:log', 0, 149], ['GET', 'mt:rev'], ['GET', 'mt:auth']]);
   const out = {}; SETS.forEach((s, i) => { out[s] = items(got[i]); }); const rest = got.slice(SETS.length), read = v => { try { return JSON.parse(v); } catch { return null; } };
   const checks = pairs(rest[0]); for (const k in checks) checks[k] = read(checks[k]) || [];
-  return { ...out, checks, site: read(rest[1]) || cleanSite({}), business: cleanBusiness(read(rest[2]) || {}), log: rest[3].map(read).filter(Boolean), rev: +rest[4] || 0, totp: !!read(rest[5])?.totp, alerts: await alerts(), me: session.id, local: isLocal(), today: dayOf() };
+  return { ...out, checks, site: read(rest[1]) || cleanSite({}), business: cleanBusiness(read(rest[2]) || {}), log: rest[3].map(read).filter(Boolean), rev: +rest[4] || 0, totp: !!read(rest[5])?.totp, alerts: await alerts(), outreach: await outreach(), me: session.id, local: isLocal(), today: dayOf() };
 }
 async function stats(days) {
   const list = Array.from({ length: days }, (_, i) => dayOf(Date.now() - (days - 1 - i) * 864e5));
@@ -47,6 +49,9 @@ const WORK = {
     const old = JSON.parse((await one('HGET', key, id)) || 'null');
     if (old && item.rev !== old.rev) return answer({ error: 'changed', item: old }, 409); // someone else saved in between
     const clean = { ...RECORDS[set](item), id, rev: (old?.rev || 0) + 1, at: old?.at || now, edited: now }, more = [];
+    if (set === 'letters') { // what happened to a letter is decided by the server alone, and a letter that went out keeps its words
+      if (!old) Object.assign(clean, { key: '', status: 'draft', fault: '', by: '', sentAt: 0 }); else { for (const k of ['key', 'status', 'fault', 'by', 'sentAt']) clean[k] = old[k]; if (old.status !== 'draft') for (const k of ['email', 'subject', 'body']) clean[k] = old[k]; }
+    }
     if (set === 'quotes') {
       clean.token = old?.token || crypto.randomBytes(18).toString('base64url'); if (old?.accepted) clean.accepted = old.accepted; if (old?.opened) clean.opened = old.opened;
       clean.no = old?.no || `MT-${dayOf().slice(0, 4)}-${String(await one('INCR', 'mt:no:quotes')).padStart(3, '0')}`; more.push(['HSET', 'mt:tokens', clean.token, id]);
@@ -98,6 +103,39 @@ const WORK = {
     const got = await mailClient(mail); if (!got.ok) return answer({ error: 'mail', why: got.why }, 502);
     await pipe(note(`Email to ${mail.to}: ${mail.subject}`)); return answer({ ok: true });
   },
+  // the owner's yes to one first letter. "rev" is the version on the screen: other words need another yes
+  async 'letter-send'({ id, rev, hand }) {
+    const l = JSON.parse((await one('HGET', 'mt:letters', text(id, 40))) || 'null'); if (!l || l.trash || l.status !== 'draft') return answer({ error: 'letter-done', item: l }, 409);
+    if (l.rev !== rev) return answer({ error: 'letter-changed', item: l }, 409);
+    const fault = l.email ? faults(l) : 'to'; if (fault) return answer({ error: 'letter', why: fault }, 422);
+    const m = mark(l.email); let got;
+    if (hand === true) { // sent from the owner's own Gmail: only written down here
+      if (await one('HGET', 'mt:stop', m)) got = { ok: false, why: 'stop' }; else got = (await one('SET', `mt:wrote:${m}`, Date.now(), 'NX')) ? { ok: true } : { ok: false, why: 'twice' };
+    } else { if (!(await one('SET', `mt:sending:${l.id}`, 1, 'EX', 60, 'NX'))) return answer({ error: 'letter', why: 'busy' }, 409); got = await post({ to: l.email, subject: l.subject, body: l.body }); if (!got.ok) await one('DEL', `mt:sending:${l.id}`); }
+    if (!got.ok && got.why !== 'unsure') return answer({ error: 'letter', why: got.why }, got.why === 'many' ? 429 : 502);
+    const now = Date.now(), item = { ...l, status: got.ok ? 'sent' : 'unsure', fault: got.why || '', by: hand === true ? 'hand' : 'box', sentAt: now, rev: l.rev + 1, edited: now };
+    const [, was, r] = await pipe([['HSET', 'mt:letters', l.id, JSON.stringify(item)], ['GET', 'mt:rev'], bump(), ...note(`${got.ok ? 'Email to' : 'Not sure about the email to'} ${l.business || l.email}: ${l.subject}`)]);
+    return answer({ item, rev: r, was: +was || 0, sent: await sentToday() });
+  },
+  // the owner's no. With "stop" this address is never written to again
+  async 'letter-no'({ id, stop }) {
+    const l = JSON.parse((await one('HGET', 'mt:letters', text(id, 40))) || 'null'); if (!l) return answer({ error: 'bad' }, 400);
+    const now = Date.now(), item = { ...l, status: l.status === 'draft' ? 'no' : l.status, rev: l.rev + 1, edited: now };
+    const [, was, rev] = await pipe([['HSET', 'mt:letters', l.id, JSON.stringify(item)], ['GET', 'mt:rev'], bump(), ...(stop === true && l.email ? [['HSET', 'mt:stop', mark(l.email), JSON.stringify({ email: l.email.toLowerCase(), at: now })]] : []), ...note(`${stop === true ? 'Never write to' : 'Skipped the email to'} ${l.business || l.email}`)]);
+    return answer({ item, rev, was: +was || 0 });
+  },
+  async 'letter-back'({ id }) {
+    const l = JSON.parse((await one('HGET', 'mt:letters', text(id, 40))) || 'null'); if (l?.status !== 'no') return answer({ error: 'letter-done', item: l }, 409);
+    const item = { ...l, status: 'draft', rev: l.rev + 1, edited: Date.now() }, [, , was, rev] = await pipe([['HSET', 'mt:letters', l.id, JSON.stringify(item)], ['HDEL', 'mt:stop', mark(l.email)], ['GET', 'mt:rev'], bump()]); return answer({ item, rev, was: +was || 0 });
+  },
+  async 'box-check'() { if (await tooOften('box-check', 20, 600)) return answer({ error: 'slow-down' }, 429); return answer({ check: await boxCheck() }); },
+  // lets the AI company on the owner's computer in: the door is open for ten minutes, and the owner compares the six numbers
+  async 'company-open'() { await pipe([['DEL', 'mt:company:asks'], ['SET', 'mt:company:open', 1, 'EX', 600], bump()]); return answer({ outreach: await outreach() }); },
+  async 'company-yes'({ id }) {
+    const a = JSON.parse((await one('HGET', 'mt:company:asks', text(id, 64))) || 'null'); if (!a || !(await one('GET', 'mt:company:open'))) return answer({ error: 'late' }, 410);
+    await pipe([['SET', 'mt:company', JSON.stringify({ id: a.id, name: a.name, at: Date.now(), seen: 0 })], ['DEL', 'mt:company:asks', 'mt:company:open'], ...note(`AI company connected: ${a.name}`), bump()]); return answer({ outreach: await outreach() });
+  },
+  async 'company-off'() { await pipe([['DEL', 'mt:company', 'mt:company:asks', 'mt:company:open'], ...note('AI company disconnected'), bump()]); return answer({ outreach: await outreach() }); },
   async password({ now, next }, request, session) {
     if (await auth.guessLimit(request)) return answer({ error: 'slow-down' }, 429);
     if (!(await auth.passwordOk(now, await getJson('mt:auth')))) return answer({ error: 'wrong' }, 403);

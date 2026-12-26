@@ -30,6 +30,7 @@ const ICONS = {
   projects: 'M4 5h4v14H4ZM10 5h4v9h-4ZM16 5h4v6h-4Z', money: 'M3 7h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 7l11-3v3M16 13h2', visitors: 'M4 20V10M10 20V4M16 20v-7M21 20H3',
   website: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', sites: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
   settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM19 12l2-1-1.6-3.4-2.2.6-1.6-1.4.2-2.3L12 4l-1 2-2 .3-1.8-1.5-2.7 2.7L6 9.3 5.3 11 3 12l1.4 3.6 2.3-.3 1.4 1.6-.4 2.3L11.300 20l1-2 2-.2 1.700 1.600 2.800-2.600-1.300-1.900Z',
+  outbox: 'M21 3 3 10.500l7 3 3 7.500ZM21 3 10 13.500',
   marketing: 'M4 10v5h4l9 5V5l-9 5ZM8 15l1 6h3l-1-4M20.500 10.500v4',
   plus: 'M12 5v14M5 12h14', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4', x: 'M6 6l12 12M18 6 6 18', check: 'M5 12.500l4.500 4.500L19 7.500', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', down: 'M6 9l6 6 6-6',
   call: 'M6 3h3l1.500 5-2 1.500a12 12 0 0 0 6 6l1.500-2 5 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z', mail: 'M3 6h18v12H3ZM3 7l9 6 9-6', copy: 'M9 9h11v11H9ZM5 15H4V4h11v1', bin: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
@@ -89,7 +90,7 @@ export async function api(ask, body) {
 }
 
 /* ---------- everything the panel knows, and saving ---------- */
-export const S = { leads: [], quotes: [], projects: [], sites: [], replies: [], links: [], costs: [], meets: [], checks: {}, log: [], site: {}, business: {}, alerts: {}, rev: 0 };
+export const S = { leads: [], quotes: [], projects: [], sites: [], replies: [], links: [], costs: [], meets: [], letters: [], checks: {}, log: [], site: {}, business: {}, alerts: {}, outreach: {}, rev: 0 };
 export async function load() { Object.assign(S, await api('all')); }
 export const live = set => S[set].filter(x => !x.trash);
 export const find = (set, id) => S[set].find(x => x.id === id);
